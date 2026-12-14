@@ -6,7 +6,9 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
-use App\Http\Controllers\Admin\PlaceholderController;
+use App\Http\Controllers\Admin\PaymentMethodController;
+use App\Http\Controllers\Admin\ShippingMethodController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -82,6 +84,25 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     });
 
+    // Manajemen metode pembayaran hanya untuk super admin; role admin lain ditolak middleware (403).
+    Route::middleware('admin.role:super_admin')->group(function () {
+        Route::get('/payment-methods', [PaymentMethodController::class, 'index'])->name('payment-methods.index');
+        Route::get('/payment-methods/create', [PaymentMethodController::class, 'create'])->name('payment-methods.create');
+        Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->name('payment-methods.store');
+        Route::get('/payment-methods/{paymentMethod}/edit', [PaymentMethodController::class, 'edit'])->name('payment-methods.edit');
+        Route::put('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update'])->name('payment-methods.update');
+        Route::delete('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'destroy'])->name('payment-methods.destroy');
+        Route::post('/payment-methods/{paymentMethod}/toggle-active', [PaymentMethodController::class, 'toggleActive'])->name('payment-methods.toggle-active');
+
+        Route::get('/shipping-methods', [ShippingMethodController::class, 'index'])->name('shipping-methods.index');
+        Route::get('/shipping-methods/create', [ShippingMethodController::class, 'create'])->name('shipping-methods.create');
+        Route::post('/shipping-methods', [ShippingMethodController::class, 'store'])->name('shipping-methods.store');
+        Route::get('/shipping-methods/{shippingMethod}/edit', [ShippingMethodController::class, 'edit'])->name('shipping-methods.edit');
+        Route::put('/shipping-methods/{shippingMethod}', [ShippingMethodController::class, 'update'])->name('shipping-methods.update');
+        Route::delete('/shipping-methods/{shippingMethod}', [ShippingMethodController::class, 'destroy'])->name('shipping-methods.destroy');
+        Route::post('/shipping-methods/{shippingMethod}/toggle-active', [ShippingMethodController::class, 'toggleActive'])->name('shipping-methods.toggle-active');
+    });
+
     Route::middleware('admin.role:admin_produk')->group(function () {
         Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
         Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
@@ -114,6 +135,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware('admin.role:admin_laporan')->group(function () {
-        Route::get('/reports', [PlaceholderController::class, 'reports'])->name('reports.index');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export/sales', [ReportController::class, 'exportSales'])->name('reports.export.sales');
+        Route::get('/reports/export/top-products', [ReportController::class, 'exportTopProducts'])->name('reports.export.top-products');
     });
 });

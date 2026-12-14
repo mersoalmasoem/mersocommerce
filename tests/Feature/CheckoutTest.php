@@ -103,6 +103,13 @@ class CheckoutTest extends TestCase
         $mug = Product::where('slug', 'mug-keramik-bandung')->firstOrFail();
         $this->addToCart($mug, 2);
 
+        // Checkout hanya menampilkan metode pembayaran aktif yang sudah terkonfigurasi.
+        $this->payment->update([
+            'bank_name' => 'BCA',
+            'account_number' => '1234567890',
+            'account_name' => 'MERSO',
+        ]);
+
         $this->actingAs($this->user)
             ->get('/checkout')
             ->assertOk()
@@ -110,7 +117,8 @@ class CheckoutTest extends TestCase
             ->assertSee('Budi Santoso')
             ->assertSee('Ekspedisi Reguler (Contoh)')
             ->assertSee('Transfer Bank Manual')
-            ->assertSee('Belum Dikonfigurasi')
+            ->assertSee('BCA')
+            ->assertDontSee('Belum Dikonfigurasi')
             ->assertSee('Rp90.000');
     }
 

@@ -12,6 +12,7 @@ use App\Models\ShippingMethod;
 use App\Models\User;
 use App\Models\UserAddress;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class CheckoutService
@@ -142,8 +143,17 @@ class CheckoutService
             $discountAmount = 0.0;
             $totalAmount = $subtotal + $shippingCost - $discountAmount;
 
+            $orderNumber = Order::generateOrderNumber();
+
+            // QRIS disalin ke folder milik pesanan ini agar snapshot tetap tersedia
+            // meskipun gambar QRIS pada metode pembayaran nantinya diganti/dihapus.
+            $qrisSnapshotPath = null;
+            if ($paymentMethod->qris_image && Storage::disk('public')->exists($paymentMethod->qris_image)) {
+                $qrisSnapshotPath = 'payment-qris/'.$orderNumber.'-'.basename($paymentMethod->qris_image);
+            }
+
             $order = Order::create([
-                'order_number' => Order::generateOrderNumber(),
+                'order_number' => $orderNumber,
                 'user_id' => $user->id,
                 'user_address_id' => $address->id,
                 'recipient_name' => $address->recipient_name,
@@ -160,6 +170,19 @@ class CheckoutService
                 'total_amount' => $totalAmount,
                 'shipping_method_id' => $shippingMethod->id,
                 'payment_method_id' => $paymentMethod->id,
+                // Snapshot metode: perubahan metode di masa depan tidak mengubah pesanan ini.
+                'payment_method_name' => $paymentMethod->name,
+                'payment_method_code' => $paymentMethod->code,
+                'payment_type' => $paymentMethod->effective_type,
+                'bank_name' => $paymentMethod->bank_name,
+                'payment_account_number' => $paymentMethod->account_number,
+                'payment_account_name' => $paymentMethod->account_name,
+                'payment_instructions' => $paymentMethod->instructions,
+                'qris_image' => $qrisSnapshotPath,
+                'shipping_method_name' => $shippingMethod->name,
+                'shipping_courier_name' => $shippingMethod->courier_name,
+                'shipping_service_name' => $shippingMethod->service_name,
+                'shipping_estimated_delivery' => $shippingMethod->estimated_delivery,
                 'payment_status' => 'pending',
                 'order_status' => 'pending',
                 'notes' => $notes,
@@ -167,6 +190,11 @@ class CheckoutService
 
             foreach ($lines as $line) {
                 $order->items()->create($line);
+            }
+
+            if ($qrisSnapshotPath !== null
+                && ! Storage::disk('public')->copy($paymentMethod->qris_image, $qrisSnapshotPath)) {
+                $order->update(['qris_image' => null]);
             }
 
             // Keranjang hanya dikosongkan setelah seluruh pesanan berhasil dibuat.

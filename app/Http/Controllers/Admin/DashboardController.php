@@ -14,7 +14,7 @@ class DashboardController extends Controller
     public function index(): View
     {
         $totalRevenue = (float) Order::query()
-            ->where('payment_status', 'paid')
+            ->revenueEligible()
             ->sum('total_amount');
 
         $stats = [

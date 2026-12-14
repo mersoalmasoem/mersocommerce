@@ -99,6 +99,10 @@
                                                 <span class="rounded-full bg-merso-accent px-2 py-0.5 text-[11px] font-extrabold text-merso-navy">Belum Dikonfigurasi</span>
                                             @endunless
                                         </span>
+                                        @if ($method->bank_name)<span class="mt-1 block text-sm font-semibold text-slate-600">{{ $method->bank_name }}@if ($method->account_number) · {{ $method->account_number }} @endif</span>@endif
+                                        @if ($method->qris_image_url)
+                                            <img src="{{ $method->qris_image_url }}" alt="QRIS {{ $method->name }}" class="mt-2 h-28 w-28 rounded-xl border border-slate-200 bg-white object-contain p-1">
+                                        @endif
                                         @if ($method->description)<span class="mt-1 block text-sm text-slate-500">{{ $method->description }}</span>@endif
                                         @if ($method->instructions)<span class="mt-1 block text-xs leading-relaxed text-slate-400">{{ $method->instructions }}</span>@endif
                                     </span>

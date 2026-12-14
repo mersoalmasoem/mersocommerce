@@ -13,9 +13,13 @@ class ShippingMethod extends Model
 
     protected $fillable = [
         'name',
+        'code',
+        'courier_name',
+        'service_name',
         'description',
         'cost',
         'estimated_delivery',
+        'sort_order',
         'is_active',
     ];
 
@@ -23,6 +27,7 @@ class ShippingMethod extends Model
     {
         return [
             'cost' => 'decimal:2',
+            'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];
     }
@@ -35,6 +40,16 @@ class ShippingMethod extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /** Label kurir · layanan bila keduanya terisi; jika tidak, nama metode apa adanya. */
+    public function getCourierServiceLabelAttribute(): string
+    {
+        $label = collect([$this->courier_name, $this->service_name])
+            ->filter(fn ($value) => trim((string) $value) !== '')
+            ->implode(' · ');
+
+        return $label !== '' ? $label : $this->name;
     }
 
     public function getFormattedCostAttribute(): string

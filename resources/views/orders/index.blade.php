@@ -57,8 +57,8 @@
                             <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-slate-200 pt-4">
                                 <p class="text-sm text-slate-500">
                                     {{ $order->items->sum('quantity') }} produk
-                                    @if ($order->shippingMethod) · {{ $order->shippingMethod->name }} @endif
-                                    @if ($order->paymentMethod) · {{ $order->paymentMethod->name }} @endif
+                                    @if ($order->shipping_method_display_name) · {{ $order->shipping_method_display_name }} @endif
+                                    @if ($order->payment_method_display_name) · {{ $order->payment_method_display_name }} @endif
                                 </p>
                                 <p class="font-extrabold text-merso-navy">{{ $order->formatted_total_amount }}</p>
                             </div>

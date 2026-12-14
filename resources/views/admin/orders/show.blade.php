@@ -171,8 +171,8 @@
                 <dl class="mt-4 space-y-3 text-sm">
                     <div class="flex items-center justify-between"><dt class="font-bold text-slate-400">Status Pesanan</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $orderStatusColors[$order->order_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->order_status_label }}</span></dd></div>
                     <div class="flex items-center justify-between"><dt class="font-bold text-slate-400">Pembayaran</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $paymentStatusColors[$order->payment_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->payment_status_label }}</span></dd></div>
-                    <div><dt class="font-bold text-slate-400">Pengiriman</dt><dd class="mt-0.5 text-slate-700">{{ $order->shippingMethod?->name ?? '—' }}<span class="block text-xs text-slate-400">{{ $order->shippingMethod?->estimated_delivery ?? '' }}</span></dd></div>
-                    <div><dt class="font-bold text-slate-400">Pembayaran via</dt><dd class="mt-0.5 text-slate-700">{{ $order->paymentMethod?->name ?? '—' }}</dd></div>
+                    <div><dt class="font-bold text-slate-400">Pengiriman</dt><dd class="mt-0.5 text-slate-700">{{ $order->shipping_method_display_name ?? '—' }}<span class="block text-xs text-slate-400">{{ $order->shipping_estimated_delivery_display ?? '' }}</span></dd></div>
+                    <div><dt class="font-bold text-slate-400">Pembayaran via</dt><dd class="mt-0.5 text-slate-700">{{ $order->payment_method_display_name ?? '—' }}</dd></div>
                     @if ($order->courier_name || $order->tracking_number)
                         <div><dt class="font-bold text-slate-400">Kurir / Resi</dt><dd class="mt-0.5 font-semibold text-slate-700">{{ $order->courier_name }} · {{ $order->tracking_number }}<span class="block text-xs font-normal text-slate-400">Dikirim {{ $order->shipped_at?->format('d M Y · H:i') }} WIB</span></dd></div>
                     @endif

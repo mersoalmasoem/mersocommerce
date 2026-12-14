@@ -484,6 +484,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Form metode pembayaran admin: tampilkan field sesuai jenis terpilih ---
+    // Validasi server-side tetap menjadi penentu; JS ini hanya visibilitas.
+    const paymentTypeSelect = document.querySelector('#payment-type');
+    if (paymentTypeSelect) {
+        const paymentSections = [...document.querySelectorAll('[data-payment-fields]')];
+        const accountNumberLabel = document.querySelector('[data-account-number-label]');
+        const accountNameLabel = document.querySelector('[data-account-name-label]');
+
+        const updatePaymentFields = () => {
+            const type = paymentTypeSelect.value;
+
+            paymentSections.forEach((section) => {
+                const visibleFor = section.dataset.paymentFields.split(/\s+/);
+                section.classList.toggle('hidden', !visibleFor.includes(type));
+            });
+
+            if (accountNumberLabel) {
+                accountNumberLabel.textContent = type === 'e_wallet'
+                    ? accountNumberLabel.dataset.ewalletLabel
+                    : accountNumberLabel.dataset.bankLabel;
+            }
+            if (accountNameLabel) {
+                accountNameLabel.textContent = type === 'e_wallet'
+                    ? accountNameLabel.dataset.ewalletLabel
+                    : accountNameLabel.dataset.bankLabel;
+            }
+        };
+
+        paymentTypeSelect.addEventListener('change', updatePaymentFields);
+        updatePaymentFields();
+    }
+
     // --- Halaman checkout: ongkir dinamis & cegah submit ganda ---
     const checkoutForm = document.querySelector('#checkout-form');
     if (checkoutForm) {

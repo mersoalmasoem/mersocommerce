@@ -52,25 +52,42 @@
                         </ul>
                     </section>
 
-                    {{-- Cara pembayaran --}}
-                    @if ($order->paymentMethod)
+                    {{-- Cara pembayaran (snapshot pesanan didahulukan, fallback relasi metode untuk data lama) --}}
+                    @php
+                        $paymentName = $order->payment_method_display_name;
+                        $bankName = $order->bank_name ?? $order->paymentMethod?->bank_name;
+                        $accountName = $order->payment_account_name ?? $order->paymentMethod?->account_name;
+                        $accountNumber = $order->payment_account_number ?? $order->paymentMethod?->account_number;
+                        $paymentInstructions = $order->payment_instructions ?? $order->paymentMethod?->instructions;
+                        $qrisUrl = $order->qris_image_url ?? $order->paymentMethod?->qris_image_url;
+                    @endphp
+                    @if ($paymentName)
                         <section class="rounded-[28px] border border-merso-primary/30 bg-merso-light/50 p-6 sm:p-8" aria-labelledby="order-payment-title">
-                            <h2 id="order-payment-title" class="text-lg font-extrabold text-merso-navy">Pembayaran — {{ $order->paymentMethod->name }}</h2>
-                            @unless ($order->paymentMethod->is_configured)
+                            <h2 id="order-payment-title" class="text-lg font-extrabold text-merso-navy">Pembayaran — {{ $paymentName }}</h2>
+                            @unless ($accountNumber || $accountName || $paymentInstructions || $qrisUrl || ($order->paymentMethod?->is_configured ?? false))
                                 <span class="mt-3 inline-flex rounded-full bg-merso-accent px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-merso-navy">Belum Dikonfigurasi</span>
                             @endunless
-                            @if ($order->paymentMethod->account_number || $order->paymentMethod->account_name)
+                            @if ($bankName || $accountNumber || $accountName)
                                 <dl class="mt-4 space-y-1.5 text-sm">
-                                    @if ($order->paymentMethod->account_name)
-                                        <div class="flex gap-2"><dt class="font-bold text-merso-navy">Atas Nama:</dt><dd class="text-slate-600">{{ $order->paymentMethod->account_name }}</dd></div>
+                                    @if ($bankName)
+                                        <div class="flex gap-2"><dt class="font-bold text-merso-navy">Bank:</dt><dd class="text-slate-600">{{ $bankName }}</dd></div>
                                     @endif
-                                    @if ($order->paymentMethod->account_number)
-                                        <div class="flex gap-2"><dt class="font-bold text-merso-navy">Nomor:</dt><dd class="font-bold tracking-wide text-merso-navy">{{ $order->paymentMethod->account_number }}</dd></div>
+                                    @if ($accountName)
+                                        <div class="flex gap-2"><dt class="font-bold text-merso-navy">Atas Nama:</dt><dd class="text-slate-600">{{ $accountName }}</dd></div>
+                                    @endif
+                                    @if ($accountNumber)
+                                        <div class="flex gap-2"><dt class="font-bold text-merso-navy">Nomor:</dt><dd class="font-bold tracking-wide text-merso-navy">{{ $accountNumber }}</dd></div>
                                     @endif
                                 </dl>
                             @endif
-                            @if ($order->paymentMethod->instructions)
-                                <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ $order->paymentMethod->instructions }}</p>
+                            @if ($qrisUrl)
+                                <div class="mt-4">
+                                    <img src="{{ $qrisUrl }}" alt="Kode QRIS pembayaran pesanan {{ $order->order_number }}" class="max-h-64 rounded-2xl border border-slate-200 bg-white object-contain p-2">
+                                    <p class="mt-2 text-xs font-semibold text-slate-500">Pindai kode QRIS untuk membayar pesanan ini.</p>
+                                </div>
+                            @endif
+                            @if ($paymentInstructions)
+                                <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ $paymentInstructions }}</p>
                             @endif
                         </section>
                     @endif
@@ -102,15 +119,15 @@
                             <div>
                                 <dt class="font-bold text-slate-400">Metode Pengiriman</dt>
                                 <dd class="mt-0.5 text-slate-700">
-                                    {{ $order->shippingMethod?->name ?? '—' }}
-                                    @if ($order->shippingMethod?->estimated_delivery)
-                                        <span class="block text-xs text-slate-400">{{ $order->shippingMethod->estimated_delivery }}</span>
+                                    {{ $order->shipping_method_display_name ?? '—' }}
+                                    @if ($order->shipping_estimated_delivery_display)
+                                        <span class="block text-xs text-slate-400">{{ $order->shipping_estimated_delivery_display }}</span>
                                     @endif
                                 </dd>
                             </div>
                             <div>
                                 <dt class="font-bold text-slate-400">Metode Pembayaran</dt>
-                                <dd class="mt-0.5 text-slate-700">{{ $order->paymentMethod?->name ?? '—' }}</dd>
+                                <dd class="mt-0.5 text-slate-700">{{ $order->payment_method_display_name ?? '—' }}</dd>
                             </div>
                             @if ($order->courier_name || $order->tracking_number)
                                 <div>

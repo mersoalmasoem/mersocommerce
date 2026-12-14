@@ -101,7 +101,7 @@
                                 <td class="whitespace-nowrap px-4 py-3.5 text-slate-600">{{ $order->created_at->format('d M Y') }}<span class="block text-xs text-slate-400">{{ $order->created_at->format('H:i') }} WIB</span></td>
                                 <td class="px-4 py-3.5 font-semibold text-slate-600">{{ $order->items_quantity ?? $order->items->sum('quantity') }}</td>
                                 <td class="px-4 py-3.5">
-                                    <span class="block text-slate-600">{{ $order->paymentMethod?->name ?? '—' }}</span>
+                                    <span class="block text-slate-600">{{ $order->payment_method_display_name ?? '—' }}</span>
                                     <span class="mt-1 inline-block rounded-full px-2.5 py-1 text-[11px] font-extrabold {{ $paymentStatusColors[$order->payment_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->payment_status_label }}</span>
                                 </td>
                                 <td class="px-4 py-3.5">

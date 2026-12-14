@@ -52,8 +52,14 @@ class CheckoutController extends Controller
             'subtotal' => $subtotal,
             'formattedSubtotal' => 'Rp'.number_format($subtotal, 0, ',', '.'),
             'addresses' => $addresses,
-            'shippingMethods' => ShippingMethod::active()->orderBy('cost')->orderBy('name')->get(),
-            'paymentMethods' => PaymentMethod::active()->orderBy('name')->get(),
+            'shippingMethods' => ShippingMethod::active()->orderBy('sort_order')->orderBy('cost')->orderBy('name')->get(),
+            // Hanya metode pembayaran aktif yang sudah terkonfigurasi yang ditawarkan ke pelanggan.
+            'paymentMethods' => PaymentMethod::active()
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get()
+                ->filter(fn (PaymentMethod $method) => $method->is_configured)
+                ->values(),
         ]);
     }
 
