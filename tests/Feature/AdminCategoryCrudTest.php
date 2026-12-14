@@ -335,6 +335,7 @@ class AdminCategoryCrudTest extends TestCase
                 'category_id' => $inactive->id,
                 'price' => 11000,
                 'stock' => 4,
+                'stock_reason' => 'Penyesuaian stok uji kategori nonaktif',
                 'is_active' => '1',
             ])
             ->assertRedirect(route('admin.products.edit', $product->slug));

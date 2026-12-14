@@ -111,6 +111,11 @@
                             <label for="stock-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Stok</label>
                             <input id="stock-{{ $variant->id }}" name="stock" type="number" min="0" step="1" value="{{ old('stock', $variant->stock) }}" required class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
+                        <div class="sm:col-span-2">
+                            <label for="stock-reason-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Alasan Perubahan Stok</label>
+                            <input id="stock-reason-{{ $variant->id }}" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <p class="mt-1 text-xs text-slate-400">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
+                        </div>
                         <label class="inline-flex items-center gap-2 self-end pb-1 text-sm font-semibold text-merso-dark">
                             <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_active', $variant->is_active))>
                             Varian aktif

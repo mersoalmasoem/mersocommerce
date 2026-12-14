@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\StockMovement;
+use App\Services\StockMovementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +16,8 @@ use Illuminate\View\View;
 
 class ProductVariantController extends Controller
 {
+    public function __construct(private readonly StockMovementService $stockMovements) {}
+
     public function index(Product $product): View
     {
         $variants = $product->variants()->orderBy('id')->get();
@@ -26,11 +30,25 @@ class ProductVariantController extends Controller
         $validated = $this->validateVariant($request);
 
         DB::transaction(function () use ($product, $validated, $request) {
-            $product->variants()->create([
-                ...$validated,
+            $attributes = $validated;
+            unset($attributes['stock'], $attributes['stock_reason']);
+
+            $variant = $product->variants()->create([
+                ...$attributes,
                 'sku' => strtoupper(trim($validated['sku'])),
+                'stock' => 0,
                 'is_active' => $request->boolean('is_active', true),
             ]);
+
+            if ((int) $validated['stock'] > 0) {
+                $this->stockMovements->applyToVariant(
+                    $variant->id,
+                    (int) $validated['stock'],
+                    StockMovement::TYPE_OPENING_BALANCE,
+                    'Stok awal varian baru',
+                    $request->user(),
+                );
+            }
         });
 
         return redirect()->route('admin.products.variants.index', $product->slug)
@@ -42,12 +60,41 @@ class ProductVariantController extends Controller
         $this->ensureVariantBelongsToProduct($product, $variant);
         $validated = $this->validateVariant($request, $variant);
 
-        DB::transaction(function () use ($variant, $validated, $request) {
-            $variant->update([
-                ...$validated,
+        $targetStock = (int) $validated['stock'];
+
+        DB::transaction(function () use ($product, $variant, $validated, $request, $targetStock) {
+            // Kunci produk lalu varian (urutan konsisten dengan checkout & service):
+            // delta dihitung terhadap stok aktual di database, bukan nilai form.
+            Product::query()->lockForUpdate()->findOrFail($product->id);
+            $lockedVariant = ProductVariant::query()->lockForUpdate()->findOrFail($variant->id);
+            $currentStock = (int) $lockedVariant->stock;
+
+            $attributes = $validated;
+            unset($attributes['stock'], $attributes['stock_reason']);
+
+            $lockedVariant->update([
+                ...$attributes,
                 'sku' => strtoupper(trim($validated['sku'])),
                 'is_active' => $request->boolean('is_active'),
             ]);
+
+            if ($targetStock !== $currentStock) {
+                $reason = trim((string) ($validated['stock_reason'] ?? ''));
+
+                if ($reason === '') {
+                    throw ValidationException::withMessages([
+                        'stock_reason' => 'Alasan perubahan stok wajib diisi.',
+                    ]);
+                }
+
+                $this->stockMovements->applyToVariant(
+                    $lockedVariant->id,
+                    $targetStock - $currentStock,
+                    StockMovement::TYPE_ADJUSTMENT,
+                    $reason,
+                    $request->user(),
+                );
+            }
         });
 
         return redirect()->route('admin.products.variants.index', $product->slug)
@@ -74,6 +121,7 @@ class ProductVariantController extends Controller
             'sku' => ['required', 'string', 'max:100', Rule::unique('product_variants', 'sku')->ignore($variant?->id)],
             'price' => ['nullable', 'integer', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
+            'stock_reason' => ['nullable', 'string', 'max:500'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 

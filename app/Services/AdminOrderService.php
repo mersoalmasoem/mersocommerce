@@ -5,12 +5,15 @@ namespace App\Services;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\StockMovement;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class AdminOrderService
 {
+    public function __construct(private readonly StockMovementService $stockMovements) {}
+
     /** Tandai pembayaran lunas (hanya dari pending/failed). Otomatis memajukan pesanan pending ke processing. */
     public function verifyPayment(Order $order, User $admin): Order
     {
@@ -116,7 +119,7 @@ class AdminOrderService
             }
 
             if ($targetStatus === 'cancelled') {
-                $this->restoreStock($locked);
+                $this->restoreStock($locked, $admin);
 
                 $wasPaid = $locked->payment_status === 'paid';
 
@@ -154,17 +157,35 @@ class AdminOrderService
      * Kembalikan stok setiap item ke produk/varian asalnya.
      * Dipanggil hanya dalam transisi ke cancelled (status terminal), sehingga restock tidak dapat terulang.
      */
-    private function restoreStock(Order $order): void
+    private function restoreStock(Order $order, User $admin): void
     {
         foreach ($order->items as $item) {
-            if ($item->product_variant_id && $item->variant) {
-                $variant = ProductVariant::query()->lockForUpdate()->find($item->product_variant_id);
-                $variant?->increment('stock', $item->quantity);
-            } elseif ($item->product_id) {
-                $product = Product::query()->lockForUpdate()->find($item->product_id);
-                $product?->increment('stock', $item->quantity);
+            if ($item->product_variant_id) {
+                // Kembalikan ke bucket varian yang sama dengan penjualan.
+                // Varian yang sudah tidak ada tidak dapat di-restock dan dilewati dengan aman.
+                if (! ProductVariant::query()->whereKey($item->product_variant_id)->exists()) {
+                    continue;
+                }
+
+                $this->stockMovements->applyToVariant(
+                    $item->product_variant_id,
+                    $item->quantity,
+                    StockMovement::TYPE_RETURN_IN,
+                    'Pengembalian stok dari pembatalan pesanan',
+                    $admin,
+                    $order,
+                );
+            } elseif ($item->product_id && Product::query()->whereKey($item->product_id)->exists()) {
+                $this->stockMovements->applyToProduct(
+                    $item->product_id,
+                    $item->quantity,
+                    StockMovement::TYPE_RETURN_IN,
+                    'Pengembalian stok dari pembatalan pesanan',
+                    $admin,
+                    $order,
+                );
             }
-            // Item yang produk/variannya sudah tidak ada tidak dapat di-restock dan dilewati dengan aman.
+            // Item yang produknya sudah tidak ada tidak dapat di-restock dan dilewati dengan aman.
         }
     }
 

@@ -5,16 +5,21 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StockMovement;
+use App\Services\StockMovementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    public function __construct(private readonly StockMovementService $stockMovements) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->input('q', ''));
@@ -67,12 +72,30 @@ class ProductController extends Controller
         }
 
         try {
-            $product = DB::transaction(fn () => Product::create([
-                ...$validated,
-                'image' => $imagePath,
-                'is_active' => $request->boolean('is_active'),
-                'is_featured' => $request->boolean('is_featured'),
-            ]));
+            $product = DB::transaction(function () use ($validated, $imagePath, $request) {
+                $attributes = $validated;
+                unset($attributes['stock'], $attributes['stock_reason'], $attributes['image']);
+                $attributes['stock'] = 0;
+
+                $created = Product::create([
+                    ...$attributes,
+                    'image' => $imagePath,
+                    'is_active' => $request->boolean('is_active'),
+                    'is_featured' => $request->boolean('is_featured'),
+                ]);
+
+                if ((int) $validated['stock'] > 0) {
+                    $this->stockMovements->applyToProduct(
+                        $created->id,
+                        (int) $validated['stock'],
+                        StockMovement::TYPE_OPENING_BALANCE,
+                        'Stok awal produk baru',
+                        $request->user(),
+                    );
+                }
+
+                return $created;
+            });
         } catch (\Throwable $e) {
             if ($imagePath) {
                 Storage::disk('public')->delete($imagePath);
@@ -112,19 +135,51 @@ class ProductController extends Controller
             $newImagePath = $request->file('image')->store('products', 'public');
         }
 
+        $targetStock = (int) $validated['stock'];
+
         try {
-            DB::transaction(function () use ($product, $validated, $newImagePath, $request) {
-                $product->fill([
-                    ...$validated,
+            $updatedProduct = DB::transaction(function () use ($product, $validated, $newImagePath, $request, $targetStock) {
+                // Kunci baris terkini: delta stok dihitung terhadap nilai aktual di
+                // database, bukan nilai lama yang tampil saat form dimuat.
+                $locked = Product::query()->lockForUpdate()->findOrFail($product->id);
+                $currentStock = (int) $locked->stock;
+                $hasVariants = $locked->variants()->exists();
+
+                $attributes = $validated;
+                unset($attributes['stock'], $attributes['stock_reason'], $attributes['image']);
+
+                $locked->fill([
+                    ...$attributes,
                     'is_active' => $request->boolean('is_active'),
                     'is_featured' => $request->boolean('is_featured'),
                 ]);
 
                 if ($newImagePath) {
-                    $product->image = $newImagePath;
+                    $locked->image = $newImagePath;
                 }
 
-                $product->save();
+                $locked->save();
+
+                // Produk ber-varian tidak mengubah stok utama lewat form produk.
+                if (! $hasVariants && $targetStock !== $currentStock) {
+                    $reason = trim((string) ($validated['stock_reason'] ?? ''));
+
+                    if ($reason === '') {
+                        throw ValidationException::withMessages([
+                            'stock_reason' => 'Alasan perubahan stok wajib diisi.',
+                        ]);
+                    }
+
+                    $this->stockMovements->applyToProduct(
+                        $locked->id,
+                        $targetStock - $currentStock,
+                        StockMovement::TYPE_ADJUSTMENT,
+                        $reason,
+                        $request->user(),
+                    );
+                }
+
+                return $locked;
             });
         } catch (\Throwable $e) {
             if ($newImagePath) {
@@ -137,8 +192,8 @@ class ProductController extends Controller
             $this->deleteImageFileIfUnused($product, $oldImagePath);
         }
 
-        return redirect()->route('admin.products.edit', $product->slug)
-            ->with('success', "Produk {$product->name} berhasil diperbarui.");
+        return redirect()->route('admin.products.edit', $updatedProduct->slug)
+            ->with('success', "Produk {$updatedProduct->name} berhasil diperbarui.");
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -189,6 +244,7 @@ class ProductController extends Controller
             'price' => ['required', 'integer', 'min:0'],
             'compare_at_price' => ['nullable', 'integer', 'min:0', 'gt:price'],
             'stock' => ['required', 'integer', 'min:0'],
+            'stock_reason' => ['nullable', 'string', 'max:500'],
             'is_active' => ['nullable', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
             'image' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],

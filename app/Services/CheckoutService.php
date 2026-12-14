@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\ShippingMethod;
 use App\Models\User;
+use App\Models\StockMovement;
 use App\Models\UserAddress;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +18,10 @@ use Illuminate\Validation\ValidationException;
 
 class CheckoutService
 {
-    public function __construct(private readonly CartService $cartService) {}
+    public function __construct(
+        private readonly CartService $cartService,
+        private readonly StockMovementService $stockMovements,
+    ) {}
 
     public function placeOrder(User $user, int $addressId, int $shippingMethodId, int $paymentMethodId, ?string $notes): Order
     {
@@ -116,11 +120,9 @@ class CheckoutService
                 $lineSubtotal = $unitPrice * $item->quantity;
                 $subtotal += $lineSubtotal;
 
-                if ($variant) {
-                    $variant->decrement('stock', $item->quantity);
-                } else {
-                    $product->decrement('stock', $item->quantity);
-                }
+                // Pengurangan stok dilakukan sesudah pesanan dibuat (di bawah) melalui
+                // StockMovementService agar tercatat di ledger dalam transaksi yang sama.
+                // Baris produk/varian yang terkunci di sini menahan stok hingga komit.
 
                 $variantDescription = collect([
                     $variant?->size ? 'Ukuran '.$variant->size : null,
@@ -190,6 +192,30 @@ class CheckoutService
 
             foreach ($lines as $line) {
                 $order->items()->create($line);
+            }
+
+            // Catat pengurangan stok per item ke bucket yang sama dengan penjualan.
+            // Kegagalan ledger di sini me-rollback seluruh checkout (pesanan, stok, keranjang).
+            foreach ($lines as $line) {
+                if ($line['product_variant_id']) {
+                    $this->stockMovements->applyToVariant(
+                        $line['product_variant_id'],
+                        -$line['quantity'],
+                        StockMovement::TYPE_SALE_OUT,
+                        'Penjualan melalui checkout',
+                        $user,
+                        $order,
+                    );
+                } else {
+                    $this->stockMovements->applyToProduct(
+                        $line['product_id'],
+                        -$line['quantity'],
+                        StockMovement::TYPE_SALE_OUT,
+                        'Penjualan melalui checkout',
+                        $user,
+                        $order,
+                    );
+                }
             }
 
             if ($qrisSnapshotPath !== null

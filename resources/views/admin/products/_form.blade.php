@@ -32,9 +32,19 @@
         </select>
     </div>
 
+    @php $hasVariants = $product->exists && $product->variants()->exists(); @endphp
     <div>
         <label for="product-stock" class="{{ $labelClass }}">Stok <span class="text-red-600">*</span></label>
-        <input id="product-stock" name="stock" type="number" min="0" step="1" value="{{ old('stock', $product->stock ?? 0) }}" required class="{{ $inputClass }}">
+        <input id="product-stock" name="stock" type="number" min="0" step="1" value="{{ old('stock', $product->stock ?? 0) }}" required class="{{ $inputClass }}" @readonly($hasVariants)>
+        @if ($hasVariants)
+            <p class="mt-1 text-xs font-semibold text-merso-navy">Produk ini memiliki varian — stok utama tidak digunakan untuk penjualan dan tidak diubah dari form ini. Kelola stok melalui varian produk.</p>
+        @endif
+    </div>
+
+    <div>
+        <label for="product-stock-reason" class="{{ $labelClass }}">Alasan Perubahan Stok</label>
+        <input id="product-stock-reason" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="{{ $inputClass }}">
+        <p class="mt-1 text-xs text-slate-400">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
     </div>
 
     <div>

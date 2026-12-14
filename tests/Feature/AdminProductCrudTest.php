@@ -223,6 +223,7 @@ class AdminProductCrudTest extends TestCase
                 'price' => 80000,
                 'compare_at_price' => null,
                 'stock' => 0,
+                'stock_reason' => 'Penyesuaian stok uji deaktif produk',
                 'is_active' => null,
             ]))
             ->assertRedirect(route('admin.products.edit', $product->slug));
@@ -328,6 +329,7 @@ class AdminProductCrudTest extends TestCase
                 'sku' => 'MRS-TUM-002-PTH',
                 'price' => 47000,
                 'stock' => 4,
+                'stock_reason' => 'Koreksi stok varian uji',
                 'is_active' => '1',
             ])
             ->assertRedirect(route('admin.products.variants.index', $mug->slug));
