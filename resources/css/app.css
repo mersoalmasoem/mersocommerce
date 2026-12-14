@@ -8,4 +8,39 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-merso-primary: #1D5BA8;
+    --color-merso-navy: #303489;
+    --color-merso-light: #E9F5FC;
+    --color-merso-accent: #F5F177;
+    --color-merso-dark: #374151;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    @apply bg-white font-sans text-merso-dark antialiased;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.animate-float-soft {
+    animation: float-soft 5s ease-in-out infinite;
+}
+
+.hero-slide {
+    transition: opacity 700ms ease, transform 700ms ease;
 }
