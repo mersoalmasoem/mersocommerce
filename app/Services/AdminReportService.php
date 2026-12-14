@@ -239,6 +239,26 @@ class AdminReportService
     }
 
     /**
+     * Produk terlaris terbatas untuk dashboard (jendela yang sama dengan tren harian).
+     *
+     * @return Collection<int, array{product_name: string, product_sku: string, quantity: int, revenue: float, transactions: int}>
+     */
+    public function topProductsBetween(Carbon $from, Carbon $to, int $limit = 5): Collection
+    {
+        return $this->buildTopProducts($from, $to, $limit);
+    }
+
+    /**
+     * Ringkasan inventori yang sama dengan halaman laporan, dipakai ulang dashboard.
+     *
+     * @return array<string, mixed>
+     */
+    public function inventorySummary(): array
+    {
+        return $this->buildInventorySummary();
+    }
+
+    /**
      * Tren pendapatan harian; hari tanpa transaksi tetap muncul dengan nilai 0.
      *
      * @return Collection<int, array{date: string, revenue: float, orders: int}>
