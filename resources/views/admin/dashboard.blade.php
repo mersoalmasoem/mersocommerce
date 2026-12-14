@@ -63,7 +63,7 @@
             ['Total Pesanan', $num($stats['totalOrders']), route('admin.orders.index')],
             ['Total Produk Aktif', $num($stats['totalActiveProducts']), route('admin.products.index')],
             ['Total Kategori', $num($stats['totalCategories']), route('admin.categories.index')],
-            ['Total Pelanggan', $num($stats['totalCustomers']), null],
+            ['Total Pelanggan', $num($stats['totalCustomers']), route('admin.customers.index')],
             ['Total Stok Produk Utama', $num($stats['totalStock']), route('admin.products.index')],
         ] as [$label, $value, $href])
             @if ($href)
