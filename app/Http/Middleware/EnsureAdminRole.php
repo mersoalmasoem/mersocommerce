@@ -9,26 +9,18 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureAdminRole
 {
     /**
-     * Melindungi route admin berdasarkan role.
+     * Melindungi seluruh area admin: hanya super_admin yang boleh masuk.
      *
      * - Tamu diarahkan ke login admin (dengan intended URL).
-     * - Customer dan admin dengan role yang tidak diizinkan mendapat 403.
-     * - Super admin selalu diizinkan.
-     * - Tanpa parameter role: semua akun admin (role non-customer) diizinkan.
+     * - Customer dan role lain manapun mendapat 403.
      */
-    public function handle(Request $request, Closure $next, string ...$roles): Response
+    public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()) {
             return redirect()->guest(route('admin.login'));
         }
 
-        $user = $request->user();
-
-        if (! $user->isAdmin()) {
-            abort(403);
-        }
-
-        if ($roles !== [] && ! $user->hasAccessToAdminArea($roles)) {
+        if (! $request->user()->isSuperAdmin()) {
             abort(403);
         }
 

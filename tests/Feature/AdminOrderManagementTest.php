@@ -21,7 +21,7 @@ class AdminOrderManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $adminPesanan;
+    private User $superAdmin;
 
     private ShippingMethod $shipping;
 
@@ -37,7 +37,7 @@ class AdminOrderManagementTest extends TestCase
         $this->seed(ShippingMethodSeeder::class);
         $this->seed(PaymentMethodSeeder::class);
 
-        $this->adminPesanan = $this->userWithRole(User::ROLE_ADMIN_PESANAN);
+        $this->superAdmin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $this->shipping = ShippingMethod::where('name', 'Ekspedisi Reguler (Contoh)')->firstOrFail();
         $this->payment = PaymentMethod::where('code', 'transfer_bank')->firstOrFail();
     }
@@ -110,7 +110,7 @@ class AdminOrderManagementTest extends TestCase
         $orderB = $this->mugOrder($customerB);
         $orderB->forceFill(['created_at' => now()->subDays(10)])->save();
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders')
             ->assertOk()
             ->assertSee($orderA->order_number)
@@ -118,27 +118,27 @@ class AdminOrderManagementTest extends TestCase
             ->assertSee('satu@example.com');
 
         // Pencarian email pelanggan
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders?q=dua@example.com')
             ->assertOk()
             ->assertSee($orderB->order_number)
             ->assertDontSee($orderA->order_number);
 
         // Pencarian nomor pesanan
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders?q='.$orderA->order_number)
             ->assertOk()
             ->assertSee($orderA->order_number)
             ->assertDontSee($orderB->order_number);
 
         // Filter status pembayaran
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders?payment_status=pending')
             ->assertOk()
             ->assertSee($orderA->order_number);
 
         // Filter tanggal: hanya pesanan 10 hari lalu yang masuk rentang lama
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders?date_from='.now()->subDays(20)->toDateString().'&date_to='.now()->subDays(5)->toDateString())
             ->assertOk()
             ->assertSee($orderB->order_number)
@@ -150,7 +150,7 @@ class AdminOrderManagementTest extends TestCase
         $customer = $this->customerWithAddress(['name' => 'Pembeli Detail', 'email' => 'detail@example.com']);
         $order = $this->mugOrder($customer);
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/orders/'.$order->order_number)
             ->assertOk()
             ->assertSee($order->order_number)
@@ -169,7 +169,7 @@ class AdminOrderManagementTest extends TestCase
         $order = $this->mugOrder($customer);
         $totalBefore = (string) $order->total_amount;
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/verify-payment')
             ->assertRedirect(route('admin.orders.show', $order->order_number));
 
@@ -177,12 +177,12 @@ class AdminOrderManagementTest extends TestCase
         $this->assertSame('paid', $order->payment_status);
         $this->assertSame('processing', $order->order_status);
         $this->assertNotNull($order->payment_verified_at);
-        $this->assertSame($this->adminPesanan->id, $order->payment_verified_by);
+        $this->assertSame($this->superAdmin->id, $order->payment_verified_by);
         $this->assertSame($totalBefore, (string) $order->total_amount);
         $this->assertSame(2, $order->statusHistories()->count()); // payment + order
 
         // Verifikasi kedua ditolak
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/verify-payment')
             ->assertSessionHasErrors('payment_status');
 
@@ -200,12 +200,12 @@ class AdminOrderManagementTest extends TestCase
         $order = $this->mugOrder($customer);
 
         // Alasan wajib
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/reject-payment', ['reason' => ''])
             ->assertSessionHasErrors('reason');
         $this->assertSame('pending', $order->refresh()->payment_status);
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/reject-payment', ['reason' => 'Bukti transfer tidak ditemukan di mutasi.'])
             ->assertRedirect(route('admin.orders.show', $order->order_number));
 
@@ -215,7 +215,7 @@ class AdminOrderManagementTest extends TestCase
         $this->assertSame('pending', $order->order_status);
 
         // Setelah pembayaran yang benar dikonfirmasi, admin dapat memverifikasi lagi.
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/verify-payment')
             ->assertRedirect(route('admin.orders.show', $order->order_number));
 
@@ -230,19 +230,19 @@ class AdminOrderManagementTest extends TestCase
         $order = $this->mugOrder($customer);
 
         // Belum lunas tidak dapat diproses
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'processing'])
             ->assertSessionHasErrors('order_status');
         $this->assertSame('pending', $order->refresh()->order_status);
 
         // Tidak dapat langsung dikirim/diselesaikan dari pending
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', [
                 'order_status' => 'shipped', 'courier_name' => 'JNE', 'tracking_number' => 'RESI123',
             ])
             ->assertSessionHasErrors('order_status');
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'completed'])
             ->assertSessionHasErrors('order_status');
 
@@ -255,17 +255,17 @@ class AdminOrderManagementTest extends TestCase
         $customer = $this->customerWithAddress();
         $order = $this->mugOrder($customer);
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/verify-payment');
         $this->assertSame('processing', $order->refresh()->order_status);
 
         // Kurir dan resi wajib
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'shipped'])
             ->assertSessionHasErrors(['courier_name', 'tracking_number']);
         $this->assertNull($order->refresh()->tracking_number);
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', [
                 'order_status' => 'shipped',
                 'courier_name' => 'JNE REG',
@@ -288,13 +288,13 @@ class AdminOrderManagementTest extends TestCase
             ->assertSee('MRS-RESI-001');
 
         // Selesaikan dari shipped
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'completed'])
             ->assertRedirect(route('admin.orders.show', $order->order_number));
         $this->assertSame('completed', $order->refresh()->order_status);
 
         // Status akhir tidak dapat diubah lagi (termasuk dibatalkan).
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'cancelled', 'reason' => 'Alasan uji'])
             ->assertSessionHasErrors('order_status');
         $this->assertSame('completed', $order->refresh()->order_status);
@@ -318,15 +318,15 @@ class AdminOrderManagementTest extends TestCase
         $this->assertSame($mugStockBefore - 2, $mug->refresh()->stock);
         $this->assertSame($variantStockBefore - 1, $xl->refresh()->stock);
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/verify-payment');
 
         // Alasan pembatalan wajib
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'cancelled', 'reason' => ''])
             ->assertSessionHasErrors('reason');
 
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', [
                 'order_status' => 'cancelled',
                 'reason' => 'Stok varian bermasalah, pesanan dibatalkan admin.',
@@ -343,22 +343,20 @@ class AdminOrderManagementTest extends TestCase
         $this->assertSame(2, $order->items()->count()); // item & total tidak berubah
 
         // Pembatalan kedua tidak terjadi dan stok tidak bertambah dua kali.
-        $this->actingAs($this->adminPesanan)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'cancelled', 'reason' => 'Percobaan kedua'])
             ->assertSessionHasErrors('order_status');
         $this->assertSame($mugStockBefore, $mug->refresh()->stock);
     }
 
-    public function test_only_pesanan_admins_and_super_admin_can_manage_orders(): void
+    public function test_only_super_admin_can_manage_orders(): void
     {
         $customer = $this->customerWithAddress();
         $order = $this->mugOrder($customer);
 
-        $adminProduk = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
-        $adminLaporan = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
         $superAdmin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
-        foreach ([$adminProduk, $adminLaporan, $customer] as $user) {
+        foreach ([$customer] as $user) {
             $this->actingAs($user)->get('/admin/orders')->assertForbidden();
             $this->actingAs($user)->get('/admin/orders/'.$order->order_number)->assertForbidden();
             $this->actingAs($user)->post('/admin/orders/'.$order->order_number.'/verify-payment')->assertForbidden();

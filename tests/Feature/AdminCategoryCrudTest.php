@@ -17,7 +17,7 @@ class AdminCategoryCrudTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $adminProduk;
+    private User $superAdmin;
 
     protected function setUp(): void
     {
@@ -26,7 +26,7 @@ class AdminCategoryCrudTest extends TestCase
         $this->seed(CategorySeeder::class);
         $this->seed(ProductSeeder::class);
 
-        $this->adminProduk = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
+        $this->superAdmin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
     }
 
     private function userWithRole(string $role, array $attributes = []): User
@@ -64,7 +64,7 @@ class AdminCategoryCrudTest extends TestCase
         ], $overrides);
     }
 
-    public function test_admin_produk_can_open_category_list_with_search_filter_and_product_counts(): void
+    public function test_super_admin_can_open_category_list_with_search_filter_and_product_counts(): void
     {
         Category::create([
             'name' => 'Kategori Tersembunyi',
@@ -72,20 +72,20 @@ class AdminCategoryCrudTest extends TestCase
             'is_active' => false,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/categories')
             ->assertOk()
             ->assertSee('Apparel')
             ->assertSee('4')
             ->assertSee('Kelola Kategori');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/categories?q=Tas')
             ->assertOk()
             ->assertSee('Tas & Totebag')
             ->assertDontSee('Apparel');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/categories?status=inactive')
             ->assertOk()
             ->assertSee('Kategori Tersembunyi')
@@ -108,11 +108,9 @@ class AdminCategoryCrudTest extends TestCase
         $this->assertTrue($category->is_active);
     }
 
-    public function test_other_roles_customers_and_guests_cannot_access_category_crud(): void
+    public function test_customers_and_guests_cannot_access_category_crud(): void
     {
         $targets = [
-            $this->userWithRole(User::ROLE_ADMIN_PESANAN),
-            $this->userWithRole(User::ROLE_ADMIN_LAPORAN),
             $this->userWithRole(User::ROLE_CUSTOMER),
         ];
 
@@ -135,17 +133,17 @@ class AdminCategoryCrudTest extends TestCase
 
     public function test_category_validation_requires_name_and_unique_slug(): void
     {
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', [])
             ->assertSessionHasErrors('name');
 
         $apparel = Category::where('slug', 'apparel')->firstOrFail();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', $this->categoryPayload(['slug' => $apparel->slug]))
             ->assertSessionHasErrors('slug');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', $this->categoryPayload(['slug' => 'Slug Tidak Valid!']))
             ->assertSessionHasErrors('slug');
     }
@@ -154,7 +152,7 @@ class AdminCategoryCrudTest extends TestCase
     {
         Storage::fake('public');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', $this->categoryPayload([
                 'image' => $this->fakePng('kategori-uji.png'),
             ]))
@@ -170,13 +168,13 @@ class AdminCategoryCrudTest extends TestCase
     {
         Storage::fake('public');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', $this->categoryPayload([
                 'image' => UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf'),
             ]))
             ->assertSessionHasErrors('image');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories', $this->categoryPayload([
                 'image' => $this->fakePng('raksasa.png', 11000),
             ]))
@@ -197,7 +195,7 @@ class AdminCategoryCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/categories/'.$category->slug, $this->categoryPayload([
                 'name' => $category->name,
                 'slug' => $category->slug,
@@ -225,7 +223,7 @@ class AdminCategoryCrudTest extends TestCase
         ]);
         $apparel = Category::where('slug', 'apparel')->firstOrFail();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/categories/'.$category->slug, $this->categoryPayload([
                 'name' => $category->name,
                 'slug' => $apparel->slug, // slug duplikat -> gagal
@@ -246,12 +244,12 @@ class AdminCategoryCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/categories/'.$category->slug.'/toggle-active')
             ->assertRedirect(route('admin.categories.index'));
         $this->assertFalse($category->refresh()->is_active);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/categories/'.$category->slug, $this->categoryPayload([
                 'name' => 'Kategori Toggle Revisi',
                 'slug' => $category->slug,
@@ -273,7 +271,7 @@ class AdminCategoryCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->delete('/admin/categories/'.$empty->slug)
             ->assertRedirect(route('admin.categories.index'));
         $this->assertDatabaseMissing('categories', ['id' => $empty->id]);
@@ -281,7 +279,7 @@ class AdminCategoryCrudTest extends TestCase
         $apparel = Category::where('slug', 'apparel')->firstOrFail();
         $productCountBefore = Product::where('category_id', $apparel->id)->count();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->delete('/admin/categories/'.$apparel->slug)
             ->assertRedirect(route('admin.categories.index'))
             ->assertSessionHas('error');
@@ -299,7 +297,7 @@ class AdminCategoryCrudTest extends TestCase
         ]);
 
         // Dropdown form produk hanya menampilkan kategori aktif.
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/products/create')
             ->assertOk()
             ->assertSee('Apparel')
@@ -307,7 +305,7 @@ class AdminCategoryCrudTest extends TestCase
 
         // Server menolak produk baru pada kategori nonaktif.
         $apparel = Category::where('slug', 'apparel')->firstOrFail();
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', [
                 'name' => 'Produk di Kategori Nonaktif',
                 'sku' => 'MRS-UJI-NONAKTIF',
@@ -329,7 +327,7 @@ class AdminCategoryCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, [
                 'name' => 'Produk Lama Revisi',
                 'sku' => $product->sku,

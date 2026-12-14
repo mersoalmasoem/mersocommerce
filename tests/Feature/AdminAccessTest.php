@@ -48,58 +48,33 @@ class AdminAccessTest extends TestCase
 
         $this->actingAs($admin)->get('/admin')->assertOk();
         $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('Kelola Produk');
+        $this->actingAs($admin)->get('/admin/categories')->assertOk()->assertSee('Kelola Kategori');
         $this->actingAs($admin)->get('/admin/orders')->assertOk()->assertSee('Kelola Pesanan');
+        $this->actingAs($admin)->get('/admin/payment-methods')->assertOk()->assertSee('Metode Pembayaran');
+        $this->actingAs($admin)->get('/admin/shipping-methods')->assertOk()->assertSee('Metode Pengiriman');
         $this->actingAs($admin)->get('/admin/reports')->assertOk()->assertSee('Laporan');
     }
 
-    public function test_admin_produk_can_only_access_product_area(): void
+    public function test_customer_cannot_access_any_admin_area_including_methods_and_reports(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
+        $customer = $this->userWithRole(User::ROLE_CUSTOMER);
 
-        $this->actingAs($admin)->get('/admin')->assertOk();
-        $this->actingAs($admin)->get('/admin/products')->assertOk();
-        $this->actingAs($admin)->get('/admin/orders')->assertForbidden();
-        $this->actingAs($admin)->get('/admin/reports')->assertForbidden();
+        foreach (['/admin', '/admin/products', '/admin/categories', '/admin/orders', '/admin/reports', '/admin/payment-methods', '/admin/shipping-methods'] as $url) {
+            $this->actingAs($customer)->get($url)->assertForbidden();
+        }
     }
 
-    public function test_admin_pesanan_can_only_access_order_area(): void
+    public function test_sidebar_shows_all_menus_for_super_admin(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_PESANAN);
-
-        $this->actingAs($admin)->get('/admin')->assertOk();
-        $this->actingAs($admin)->get('/admin/orders')->assertOk();
-        $this->actingAs($admin)->get('/admin/products')->assertForbidden();
-        $this->actingAs($admin)->get('/admin/reports')->assertForbidden();
-    }
-
-    public function test_admin_laporan_can_only_access_report_area(): void
-    {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
-
-        $this->actingAs($admin)->get('/admin')->assertOk();
-        $this->actingAs($admin)->get('/admin/reports')->assertOk();
-        $this->actingAs($admin)->get('/admin/products')->assertForbidden();
-        $this->actingAs($admin)->get('/admin/orders')->assertForbidden();
-    }
-
-    public function test_sidebar_menu_follows_role(): void
-    {
-        $adminProduk = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
-
-        $this->actingAs($adminProduk)
+        $this->actingAs($this->userWithRole(User::ROLE_SUPER_ADMIN))
             ->get('/admin')
             ->assertOk()
             ->assertSee('Kelola Produk')
-            ->assertDontSee('Kelola Pesanan')
-            ->assertDontSee('Laporan & Statistik', false);
-
-        $adminLaporan = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
-
-        $this->actingAs($adminLaporan)
-            ->get('/admin')
-            ->assertOk()
-            ->assertSee('Laporan & Statistik', false)
-            ->assertDontSee('Kelola Produk');
+            ->assertSee('Kelola Kategori')
+            ->assertSee('Kelola Pesanan')
+            ->assertSee('Metode Pembayaran')
+            ->assertSee('Metode Pengiriman')
+            ->assertSee('Laporan & Statistik', false);
     }
 
     public function test_admin_can_login_and_logout_via_admin_login(): void
@@ -145,7 +120,7 @@ class AdminAccessTest extends TestCase
 
     public function test_logged_in_admin_is_redirected_from_admin_login_to_dashboard(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
         $this->actingAs($admin)
             ->get('/admin/login')
@@ -154,7 +129,7 @@ class AdminAccessTest extends TestCase
 
     public function test_user_cannot_change_own_role_via_profile_update(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_PRODUK, ['email' => 'own@example.com']);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'own@example.com']);
 
         $this->actingAs($admin)
             ->put('/account/profile', [
@@ -165,7 +140,7 @@ class AdminAccessTest extends TestCase
             ])
             ->assertRedirect(route('account'));
 
-        $this->assertSame(User::ROLE_ADMIN_PRODUK, $admin->refresh()->role);
+        $this->assertSame(User::ROLE_SUPER_ADMIN, $admin->refresh()->role);
     }
 
     public function test_dashboard_shows_statistics_from_database(): void

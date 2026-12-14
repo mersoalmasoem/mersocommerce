@@ -81,13 +81,11 @@ class AdminPaymentMethodTest extends TestCase
         $this->get('/admin/payment-methods')->assertRedirect(route('admin.login'));
         $this->post('/admin/payment-methods', $this->bankPayload())->assertRedirect(route('admin.login'));
 
-        foreach ([User::ROLE_CUSTOMER, User::ROLE_ADMIN_PRODUK, User::ROLE_ADMIN_PESANAN, User::ROLE_ADMIN_LAPORAN] as $role) {
-            $this->actingAs($this->userWithRole($role))
-                ->get('/admin/payment-methods')->assertForbidden();
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
+            ->get('/admin/payment-methods')->assertForbidden();
 
-            $this->actingAs($this->userWithRole($role))
-                ->post('/admin/payment-methods', $this->bankPayload())->assertForbidden();
-        }
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
+            ->post('/admin/payment-methods', $this->bankPayload())->assertForbidden();
 
         $this->actingAs($this->superAdmin)
             ->get('/admin/payment-methods')
@@ -99,10 +97,9 @@ class AdminPaymentMethodTest extends TestCase
             ->assertOk()
             ->assertSee('Metode Pembayaran');
 
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PRODUK))
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
             ->get('/admin')
-            ->assertOk()
-            ->assertDontSee('Metode Pembayaran');
+            ->assertForbidden();
     }
 
     public function test_super_admin_can_create_complete_bank_transfer_method(): void

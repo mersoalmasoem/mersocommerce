@@ -39,9 +39,7 @@
         <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-7" aria-labelledby="recent-orders-title">
             <div class="flex items-center justify-between gap-3">
                 <h2 id="recent-orders-title" class="text-lg font-extrabold text-merso-navy">Pesanan Terbaru</h2>
-                @if (auth()->user()->hasAccessToAdminArea('admin_pesanan'))
-                    <a href="{{ route('admin.orders.index') }}" class="text-sm font-bold text-merso-primary transition hover:text-merso-navy">Kelola Pesanan →</a>
-                @endif
+                <a href="{{ route('admin.orders.index') }}" class="text-sm font-bold text-merso-primary transition hover:text-merso-navy">Kelola Pesanan →</a>
             </div>
 
             @if ($recentOrders->isEmpty())

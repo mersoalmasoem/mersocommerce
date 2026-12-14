@@ -129,27 +129,18 @@ class AdminReportTest extends TestCase
         $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
             ->get('/admin/reports')->assertForbidden();
 
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PRODUK))
-            ->get('/admin/reports')->assertForbidden();
-
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PESANAN))
-            ->get('/admin/reports')->assertForbidden();
-
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_LAPORAN))
+        $this->actingAs($this->userWithRole(User::ROLE_SUPER_ADMIN))
             ->get('/admin/reports')
             ->assertOk()
             ->assertSee('Laporan & Statistik')
             ->assertSee('Tren Pendapatan Harian')
             ->assertDontSee('akan dibangun pada tahap berikutnya');
-
-        $this->actingAs($this->userWithRole(User::ROLE_SUPER_ADMIN))
-            ->get('/admin/reports')->assertOk();
     }
 
     public function test_revenue_only_counts_paid_and_not_cancelled_orders_in_period(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $this->makeOrder($customer, [
@@ -245,7 +236,7 @@ class AdminReportTest extends TestCase
     public function test_revenue_falls_back_to_created_at_when_verified_at_is_null(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
         $this->makeOrder($customer, [
             'subtotal' => 20000, 'total_amount' => 20000,
@@ -263,7 +254,7 @@ class AdminReportTest extends TestCase
     public function test_period_presets_filter_by_verified_date(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         foreach ([[0, 10000], [6, 20000], [20, 30000], [40, 40000]] as [$daysAgo, $amount]) {
@@ -284,7 +275,7 @@ class AdminReportTest extends TestCase
     public function test_custom_range_with_reversed_dates_is_normalized(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $this->makeOrder($customer, [
@@ -307,7 +298,7 @@ class AdminReportTest extends TestCase
     public function test_daily_trend_zero_fills_missing_days(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $this->makeOrder($customer, [
@@ -330,7 +321,7 @@ class AdminReportTest extends TestCase
     public function test_top_products_group_variants_and_use_snapshot_names(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $category = Category::create(['name' => 'Apparel', 'slug' => 'apparel', 'is_active' => true]);
         $product = Product::create([
             'category_id' => $category->id,
@@ -380,7 +371,7 @@ class AdminReportTest extends TestCase
     public function test_top_categories_use_current_product_category(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $apparel = Category::create(['name' => 'Apparel', 'slug' => 'apparel', 'is_active' => true]);
         $souvenir = Category::create(['name' => 'Souvenir', 'slug' => 'souvenir', 'is_active' => true]);
 
@@ -411,7 +402,7 @@ class AdminReportTest extends TestCase
     public function test_payment_and_shipping_method_breakdown_only_counts_revenue_orders(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $payment = PaymentMethod::create(['name' => 'Transfer Bank Manual', 'code' => 'transfer_bank', 'is_active' => true]);
         $shipping = ShippingMethod::create(['name' => 'Ambil di Toko', 'cost' => 0, 'is_active' => true]);
         $now = Carbon::now();
@@ -441,7 +432,7 @@ class AdminReportTest extends TestCase
 
     public function test_empty_report_renders_without_errors(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
         $response = $this->actingAs($admin)->get(route('admin.reports.index'))->assertOk();
         $report = $response->viewData('report');
@@ -460,7 +451,7 @@ class AdminReportTest extends TestCase
     public function test_comparison_against_previous_period_of_equal_duration(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         // Periode terpilih (kustom 3 hari): now-2 .. now. Periode sebelumnya: now-5 .. now-3.
@@ -523,7 +514,7 @@ class AdminReportTest extends TestCase
     public function test_comparison_handles_empty_previous_period_without_division_by_zero(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $this->makeOrder($customer, [
@@ -550,7 +541,7 @@ class AdminReportTest extends TestCase
 
     public function test_comparison_with_both_periods_empty_has_no_percent(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
         $comparison = $this->reportFor($admin)['comparison'];
 
@@ -564,7 +555,7 @@ class AdminReportTest extends TestCase
     public function test_sales_export_xlsx_follows_report_period_and_revenue_scope(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $this->makeOrder($customer, [
@@ -634,7 +625,7 @@ class AdminReportTest extends TestCase
     public function test_top_products_export_xlsx_is_not_limited_to_ten_and_uses_snapshot(): void
     {
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $now = Carbon::now();
 
         $items = [];
@@ -709,14 +700,8 @@ class AdminReportTest extends TestCase
         $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
             ->get('/admin/reports/export/sales')->assertForbidden();
 
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PRODUK))
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
             ->get('/admin/reports/export/top-products')->assertForbidden();
-
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PESANAN))
-            ->get('/admin/reports/export/sales')->assertForbidden();
-
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_LAPORAN))
-            ->get('/admin/reports/export/sales')->assertOk();
 
         $this->actingAs($this->userWithRole(User::ROLE_SUPER_ADMIN))
             ->get('/admin/reports/export/top-products')->assertOk();
@@ -724,7 +709,7 @@ class AdminReportTest extends TestCase
 
     public function test_exports_render_headers_for_empty_periods(): void
     {
-        $admin = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
         $salesSheet = $this->downloadSheet($this->actingAs($admin)->get(route('admin.reports.export.sales'))->assertOk());
         $this->assertSame(

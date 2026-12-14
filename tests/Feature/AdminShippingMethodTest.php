@@ -81,13 +81,11 @@ class AdminShippingMethodTest extends TestCase
         $this->get('/admin/shipping-methods')->assertRedirect(route('admin.login'));
         $this->post('/admin/shipping-methods', $this->shippingPayload())->assertRedirect(route('admin.login'));
 
-        foreach ([User::ROLE_CUSTOMER, User::ROLE_ADMIN_PRODUK, User::ROLE_ADMIN_PESANAN, User::ROLE_ADMIN_LAPORAN] as $role) {
-            $this->actingAs($this->userWithRole($role))
-                ->get('/admin/shipping-methods')->assertForbidden();
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
+            ->get('/admin/shipping-methods')->assertForbidden();
 
-            $this->actingAs($this->userWithRole($role))
-                ->post('/admin/shipping-methods', $this->shippingPayload())->assertForbidden();
-        }
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
+            ->post('/admin/shipping-methods', $this->shippingPayload())->assertForbidden();
 
         $this->actingAs($this->superAdmin)
             ->get('/admin/shipping-methods')
@@ -99,10 +97,9 @@ class AdminShippingMethodTest extends TestCase
             ->assertOk()
             ->assertSee('Metode Pengiriman');
 
-        $this->actingAs($this->userWithRole(User::ROLE_ADMIN_PRODUK))
+        $this->actingAs($this->userWithRole(User::ROLE_CUSTOMER))
             ->get('/admin')
-            ->assertOk()
-            ->assertDontSee('Metode Pengiriman');
+            ->assertForbidden();
     }
 
     public function test_super_admin_can_create_and_update_shipping_method(): void

@@ -20,7 +20,7 @@ class AdminProductCrudTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $adminProduk;
+    private User $superAdmin;
 
     private Category $category;
 
@@ -32,7 +32,7 @@ class AdminProductCrudTest extends TestCase
         $this->seed(ProductSeeder::class);
         $this->seed(ProductVariantSeeder::class);
 
-        $this->adminProduk = $this->userWithRole(User::ROLE_ADMIN_PRODUK);
+        $this->superAdmin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $this->category = Category::where('slug', 'apparel')->firstOrFail();
     }
 
@@ -76,22 +76,22 @@ class AdminProductCrudTest extends TestCase
         ], $overrides);
     }
 
-    public function test_admin_produk_can_open_product_list_with_search_filter_and_pagination(): void
+    public function test_super_admin_can_open_product_list_with_search_filter_and_pagination(): void
     {
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/products')
             ->assertOk()
             ->assertSee('Kaos MERSO Signature')
             ->assertSee('MRS-APR-001')
             ->assertSee('Apparel');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/products?q=MRS-TUM-002')
             ->assertOk()
             ->assertSee('Mug Keramik Bandung')
             ->assertDontSee('Kaos MERSO Signature');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->get('/admin/products?category_id='.$this->category->id.'&status=active')
             ->assertOk()
             ->assertSee('Hoodie Navy MERSO')
@@ -123,13 +123,11 @@ class AdminProductCrudTest extends TestCase
             ->assertSee('Kaos Uji Diskon');
     }
 
-    public function test_other_admin_roles_customers_and_guests_cannot_access_product_crud(): void
+    public function test_customers_and_guests_cannot_access_product_crud(): void
     {
-        $adminPesanan = $this->userWithRole(User::ROLE_ADMIN_PESANAN);
-        $adminLaporan = $this->userWithRole(User::ROLE_ADMIN_LAPORAN);
         $customer = $this->userWithRole(User::ROLE_CUSTOMER);
 
-        foreach ([$adminPesanan, $adminLaporan, $customer] as $user) {
+        foreach ([$customer] as $user) {
             $this->actingAs($user)->get('/admin/products')->assertForbidden();
             $this->actingAs($user)->get('/admin/products/create')->assertForbidden();
             $this->actingAs($user)->post('/admin/products', $this->productPayload())->assertForbidden();
@@ -149,27 +147,27 @@ class AdminProductCrudTest extends TestCase
 
     public function test_product_validation_requires_fields_and_unique_sku_slug(): void
     {
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', [])
             ->assertSessionHasErrors(['name', 'sku', 'category_id', 'price', 'stock']);
 
         $existing = Product::where('slug', 'kaos-merso-signature')->firstOrFail();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload([
                 'sku' => $existing->sku,
                 'slug' => $existing->slug,
             ]))
             ->assertSessionHasErrors(['sku', 'slug']);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload([
                 'price' => 50000,
                 'compare_at_price' => 40000,
             ]))
             ->assertSessionHasErrors('compare_at_price');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload(['stock' => -1]))
             ->assertSessionHasErrors('stock');
     }
@@ -178,7 +176,7 @@ class AdminProductCrudTest extends TestCase
     {
         Storage::fake('public');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload([
                 'image' => $this->fakePng('produk-baru.png', 5120), // 5 MB: di atas batas lama 2 MB, di bawah batas baru 10 MB
             ]))
@@ -198,13 +196,13 @@ class AdminProductCrudTest extends TestCase
     {
         Storage::fake('public');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload([
                 'image' => UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf'),
             ]))
             ->assertSessionHasErrors('image');
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products', $this->productPayload([
                 'image' => $this->fakePng('raksasa.png', 11000),
             ]))
@@ -217,7 +215,7 @@ class AdminProductCrudTest extends TestCase
     {
         $product = Product::where('slug', 'kaos-olahraga-merso')->firstOrFail();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, $this->productPayload([
                 'name' => 'Kaos Olahraga MERSO Revisi',
                 'sku' => $product->sku,
@@ -254,7 +252,7 @@ class AdminProductCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, $this->productPayload([
                 'name' => $product->name,
                 'sku' => $product->sku,
@@ -289,7 +287,7 @@ class AdminProductCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, $this->productPayload([
                 'name' => $product->name,
                 'sku' => $product->sku,
@@ -309,7 +307,7 @@ class AdminProductCrudTest extends TestCase
     {
         $mug = Product::where('slug', 'mug-keramik-bandung')->firstOrFail();
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants', [
                 'size' => null,
                 'color' => 'Putih',
@@ -323,7 +321,7 @@ class AdminProductCrudTest extends TestCase
         $variant = ProductVariant::where('sku', 'MRS-TUM-002-PTH')->firstOrFail();
         $this->assertSame($mug->id, $variant->product_id);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$mug->slug.'/variants/'.$variant->id, [
                 'size' => null,
                 'color' => 'Putih',
@@ -338,12 +336,12 @@ class AdminProductCrudTest extends TestCase
         $this->assertSame(47000, $variant->price);
         $this->assertSame(4, $variant->stock);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants/'.$variant->id.'/toggle-active')
             ->assertRedirect(route('admin.products.variants.index', $mug->slug));
         $this->assertFalse($variant->refresh()->is_active);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants/'.$variant->id.'/toggle-active');
         $this->assertTrue($variant->refresh()->is_active);
     }
@@ -355,28 +353,28 @@ class AdminProductCrudTest extends TestCase
         $existingVariant = ProductVariant::where('sku', 'MRS-APR-001-XL')->firstOrFail();
 
         // Tanpa ukuran dan warna
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants', [
                 'size' => '', 'color' => '', 'sku' => 'MRS-TUM-002-X', 'stock' => 1,
             ])
             ->assertSessionHasErrors('size');
 
         // SKU duplikat
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants', [
                 'color' => 'Hitam', 'sku' => 'MRS-APR-001-XL', 'stock' => 1,
             ])
             ->assertSessionHasErrors('sku');
 
         // Stok negatif
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->post('/admin/products/'.$mug->slug.'/variants', [
                 'color' => 'Hitam', 'sku' => 'MRS-TUM-002-HTM', 'stock' => -2,
             ])
             ->assertSessionHasErrors('stock');
 
         // Varian milik produk lain melalui URL produk yang salah -> 404
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$mug->slug.'/variants/'.$existingVariant->id, [
                 'size' => 'XL', 'sku' => 'MRS-APR-001-XL', 'stock' => 1,
             ])
@@ -397,7 +395,7 @@ class AdminProductCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->delete('/admin/products/'.$product->slug)
             ->assertRedirect(route('admin.products.index'));
 
@@ -434,7 +432,7 @@ class AdminProductCrudTest extends TestCase
             'subtotal' => 45000,
         ]);
 
-        $this->actingAs($this->adminProduk)
+        $this->actingAs($this->superAdmin)
             ->delete('/admin/products/'.$product->slug)
             ->assertRedirect(route('admin.products.index'));
 

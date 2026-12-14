@@ -72,7 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders/{order:order_number}', [OrderController::class, 'show'])->name('orders.show');
 });
 
-// Area admin: middleware admin.role mengalihkan tamu ke login admin dan menolak customer/role lain (403) di server.
+// Area admin: hanya super_admin. Middleware admin.role mengalihkan tamu ke login admin dan menolak customer/role lain (403) di server.
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [AdminLoginController::class, 'create'])->name('login');
@@ -82,10 +82,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin.role')->group(function () {
         Route::post('/logout', [AdminLoginController::class, 'destroy'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    });
-
-    // Manajemen metode pembayaran hanya untuk super admin; role admin lain ditolak middleware (403).
-    Route::middleware('admin.role:super_admin')->group(function () {
         Route::get('/payment-methods', [PaymentMethodController::class, 'index'])->name('payment-methods.index');
         Route::get('/payment-methods/create', [PaymentMethodController::class, 'create'])->name('payment-methods.create');
         Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->name('payment-methods.store');
@@ -101,9 +97,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/shipping-methods/{shippingMethod}', [ShippingMethodController::class, 'update'])->name('shipping-methods.update');
         Route::delete('/shipping-methods/{shippingMethod}', [ShippingMethodController::class, 'destroy'])->name('shipping-methods.destroy');
         Route::post('/shipping-methods/{shippingMethod}/toggle-active', [ShippingMethodController::class, 'toggleActive'])->name('shipping-methods.toggle-active');
-    });
-
-    Route::middleware('admin.role:admin_produk')->group(function () {
         Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
         Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
         Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
@@ -124,17 +117,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/categories/{category}', [AdminCategoryController::class, 'update'])->name('categories.update');
         Route::delete('/categories/{category}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
         Route::post('/categories/{category}/toggle-active', [AdminCategoryController::class, 'toggleActive'])->name('categories.toggle-active');
-    });
-
-    Route::middleware('admin.role:admin_pesanan')->group(function () {
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{order}/verify-payment', [AdminOrderController::class, 'verifyPayment'])->name('orders.verify-payment');
         Route::post('/orders/{order}/reject-payment', [AdminOrderController::class, 'rejectPayment'])->name('orders.reject-payment');
         Route::post('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.update-status');
-    });
-
-    Route::middleware('admin.role:admin_laporan')->group(function () {
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('/reports/export/sales', [ReportController::class, 'exportSales'])->name('reports.export.sales');
         Route::get('/reports/export/top-products', [ReportController::class, 'exportTopProducts'])->name('reports.export.top-products');
