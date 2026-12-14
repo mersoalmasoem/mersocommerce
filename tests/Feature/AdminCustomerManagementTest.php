@@ -8,6 +8,9 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Tests\TestCase;
 
 class AdminCustomerManagementTest extends TestCase
@@ -306,5 +309,338 @@ class AdminCustomerManagementTest extends TestCase
 
         $response->assertDontSee($customer->password);
         $response->assertDontSee($customer->remember_token ?? 'remember-token-value');
+    }
+
+    private function downloadSheet($response): Worksheet
+    {
+        $path = tempnam(sys_get_temp_dir(), 'merso-customers-').'.xlsx';
+        file_put_contents($path, $response->streamedContent());
+
+        try {
+            return IOFactory::load($path)->getActiveSheet();
+        } finally {
+            @unlink($path);
+        }
+    }
+
+    private function paidOrder(User $customer, float $total, Carbon $verifiedAt): Order
+    {
+        return $this->makeOrder($customer, [
+            'subtotal' => $total, 'total_amount' => $total,
+            'payment_status' => 'paid', 'order_status' => 'completed',
+            'created_at' => $verifiedAt->copy()->subDay(),
+            'payment_verified_at' => $verifiedAt,
+        ]);
+    }
+
+    public function test_joined_date_range_filter_includes_boundaries_and_normalizes_reversed_dates(): void
+    {
+        $now = Carbon::now();
+        $inRange = $this->makeCustomer(['name' => 'Di Dalam Rentang', 'email' => 'in@example.com', 'created_at' => $now->copy()->subDays(5)]);
+        $this->makeCustomer(['name' => 'Terlalu Lama', 'email' => 'old@example.com', 'created_at' => $now->copy()->subDays(20)]);
+        $this->makeCustomer(['name' => 'Baru Sekali Lagi', 'email' => 'new@example.com', 'created_at' => $now->copy()->subDay()]);
+
+        $from = $now->copy()->subDays(10)->toDateString();
+        $to = $now->copy()->subDays(1)->toDateString();
+
+        $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', ['joined_from' => $from, 'joined_to' => $to]))
+            ->assertOk()
+            ->assertSee('Di Dalam Rentang')
+            ->assertSee('Baru Sekali Lagi')
+            ->assertDontSee('Terlalu Lama');
+
+        // Rentang terbalik dinormalisasi dengan menukar tanggal.
+        $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', ['joined_from' => $to, 'joined_to' => $from]))
+            ->assertOk()
+            ->assertSee('Di Dalam Rentang')
+            ->assertDontSee('Terlalu Lama');
+
+        $this->assertNotNull($inRange);
+    }
+
+    public function test_paid_status_filters_with_and_without_paid_transactions(): void
+    {
+        $now = Carbon::now();
+        $withPaid = $this->makeCustomer(['name' => 'Pernah Lunas', 'email' => 'lunas@example.com']);
+        $this->paidOrder($withPaid, 50000, $now->copy()->subDay());
+
+        $pendingOnly = $this->makeCustomer(['name' => 'Hanya Pending', 'email' => 'pending@example.com']);
+        $this->makeOrder($pendingOnly, [
+            'subtotal' => 30000, 'total_amount' => 30000,
+            'payment_status' => 'pending', 'order_status' => 'pending',
+            'created_at' => $now->copy()->subDay(),
+        ]);
+
+        $cancelledPaidOnly = $this->makeCustomer(['name' => 'Hanya Batal Lunas', 'email' => 'batal@example.com']);
+        $this->makeOrder($cancelledPaidOnly, [
+            'subtotal' => 70000, 'total_amount' => 70000,
+            'payment_status' => 'paid', 'order_status' => 'cancelled',
+            'created_at' => $now->copy()->subDay(), 'payment_verified_at' => $now->copy()->subDay(),
+        ]);
+
+        $never = $this->makeCustomer(['name' => 'Belum Pernah Pesan', 'email' => 'never@example.com']);
+
+        $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', ['paid_filter' => 'with_paid']))
+            ->assertOk()
+            ->assertSee('Pernah Lunas')
+            ->assertDontSee('Hanya Pending')
+            ->assertDontSee('Hanya Batal Lunas')
+            ->assertDontSee('Belum Pernah Pesan');
+
+        $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', ['paid_filter' => 'without_paid']))
+            ->assertOk()
+            ->assertSee('Hanya Pending')
+            ->assertSee('Hanya Batal Lunas')
+            ->assertSee('Belum Pernah Pesan')
+            ->assertDontSee('lunas@example.com');
+    }
+
+    public function test_sorting_by_spending_and_transactions_including_customers_without_paid_orders(): void
+    {
+        $now = Carbon::now();
+
+        $a = $this->makeCustomer(['name' => 'Pelanggan A', 'email' => 'a@example.com', 'created_at' => $now->copy()->subDays(4)]);
+        $this->paidOrder($a, 100000, $now->copy()->subDays(3));
+
+        $b = $this->makeCustomer(['name' => 'Pelanggan B', 'email' => 'b@example.com', 'created_at' => $now->copy()->subDays(3)]);
+        $this->paidOrder($b, 100000, $now->copy()->subDays(3));
+        $this->paidOrder($b, 100000, $now->copy()->subDays(2));
+        $this->paidOrder($b, 100000, $now->copy()->subDays(1));
+
+        $c = $this->makeCustomer(['name' => 'Pelanggan C', 'email' => 'c@example.com', 'created_at' => $now->copy()->subDays(2)]);
+        $this->makeOrder($c, [
+            'subtotal' => 999000, 'total_amount' => 999000,
+            'payment_status' => 'pending', 'order_status' => 'pending',
+            'created_at' => $now->copy()->subDay(),
+        ]);
+
+        $d = $this->makeCustomer(['name' => 'Pelanggan D', 'email' => 'd@example.com', 'created_at' => $now->copy()->subDay()]);
+        $this->paidOrder($d, 25000, $now->copy()->subDay());
+        $this->paidOrder($d, 25000, $now->copy()->subDay());
+
+        $idsFor = function (string $sort) {
+            $response = $this->actingAs($this->superAdmin)
+                ->get(route('admin.customers.index', ['sort' => $sort]))
+                ->assertOk();
+
+            return $response->viewData('customers')->getCollection()->pluck('id')->map(fn ($id) => (int) $id)->all();
+        };
+
+        $this->assertSame([$b->id, $a->id, $d->id, $c->id], $idsFor('spending_desc'));
+        $this->assertSame([$c->id, $d->id, $a->id, $b->id], $idsFor('spending_asc'));
+        $this->assertSame([$b->id, $d->id, $a->id, $c->id], $idsFor('transactions_desc'));
+        $this->assertSame([$c->id, $a->id, $d->id, $b->id], $idsFor('transactions_asc'));
+        // Default/newest tetap berdasarkan tanggal bergabung terbaru.
+        $this->assertSame([$d->id, $c->id, $b->id, $a->id], $idsFor('newest'));
+    }
+
+    public function test_summary_cards_follow_filters_and_match_report_total(): void
+    {
+        $now = Carbon::now();
+
+        $sari = $this->makeCustomer(['name' => 'Sari Lunas', 'email' => 'sari-lunas@example.com']);
+        $this->paidOrder($sari, 110000, $now->copy()->subDay());
+        $this->makeOrder($sari, [
+            'subtotal' => 999000, 'total_amount' => 999000,
+            'payment_status' => 'refunded', 'order_status' => 'cancelled',
+            'created_at' => $now->copy()->subDay(),
+        ]);
+
+        $budi = $this->makeCustomer(['name' => 'Budi Pending', 'email' => 'budi-pending@example.com']);
+        $this->makeOrder($budi, [
+            'subtotal' => 33000, 'total_amount' => 33000,
+            'payment_status' => 'pending', 'order_status' => 'pending',
+            'created_at' => $now->copy()->subDay(),
+        ]);
+
+        $this->makeCustomer(['name' => 'Citra Baru', 'email' => 'citra@example.com']);
+
+        $all = $this->actingAs($this->superAdmin)->get('/admin/customers')->assertOk();
+        $summary = $all->viewData('summary');
+
+        $this->assertSame(3, $summary['total']);
+        $this->assertSame(1, $summary['withPaid']);
+        $this->assertSame(2, $summary['withoutPaid']);
+        $this->assertSame(110000.0, $summary['paidRevenue']);
+
+        // Konsisten dengan total pendapatan AdminReportService untuk populasi yang sama.
+        $report = app(\App\Services\AdminReportService::class)
+            ->buildReport(Carbon::parse('2000-01-01')->startOfDay(), Carbon::now()->endOfDay());
+        $this->assertSame($report['revenueTotal'], $summary['paidRevenue']);
+
+        // Ringkasan mengikuti filter pencarian yang aktif.
+        $filtered = $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', ['q' => 'Budi']))->assertOk();
+        $filteredSummary = $filtered->viewData('summary');
+
+        $this->assertSame(1, $filteredSummary['total']);
+        $this->assertSame(0, $filteredSummary['withPaid']);
+        $this->assertSame(1, $filteredSummary['withoutPaid']);
+        $this->assertSame(0.0, $filteredSummary['paidRevenue']);
+    }
+
+    public function test_pagination_preserves_all_active_filters(): void
+    {
+        $now = Carbon::now();
+
+        for ($i = 1; $i <= 16; $i++) {
+            $customer = $this->makeCustomer([
+                'name' => 'Filter Lengkap '.$i,
+                'email' => 'lengkap'.$i.'@example.com',
+                'created_at' => $now->copy()->subDays(5),
+            ]);
+            $this->paidOrder($customer, 10000, $now->copy()->subDay());
+        }
+
+        $params = [
+            'q' => 'Filter Lengkap',
+            'joined_from' => $now->copy()->subDays(10)->toDateString(),
+            'joined_to' => $now->toDateString(),
+            'paid_filter' => 'with_paid',
+            'sort' => 'spending_desc',
+        ];
+
+        $response = $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.index', $params))
+            ->assertOk();
+
+        $this->assertSame(16, $response->viewData('customers')->total());
+        $this->assertCount(15, $response->viewData('customers'));
+
+        $this->assertSame(1, preg_match('/href="([^"]*\/admin\/customers[^"]*page=2[^"]*)"/', $response->getContent(), $matches));
+        parse_str((string) parse_url(html_entity_decode($matches[1]), PHP_URL_QUERY), $pageParams);
+
+        $this->assertSame('Filter Lengkap', $pageParams['q'] ?? null);
+        $this->assertSame($params['joined_from'], $pageParams['joined_from'] ?? null);
+        $this->assertSame($params['joined_to'], $pageParams['joined_to'] ?? null);
+        $this->assertSame('with_paid', $pageParams['paid_filter'] ?? null);
+        $this->assertSame('spending_desc', $pageParams['sort'] ?? null);
+    }
+
+    public function test_customer_export_is_accessible_only_to_super_admin_and_not_captured_by_detail_route(): void
+    {
+        $customer = $this->makeCustomer(['name' => 'Export Aman', 'email' => 'export-aman@example.com']);
+
+        $this->get('/admin/customers/export')->assertRedirect(route('admin.login'));
+
+        $this->actingAs($customer)->get('/admin/customers/export')->assertForbidden();
+
+        $response = $this->actingAs($this->superAdmin)
+            ->get('/admin/customers/export')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+
+        $this->assertStringContainsString('pelanggan-', $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('.xlsx', $response->headers->get('Content-Disposition'));
+
+        // Route detail tetap bekerja untuk pelanggan biasa setelah route export terdaftar.
+        $this->actingAs($this->superAdmin)
+            ->get('/admin/customers/'.$customer->id)
+            ->assertOk()
+            ->assertSee('Export Aman');
+    }
+
+    public function test_customer_export_applies_same_search_filters_and_sorting_as_the_list(): void
+    {
+        $now = Carbon::now();
+
+        for ($i = 1; $i <= 17; $i++) {
+            $customer = $this->makeCustomer([
+                'name' => 'Export Lolos '.$i,
+                'email' => 'lolos'.$i.'@example.com',
+                'phone' => '0812000000'.$i,
+                'created_at' => $now->copy()->subDays(5),
+            ]);
+            $this->paidOrder($customer, 10000 * $i, $now->copy()->subDay());
+        }
+
+        $excluded = $this->makeCustomer([
+            'name' => 'Export Tersaring',
+            'email' => 'tersaring@example.com',
+            'created_at' => $now->copy()->subDays(30),
+        ]);
+        $this->paidOrder($excluded, 999000, $now->copy()->subDay());
+
+        $pendingOnly = $this->makeCustomer([
+            'name' => 'Export Lolos Tanpa Lunas',
+            'email' => 'lolos-tanpa-lunas@example.com',
+            'created_at' => $now->copy()->subDays(5),
+        ]);
+        $this->makeOrder($pendingOnly, [
+            'subtotal' => 5000, 'total_amount' => 5000,
+            'payment_status' => 'pending', 'order_status' => 'pending',
+            'created_at' => $now->copy()->subDay(),
+        ]);
+
+        $response = $this->actingAs($this->superAdmin)->get(route('admin.customers.export', [
+            'q' => 'Export Lolos',
+            'joined_from' => $now->copy()->subDays(10)->toDateString(),
+            'joined_to' => $now->toDateString(),
+            'paid_filter' => 'with_paid',
+            'sort' => 'spending_desc',
+        ]))->assertOk();
+
+        $sheet = $this->downloadSheet($response);
+
+        $this->assertSame('Pelanggan', $sheet->getTitle());
+        $this->assertSame(
+            ['Nama', 'Email', 'Telepon', 'Tanggal Bergabung', 'Jumlah Transaksi Lunas', 'Total Belanja Lunas', 'Tanggal Pesanan Terakhir'],
+            $sheet->rangeToArray('A1:G1', null, true, false)[0],
+        );
+        $this->assertSame('A1:G1', $sheet->getAutoFilter()->getRange());
+        $this->assertSame('A2', $sheet->getFreezePane());
+        $this->assertSame('FF303489', $sheet->getCell('A1')->getStyle()->getFill()->getStartColor()->getARGB());
+        $this->assertTrue($sheet->getCell('A1')->getStyle()->getFont()->getBold());
+
+        // 17 baris hasil filter (bukan hanya halaman pertama berisi 15), terurut total belanja tertinggi.
+        $this->assertSame(18, $sheet->getHighestRow());
+        $this->assertSame('Export Lolos 17', $sheet->getCell('A2')->getValue());
+        $this->assertEquals(170000.0, (float) $sheet->getCell('F2')->getValue());
+        $this->assertSame('Export Lolos 1', $sheet->getCell('A18')->getValue());
+
+        $emails = array_column($sheet->rangeToArray('B2:B18', null, true, false), 0);
+        $this->assertNotContains('tersaring@example.com', $emails);
+        $this->assertNotContains('lolos-tanpa-lunas@example.com', $emails);
+
+        // Telepon & email tetap teks (format @ dan tipe string) sehingga nol di awal tidak hilang.
+        $this->assertSame('@', $sheet->getCell('C2')->getStyle()->getNumberFormat()->getFormatCode());
+        $this->assertSame('s', $sheet->getCell('C2')->getDataType());
+        $this->assertStringStartsWith('0812', (string) $sheet->getCell('C2')->getValue());
+
+        // Tanggal bergabung adalah sel tanggal Excel asli dengan format terbaca.
+        $joined = (float) $sheet->getCell('D2')->getValue();
+        $this->assertSame(
+            $now->copy()->subDays(5)->toDateString(),
+            ExcelDate::excelToDateTimeObject($joined)->format('Y-m-d'),
+        );
+        $this->assertStringContainsString('yyyy', $sheet->getCell('D2')->getStyle()->getNumberFormat()->getFormatCode());
+        $this->assertStringContainsString('Rp', $sheet->getCell('F2')->getStyle()->getNumberFormat()->getFormatCode());
+
+        // Tanggal pesanan terakhir mengikuti created_at pesanan (bukan verifikasi).
+        $last = (float) $sheet->getCell('G2')->getValue();
+        $this->assertSame(
+            $now->copy()->subDays(2)->toDateString(),
+            ExcelDate::excelToDateTimeObject($last)->format('Y-m-d'),
+        );
+    }
+
+    public function test_customer_export_with_empty_result_contains_only_headers(): void
+    {
+        $this->makeCustomer(['name' => 'Ada Pelanggan', 'email' => 'ada@example.com']);
+
+        $response = $this->actingAs($this->superAdmin)
+            ->get(route('admin.customers.export', ['q' => 'tidak-ada-hasil']))
+            ->assertOk();
+
+        $sheet = $this->downloadSheet($response);
+
+        $this->assertSame('Pelanggan', $sheet->getTitle());
+        $this->assertSame(1, $sheet->getHighestRow());
+        $this->assertSame('Nama', $sheet->getCell('A1')->getValue());
+        $this->assertSame('A1:G1', $sheet->getAutoFilter()->getRange());
     }
 }

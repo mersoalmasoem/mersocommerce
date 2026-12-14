@@ -89,6 +89,40 @@ class AdminReportExcelExporter
     }
 
     /**
+     * @param  Collection<int, \App\Models\User>  $customers  Pelanggan terfilter dengan agregat paid_orders_count,
+     *                                                        paid_total_spending, dan last_transaction_at (dari CustomerController)
+     */
+    public function customersSpreadsheet(Collection $customers): Spreadsheet
+    {
+        $dataRows = $customers->map(fn ($customer) => [
+            (string) $customer->name,
+            (string) $customer->email,
+            (string) ($customer->phone ?? ''),
+            $customer->created_at ? ExcelDate::dateTimeToExcel($customer->created_at) : null,
+            (int) ($customer->paid_orders_count ?? 0),
+            (float) ($customer->paid_total_spending ?? 0),
+            $customer->last_transaction_at
+                ? ExcelDate::dateTimeToExcel(Carbon::parse($customer->last_transaction_at))
+                : null,
+        ])->all();
+
+        return $this->buildSpreadsheet(
+            'Pelanggan',
+            ['Nama', 'Email', 'Telepon', 'Tanggal Bergabung', 'Jumlah Transaksi Lunas', 'Total Belanja Lunas', 'Tanggal Pesanan Terakhir'],
+            $dataRows,
+            [
+                '@',                  // Nama (teks)
+                '@',                  // Email (teks)
+                '@',                  // Telepon (teks, agar angka nol di awal tidak hilang)
+                self::DATE_FORMAT,    // Tanggal Bergabung
+                self::INTEGER_FORMAT, // Jumlah Transaksi Lunas
+                self::MONEY_FORMAT,   // Total Belanja Lunas
+                self::DATE_FORMAT,    // Tanggal Pesanan Terakhir
+            ],
+        );
+    }
+
+    /**
      * @param  array<int, string>  $headers
      * @param  array<int, array<int, mixed>>  $dataRows
      * @param  array<int, string>  $columnFormats
