@@ -6,10 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\StockMovement;
+use App\Services\StockMovementService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class StockMovementController extends Controller
@@ -29,7 +33,7 @@ class StockMovementController extends Controller
 
         $products = Product::query()
             ->orderBy('name')
-            ->get(['id', 'name', 'sku']);
+            ->get(['id', 'name', 'sku', 'stock']);
 
         $variants = ProductVariant::query()
             ->with('product:id,name')
@@ -52,6 +56,14 @@ class StockMovementController extends Controller
             }
         }
 
+        $manualVariants = ProductVariant::query()
+            ->with('product:id,name')
+            ->orderBy('product_id')
+            ->orderBy('size')
+            ->orderBy('color')
+            ->orderBy('sku')
+            ->get();
+
         return view('admin.stock-movements.index', [
             'movements' => $movements,
             'summary' => $this->buildSummary($baseQuery),
@@ -64,7 +76,108 @@ class StockMovementController extends Controller
             'types' => StockMovement::TYPES,
             'products' => $products,
             'variants' => $variants,
+            'manualVariants' => $manualVariants,
         ]);
+    }
+
+    /**
+     * Catat penyesuaian stok manual (masuk/keluar/penyesuaian saldo).
+     *
+     * Semua perubahan stok dilakukan oleh StockMovementService di dalam satu
+     * transaksi: baris produk (dan varian bila relevan) dikunci lebih dahulu
+     * dengan urutan yang sama seperti service/checkout, konsistensi
+     * product_id/variant_id diverifikasi di server pada baris yang terkunci,
+     * dan untuk adjustment selisih target terhadap stok saat ini dihitung
+     * dari stok terkunci tersebut — tampilan stok saat ini di form hanya
+     * informatif dan bukan sumber kebenaran penyimpanan.
+     */
+    public function store(Request $request, StockMovementService $stockMovements): RedirectResponse
+    {
+        $validated = $request->validate([
+            'type' => ['required', 'string', Rule::in([
+                StockMovement::TYPE_MANUAL_IN,
+                StockMovement::TYPE_MANUAL_OUT,
+                StockMovement::TYPE_ADJUSTMENT,
+            ])],
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'variant_id' => ['nullable', 'integer', 'exists:product_variants,id'],
+            'quantity' => ['nullable', 'required_if:type,'.StockMovement::TYPE_MANUAL_IN.','.StockMovement::TYPE_MANUAL_OUT, 'integer', 'min:1'],
+            'target_stock' => ['nullable', 'required_if:type,'.StockMovement::TYPE_ADJUSTMENT, 'integer', 'min:0'],
+            'reason' => ['required', 'string', 'max:500'],
+        ]);
+
+        $type = $validated['type'];
+        $reason = trim((string) $validated['reason']);
+        $actor = $request->user();
+
+        $result = DB::transaction(function () use ($validated, $type, $reason, $stockMovements, $actor) {
+            $product = Product::query()->lockForUpdate()->findOrFail($validated['product_id']);
+
+            $variant = null;
+
+            if ($product->variants()->exists()) {
+                if (empty($validated['variant_id'])) {
+                    throw ValidationException::withMessages([
+                        'variant_id' => 'Varian wajib dipilih untuk produk yang memiliki varian.',
+                    ]);
+                }
+
+                $variant = ProductVariant::query()
+                    ->lockForUpdate()
+                    ->whereKey($validated['variant_id'])
+                    ->where('product_id', $product->id)
+                    ->first();
+
+                if (! $variant) {
+                    throw ValidationException::withMessages([
+                        'variant_id' => 'Varian yang dipilih tidak termasuk produk terpilih.',
+                    ]);
+                }
+            } elseif (! empty($validated['variant_id'])) {
+                throw ValidationException::withMessages([
+                    'variant_id' => 'Produk ini tidak memiliki varian; kosongkan pilihan varian.',
+                ]);
+            }
+
+            $currentStock = (int) ($variant?->stock ?? $product->stock);
+
+            $delta = match ($type) {
+                StockMovement::TYPE_MANUAL_IN => (int) $validated['quantity'],
+                StockMovement::TYPE_MANUAL_OUT => -(int) $validated['quantity'],
+                StockMovement::TYPE_ADJUSTMENT => (int) $validated['target_stock'] - $currentStock,
+                default => 0,
+            };
+
+            if ($type === StockMovement::TYPE_ADJUSTMENT && $delta === 0) {
+                throw ValidationException::withMessages([
+                    'target_stock' => "Saldo fisik aktual sama dengan stok saat ini ({$currentStock}); tidak ada penyesuaian untuk dicatat.",
+                ]);
+            }
+
+            if ($variant) {
+                $stockMovements->applyToVariant($variant->id, $delta, $type, $reason, $actor);
+            } else {
+                $stockMovements->applyToProduct($product->id, $delta, $type, $reason, $actor);
+            }
+
+            return [
+                'productName' => $product->name,
+                'delta' => $delta,
+                'stockAfter' => $currentStock + $delta,
+            ];
+        });
+
+        $label = match ($type) {
+            StockMovement::TYPE_MANUAL_IN => 'Stok masuk',
+            StockMovement::TYPE_MANUAL_OUT => 'Stok keluar',
+            default => 'Penyesuaian stok',
+        };
+
+        $signedDelta = ($result['delta'] > 0 ? '+' : '').number_format($result['delta'], 0, ',', '.');
+        $stockAfter = number_format($result['stockAfter'], 0, ',', '.');
+
+        return redirect()->route('admin.stock-movements.index')
+            ->with('success', "{$label} untuk {$result['productName']} berhasil dicatat ({$signedDelta}). Stok sekarang {$stockAfter}.");
     }
 
     /**

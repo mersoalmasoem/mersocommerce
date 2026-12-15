@@ -240,12 +240,15 @@ class AdminStockMovementHistoryTest extends TestCase
             ->assertDontSee('Penanda Produk A');
         $this->assertSame(2, $byType->viewData('movements')->total());
 
-        // Dropdown varian mengikuti produk terpilih.
-        $this->actingAs($this->superAdmin)
+        // Dropdown varian filter mengikuti produk terpilih. (Form penyesuaian
+        // manual di halaman yang sama sengaja memuat semua varian, maka
+        // pemeriksaan dilakukan pada data dropdown filter, bukan teks halaman.)
+        $scoped = $this->actingAs($this->superAdmin)
             ->get(route('admin.stock-movements.index', ['product_id' => $this->productB->id]))
             ->assertOk()
-            ->assertSee('MRS-UJI-B-L')
-            ->assertDontSee('MRS-UJI-C-M');
+            ->assertSee('MRS-UJI-B-L');
+
+        $this->assertSame([$this->variantB->id], $scoped->viewData('variants')->modelKeys());
     }
 
     public function test_search_matches_product_name_sku_variant_sku_order_number_and_reason(): void

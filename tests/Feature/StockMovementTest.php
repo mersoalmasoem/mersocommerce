@@ -307,14 +307,15 @@ class StockMovementTest extends TestCase
 
     public function test_no_http_endpoints_exist_for_updating_or_deleting_ledger(): void
     {
-        // Tahap 6.3 menambahkan halaman baca GET /admin/stock-movements; yang
-        // tetap dilarang adalah endpoint mutasi apa pun terhadap ledger.
+        // Tahap 6.3 menambahkan halaman baca GET /admin/stock-movements dan
+        // Tahap 6.4 menambahkan POST pembuatan penyesuaian manual; yang tetap
+        // dilarang adalah endpoint pengubahan/penghapusan ledger yang ada.
         $stockRoutes = collect(Route::getRoutes())->filter(
             fn ($route) => str_contains($route->uri(), 'stock-movements'),
         );
 
         $mutatingRoutes = $stockRoutes->filter(
-            fn ($route) => array_intersect($route->methods(), ['POST', 'PUT', 'PATCH', 'DELETE']) !== [],
+            fn ($route) => array_intersect($route->methods(), ['PUT', 'PATCH', 'DELETE']) !== [],
         );
 
         $this->assertCount(0, $mutatingRoutes);

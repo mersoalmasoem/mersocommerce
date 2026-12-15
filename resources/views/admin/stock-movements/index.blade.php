@@ -23,6 +23,14 @@
 
         return $prefix.($label !== '' ? $label : 'Tanpa keterangan').' ('.$variant->sku.')';
     };
+    $manualVariantLabel = function ($variant) {
+        $label = collect([
+            $variant->size ? 'Ukuran '.$variant->size : null,
+            $variant->color ? 'Warna '.$variant->color : null,
+        ])->filter()->implode(' · ');
+
+        return (($variant->product?->name ?? 'Produk').' — '.($label !== '' ? $label : 'Tanpa keterangan').' ('.$variant->sku.')');
+    };
     $inputClass = 'w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy';
     $hasActiveFilter = $search !== '' || $dateFrom || $dateTo || $productId || $variantId || $movementType;
@@ -32,8 +40,9 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Riwayat Pergerakan Stok</h1>
-            <p class="mt-1 text-sm text-slate-500">{{ $movements->total() }} catatan {{ $hasActiveFilter ? 'sesuai filter aktif' : 'ditampilkan' }}. Halaman ini hanya membaca — riwayat ledger tidak dapat diubah.</p>
+            <p class="mt-1 text-sm text-slate-500">{{ $movements->total() }} catatan {{ $hasActiveFilter ? 'sesuai filter aktif' : 'ditampilkan' }}. Catatan yang sudah tersimpan tidak dapat diubah atau dihapus; penyesuaian baru dicatat melalui formulir di bawah.</p>
         </div>
+        <a href="#penyesuaian-stok-manual" class="inline-flex items-center gap-2 rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">+ Penyesuaian Stok</a>
     </div>
 
     @if ($errors->any())
@@ -124,6 +133,61 @@
         </div>
     </form>
 
+    {{-- Penyesuaian stok manual: hanya super_admin (grup route admin.role); perubahan selalu lewat StockMovementService --}}
+    <section id="penyesuaian-stok-manual" class="mt-6 scroll-mt-24 rounded-[28px] border border-merso-primary/25 bg-white p-5 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-6" aria-labelledby="manual-stock-title">
+        <h2 id="manual-stock-title" class="text-lg font-extrabold text-merso-navy">Penyesuaian Stok Manual</h2>
+        <p class="mt-1 text-sm text-slate-500">Catat stok masuk, stok keluar, atau sesuaikan saldo berdasarkan stok fisik aktual. Setiap penyimpanan wajib beralasan dan tercatat sebagai pergerakan baru di ledger — pengubahan stok langsung tanpa catatan tidak dilakukan.</p>
+
+        <form id="manual-stock-form" method="POST" action="{{ route('admin.stock-movements.store') }}" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            @csrf
+            <div>
+                <label for="manual-type" class="{{ $labelClass }}">Jenis Tindakan <span class="text-red-600">*</span></label>
+                <select id="manual-type" name="type" required class="{{ $inputClass }}">
+                    <option value="manual_in" @selected(old('type', 'manual_in') === 'manual_in')>Stok Masuk</option>
+                    <option value="manual_out" @selected(old('type') === 'manual_out')>Stok Keluar</option>
+                    <option value="adjustment" @selected(old('type') === 'adjustment')>Penyesuaian Saldo (Stok Fisik Aktual)</option>
+                </select>
+            </div>
+            <div>
+                <label for="manual-product" class="{{ $labelClass }}">Produk <span class="text-red-600">*</span></label>
+                <select id="manual-product" name="product_id" required class="{{ $inputClass }}">
+                    <option value="">Pilih Produk</option>
+                    @foreach ($products as $product)
+                        <option value="{{ $product->id }}" data-stock="{{ $product->stock }}" @selected((int) old('product_id') === (int) $product->id)>{{ $product->name }} ({{ $product->sku }})</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label for="manual-variant" class="{{ $labelClass }}">Varian</label>
+                <select id="manual-variant" name="variant_id" class="{{ $inputClass }}">
+                    <option value="">Tanpa Varian</option>
+                    @foreach ($manualVariants as $variant)
+                        <option value="{{ $variant->id }}" data-product-id="{{ $variant->product_id }}" data-stock="{{ $variant->stock }}" @selected((int) old('variant_id') === (int) $variant->id)>{{ $manualVariantLabel($variant) }}</option>
+                    @endforeach
+                </select>
+                <p class="mt-1.5 text-xs text-slate-400">Wajib dipilih untuk produk yang memiliki varian; kosongkan untuk produk tanpa varian. Kesesuaian produk–varian diverifikasi server.</p>
+            </div>
+            <div id="manual-quantity-wrap">
+                <label for="manual-quantity" class="{{ $labelClass }}">Jumlah <span class="text-red-600">*</span></label>
+                <input id="manual-quantity" name="quantity" type="number" min="1" step="1" value="{{ old('quantity') }}" placeholder="Jumlah untuk stok masuk/keluar" class="{{ $inputClass }}">
+            </div>
+            <div id="manual-target-wrap" class="hidden">
+                <label for="manual-target-stock" class="{{ $labelClass }}">Saldo Fisik Aktual <span class="text-red-600">*</span></label>
+                <input id="manual-target-stock" name="target_stock" type="number" min="0" step="1" value="{{ old('target_stock') }}" placeholder="Total stok hasil opname" class="{{ $inputClass }}">
+                <p class="mt-1.5 text-xs text-slate-400">Sistem menghitung selisih terhadap stok saat ini; selisih nol ditolak tanpa catatan baru.</p>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="manual-reason" class="{{ $labelClass }}">Alasan <span class="text-red-600">*</span></label>
+                <textarea id="manual-reason" name="reason" rows="3" maxlength="500" required placeholder="Contoh: Opname gudang akhir pekan, ditemukan selisih…" class="w-full rounded-3xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('reason') }}</textarea>
+                <p class="mt-1.5 text-xs text-slate-400">Wajib diisi, maksimal 500 karakter.</p>
+            </div>
+            <div class="flex flex-col justify-end gap-2 sm:col-span-2 xl:col-span-3">
+                <p id="manual-current-stock-info" class="rounded-2xl bg-merso-light/60 px-4 py-2.5 text-xs font-semibold text-merso-navy" role="status">Stok saat ini: pilih produk terlebih dahulu. Angka ini hanya informatif — stok terkini diverifikasi dan dikunci server saat penyimpanan.</p>
+                <button type="submit" class="w-full rounded-full bg-merso-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy sm:w-auto sm:self-end">Simpan Penyesuaian</button>
+            </div>
+        </form>
+    </section>
+
     <p class="mt-4 rounded-2xl bg-merso-light/60 px-5 py-3 text-xs leading-relaxed text-slate-500">
         Definisi ringkasan: stok masuk adalah jumlah perubahan positif selain <span class="font-semibold">saldo awal</span>, stok keluar adalah nilai mutlak perubahan negatif selain saldo awal,
         pengembalian dan penyesuaian bersih merupakan rincian dari arus masuk/keluar tersebut (bukan tambahan di luarnya), dan saldo awal selalu ditampilkan terpisah dari aktivitas pada periode filter.
@@ -209,4 +273,78 @@
     <div class="mt-6">
         {{ $movements->links() }}
     </div>
+
+    {{-- Peningkatan progresif saja: server tetap memvalidasi seluruh input; tanpa JS form tetap dapat digunakan --}}
+    <script>
+        (function () {
+            var form = document.getElementById('manual-stock-form');
+            if (!form) return;
+
+            var typeSelect = document.getElementById('manual-type');
+            var productSelect = document.getElementById('manual-product');
+            var variantSelect = document.getElementById('manual-variant');
+            var quantityWrap = document.getElementById('manual-quantity-wrap');
+            var targetWrap = document.getElementById('manual-target-wrap');
+            var quantityInput = document.getElementById('manual-quantity');
+            var targetInput = document.getElementById('manual-target-stock');
+            var info = document.getElementById('manual-current-stock-info');
+            var defaultInfo = info.textContent;
+
+            function formatNumber(value) {
+                return Number(value || 0).toLocaleString('id-ID');
+            }
+
+            function updateTypeFields() {
+                var isAdjustment = typeSelect.value === 'adjustment';
+                quantityWrap.classList.toggle('hidden', isAdjustment);
+                targetWrap.classList.toggle('hidden', !isAdjustment);
+                quantityInput.required = !isAdjustment;
+                targetInput.required = isAdjustment;
+            }
+
+            function selectedOption(select) {
+                return select.options[select.selectedIndex];
+            }
+
+            function updateCurrentStockInfo() {
+                var variantOption = selectedOption(variantSelect);
+                if (variantSelect.value && variantOption) {
+                    info.textContent = 'Stok varian saat ini: ' + formatNumber(variantOption.dataset.stock) + ' (informasi saja — stok terkini diverifikasi dan dikunci server saat penyimpanan).';
+                    return;
+                }
+
+                var productOption = selectedOption(productSelect);
+                if (productSelect.value && productOption) {
+                    info.textContent = 'Stok utama produk saat ini: ' + formatNumber(productOption.dataset.stock) + ' (informasi saja — stok terkini diverifikasi dan dikunci server saat penyimpanan).';
+                    return;
+                }
+
+                info.textContent = defaultInfo;
+            }
+
+            function syncVariantOptions() {
+                var productId = productSelect.value;
+                Array.prototype.forEach.call(variantSelect.options, function (option) {
+                    if (!option.value) return;
+                    option.hidden = !!productId && option.dataset.productId !== productId;
+                });
+
+                if (productId && variantSelect.value) {
+                    var current = selectedOption(variantSelect);
+                    if (current && current.dataset.productId !== productId) {
+                        variantSelect.value = '';
+                    }
+                }
+
+                updateCurrentStockInfo();
+            }
+
+            typeSelect.addEventListener('change', updateTypeFields);
+            productSelect.addEventListener('change', syncVariantOptions);
+            variantSelect.addEventListener('change', updateCurrentStockInfo);
+
+            updateTypeFields();
+            syncVariantOptions();
+        })();
+    </script>
 @endsection

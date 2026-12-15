@@ -113,6 +113,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/products/{product}/variants/{variant}/toggle-active', [ProductVariantController::class, 'toggleActive'])->name('products.variants.toggle-active');
 
         Route::get('/stock-movements', [StockMovementController::class, 'index'])->name('stock-movements.index');
+        Route::post('/stock-movements', [StockMovementController::class, 'store'])->name('stock-movements.store');
 
         Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories.index');
         Route::get('/categories/create', [AdminCategoryController::class, 'create'])->name('categories.create');
