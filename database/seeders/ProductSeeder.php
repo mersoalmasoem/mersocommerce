@@ -4,7 +4,10 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StockMovement;
+use App\Services\StockMovementService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ProductSeeder extends Seeder
 {
@@ -38,24 +41,54 @@ class ProductSeeder extends Seeder
             ['Pulpen Gel MERSO', 'pulpen-gel-merso', 'MRS-STA-003', 'stationery', 8000, 200, false, 'Pulpen gel tinta biru dengan grip yang nyaman.'],
         ];
 
-        foreach ($products as [$name, $slug, $sku, $categorySlug, $price, $stock, $isFeatured, $description]) {
-            $category = Category::where('slug', $categorySlug)->firstOrFail();
+        $stockMovements = app(StockMovementService::class);
 
-            Product::updateOrCreate(
-                ['sku' => $sku],
-                [
+        // Produk yang memiliki varian (dari definisi ProductVariantSeeder) tidak
+        // memakai bucket stok utama — tidak dibuatkan opening_balance di bucket itu.
+        $variantProductSlugs = collect(ProductVariantSeeder::definitions())
+            ->pluck(0)
+            ->unique()
+            ->all();
+
+        DB::transaction(function () use ($products, $stockMovements, $variantProductSlugs) {
+            foreach ($products as [$name, $slug, $sku, $categorySlug, $price, $stock, $isFeatured, $description]) {
+                $category = Category::where('slug', $categorySlug)->firstOrFail();
+
+                $catalogAttributes = [
                     'category_id' => $category->id,
                     'name' => $name,
                     'slug' => $slug,
                     'sku' => $sku,
                     'description' => $description.' Produk resmi MERSO Merchandise & Souvenir Al-Ma’soem Bandung.',
                     'price' => $price,
-                    'stock' => $stock,
-                    'image' => null,
                     'is_active' => true,
                     'is_featured' => $isFeatured,
-                ],
-            );
-        }
+                ];
+
+                $existing = Product::where('sku', $sku)->first();
+
+                if ($existing) {
+                    // Data katalog diperbarui seeder, tetapi stok berjalan dan gambar tidak pernah ditimpa.
+                    $existing->update($catalogAttributes);
+
+                    continue;
+                }
+
+                $product = Product::create([
+                    ...$catalogAttributes,
+                    'stock' => 0,
+                    'image' => null,
+                ]);
+
+                if ($stock > 0 && ! in_array($slug, $variantProductSlugs, true)) {
+                    $stockMovements->applyToProduct(
+                        $product->id,
+                        $stock,
+                        StockMovement::TYPE_OPENING_BALANCE,
+                        'Stok awal produk dari seeder',
+                    );
+                }
+            }
+        });
     }
 }

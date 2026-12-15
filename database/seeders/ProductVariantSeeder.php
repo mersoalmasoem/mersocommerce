@@ -4,14 +4,23 @@ namespace Database\Seeders;
 
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\StockMovement;
+use App\Services\StockMovementService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ProductVariantSeeder extends Seeder
 {
-    public function run(): void
+    /**
+     * Definisi varian seed — juga dipakai ProductSeeder untuk mengetahui
+     * produk mana yang memiliki varian (bucket stok utamanya tidak operasional).
+     *
+     * @return array<int, array{0: string, 1: ?string, 2: ?string, 3: string, 4: ?int, 5: int}>
+     */
+    public static function definitions(): array
     {
         // [slug produk, ukuran, warna, sku varian, harga khusus (null = harga produk), stok]
-        $variants = [
+        return [
             // Kaos MERSO Signature — variasi ukuran, XL punya harga khusus
             ['kaos-merso-signature', 'S', null, 'MRS-APR-001-S', null, 10],
             ['kaos-merso-signature', 'M', null, 'MRS-APR-001-M', null, 15],
@@ -32,26 +41,55 @@ class ProductVariantSeeder extends Seeder
             ['tumbler-merso-600ml', null, 'Navy', 'MRS-TUM-001-NVY', null, 20],
             ['tumbler-merso-600ml', null, 'Putih', 'MRS-TUM-001-PTH', null, 9],
         ];
+    }
 
-        foreach ($variants as [$productSlug, $size, $color, $sku, $price, $stock]) {
-            $product = Product::where('slug', $productSlug)->first();
+    public function run(): void
+    {
+        $stockMovements = app(StockMovementService::class);
 
-            if (! $product) {
-                continue;
-            }
+        DB::transaction(function () use ($stockMovements) {
+            foreach (self::definitions() as [$productSlug, $size, $color, $sku, $price, $stock]) {
+                $product = Product::where('slug', $productSlug)->first();
 
-            ProductVariant::updateOrCreate(
-                ['sku' => $sku],
-                [
+                if (! $product) {
+                    continue;
+                }
+
+                $existing = ProductVariant::where('sku', $sku)->first();
+
+                if ($existing) {
+                    // Data katalog diperbarui seeder, tetapi stok berjalan tidak pernah ditimpa.
+                    $existing->update([
+                        'product_id' => $product->id,
+                        'size' => $size,
+                        'color' => $color,
+                        'sku' => $sku,
+                        'price' => $price,
+                        'is_active' => true,
+                    ]);
+
+                    continue;
+                }
+
+                $variant = ProductVariant::create([
                     'product_id' => $product->id,
                     'size' => $size,
                     'color' => $color,
                     'sku' => $sku,
                     'price' => $price,
-                    'stock' => $stock,
+                    'stock' => 0,
                     'is_active' => true,
-                ],
-            );
-        }
+                ]);
+
+                if ($stock > 0) {
+                    $stockMovements->applyToVariant(
+                        $variant->id,
+                        $stock,
+                        StockMovement::TYPE_OPENING_BALANCE,
+                        'Stok awal varian dari seeder',
+                    );
+                }
+            }
+        });
     }
 }

@@ -158,7 +158,8 @@ class AdminAccessTest extends TestCase
             'slug' => 'produk-stok-menipis',
             'sku' => 'MRS-TEST-001',
             'price' => 10000,
-            'stock' => 3,
+            // Stok 0 agar masuk daftar stok menipis meski produk ber-varian seed kini berstok utama 0.
+            'stock' => 0,
             'is_active' => true,
         ]);
 
