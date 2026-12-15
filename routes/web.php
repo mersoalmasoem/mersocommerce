@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\ShippingMethodController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\StockMovementController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -110,6 +111,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/products/{product}/variants', [ProductVariantController::class, 'store'])->name('products.variants.store');
         Route::put('/products/{product}/variants/{variant}', [ProductVariantController::class, 'update'])->name('products.variants.update');
         Route::post('/products/{product}/variants/{variant}/toggle-active', [ProductVariantController::class, 'toggleActive'])->name('products.variants.toggle-active');
+
+        Route::get('/stock-movements', [StockMovementController::class, 'index'])->name('stock-movements.index');
 
         Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories.index');
         Route::get('/categories/create', [AdminCategoryController::class, 'create'])->name('categories.create');
