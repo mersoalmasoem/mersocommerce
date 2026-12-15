@@ -40,6 +40,12 @@ class AdminOrderManagementTest extends TestCase
         $this->superAdmin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
         $this->shipping = ShippingMethod::where('name', 'Ekspedisi Reguler (Contoh)')->firstOrFail();
         $this->payment = PaymentMethod::where('code', 'transfer_bank')->firstOrFail();
+        // Checkout kini menolak metode aktif yang belum terkonfigurasi (Stage 8A).
+        $this->payment->update([
+            'bank_name' => 'BCA',
+            'account_number' => '111222333',
+            'account_name' => 'MERSO',
+        ]);
     }
 
     private function userWithRole(string $role, array $attributes = []): User

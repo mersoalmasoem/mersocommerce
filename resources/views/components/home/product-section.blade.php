@@ -4,6 +4,7 @@
     'subtitle',
     'products',
     'accent' => false,
+    'emptyMessage' => 'Belum ada produk yang ditampilkan saat ini.',
 ])
 
 <section id="{{ $id }}" class="scroll-mt-36 {{ $accent ? 'bg-merso-light/50' : 'bg-white' }}">
@@ -20,11 +21,18 @@
             </a>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-product-grid>
-            @foreach ($products as $product)
-                <x-product.card :product="$product" />
-            @endforeach
-        </div>
+        @if ($products->isEmpty())
+            <div class="mt-8 rounded-3xl border border-dashed border-merso-primary/40 bg-white px-6 py-10 text-center">
+                <p class="font-bold text-merso-navy">{{ $emptyMessage }}</p>
+                <p class="mt-1 text-sm text-slate-500">Kamu tetap bisa menjelajahi seluruh koleksi melalui katalog.</p>
+            </div>
+        @else
+            <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-product-grid>
+                @foreach ($products as $product)
+                    <x-product.card :product="$product" />
+                @endforeach
+            </div>
+        @endif
 
         <p class="no-results mt-8 hidden rounded-3xl border border-dashed border-merso-primary/40 bg-white px-6 py-10 text-center text-sm text-slate-500" data-no-results>
             Tidak ada produk yang cocok dengan pencarianmu. Coba kata kunci lain, ya.

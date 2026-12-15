@@ -471,15 +471,27 @@ class AdminReportService
     /** @return array<string, mixed> */
     private function buildInventorySummary(): array
     {
+        // Total stok dihitung dari bucket operasional yang benar:
+        // produk tanpa varian memakai stok utama, produk bervarian memakai
+        // jumlah stok seluruh bucket variannya — stok utama basi produk
+        // bervarian tidak dihitung. Hanya produk aktif yang dihitung.
+        $operationalStock = (int) Product::query()->active()->doesntHave('variants')->sum('stock')
+            + (int) ProductVariant::query()
+                ->whereHas('product', fn (Builder $query) => $query->active())
+                ->sum('stock');
+
         return [
             'activeProducts' => (int) Product::query()->active()->count(),
             'inactiveProducts' => (int) Product::query()->where('is_active', false)->count(),
-            'totalStock' => (int) Product::query()->active()->sum('stock'),
+            'totalStock' => $operationalStock,
             'activeVariants' => (int) ProductVariant::query()->active()->count(),
             'totalCategories' => (int) Category::query()->count(),
+            // Daftar stok menipis produk hanya untuk produk tanpa varian;
+            // stok menipis produk bervarian ditampilkan per varian di bawahnya.
             'lowStockProducts' => Product::query()
                 ->with('category')
                 ->active()
+                ->doesntHave('variants')
                 ->where('stock', '<=', 10)
                 ->orderBy('stock')
                 ->orderBy('name')

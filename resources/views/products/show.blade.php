@@ -14,6 +14,7 @@
     }
 
     $hasVariants = $variantsForJs->isNotEmpty();
+    $hasAnyVariants = $product->variants->isNotEmpty();
     $colorSwatches = [
         'navy' => '#303489',
         'biru' => '#1D5BA8',
@@ -99,8 +100,10 @@
                         <p id="detail-price-note" class="hidden text-sm font-semibold text-merso-primary"></p>
                     </div>
 
-                    <p id="detail-stock" class="mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold {{ $hasVariants ? 'bg-merso-light text-merso-navy' : ($product->stock > 0 ? 'bg-merso-light text-merso-navy' : 'bg-slate-100 text-slate-500') }}">
-                        @if ($hasVariants)
+                    <p id="detail-stock" class="mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold {{ $hasVariants ? 'bg-merso-light text-merso-navy' : (! $hasAnyVariants && $product->stock > 0 ? 'bg-merso-light text-merso-navy' : 'bg-slate-100 text-slate-500') }}">
+                        @if ($hasAnyVariants && ! $hasVariants)
+                            ● Stok habis
+                        @elseif ($hasVariants)
                             Pilih varian untuk melihat ketersediaan stok
                         @elseif ($product->stock > 0)
                             ● Stok tersedia: {{ $product->stock }}
@@ -201,6 +204,8 @@
                                 <p id="detail-max-stock" class="mt-1.5 text-xs text-slate-400">
                                     @if ($hasVariants)
                                         Maks. mengikuti stok varian yang dipilih
+                                    @elseif ($hasAnyVariants)
+                                        Tidak ada varian aktif — produk tidak dapat dibeli
                                     @else
                                         Maks. {{ $product->stock }} pembelian
                                     @endif
@@ -210,11 +215,11 @@
                             <button
                                 type="submit"
                                 id="detail-buy-button"
-                                @disabled($hasVariants || $product->stock <= 0)
-                                class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $hasVariants || $product->stock <= 0 ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'bg-merso-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
+                                @disabled($hasVariants || ($hasAnyVariants && ! $hasVariants) || $product->stock <= 0)
+                                class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $hasVariants || ($hasAnyVariants && ! $hasVariants) || $product->stock <= 0 ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'bg-merso-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
                             >
                                 <x-icon name="cart" class="h-5 w-5" />
-                                <span id="detail-buy-label">{{ $hasVariants ? 'Pilih Varian Dulu' : ($product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis') }}</span>
+                                <span id="detail-buy-label">{{ $hasAnyVariants && ! $hasVariants ? 'Stok Habis' : ($hasVariants ? 'Pilih Varian Dulu' : ($product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis')) }}</span>
                             </button>
                         </div>
                     </form>
@@ -259,7 +264,7 @@
         window.__mersoProductDetail = {
             hasVariants: @json($hasVariants),
             basePrice: {{ (int) $product->price }},
-            baseStock: {{ (int) $product->stock }},
+            baseStock: {{ (int) ($hasAnyVariants && ! $hasVariants ? 0 : $product->stock) }},
             baseSku: @json($product->sku),
             productName: @json($product->name),
         };

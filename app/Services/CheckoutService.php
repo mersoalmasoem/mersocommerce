@@ -76,6 +76,14 @@ class CheckoutService
                 ]);
             }
 
+            // Metode aktif tetapi belum terkonfigurasi (mis. rekening/QRIS kosong)
+            // tidak boleh dipakai — pemeriksaan ini di server, bukan hanya dropdown UI.
+            if (! $paymentMethod->is_configured) {
+                throw ValidationException::withMessages([
+                    'payment_method_id' => 'Metode pembayaran yang dipilih belum dikonfigurasi oleh admin.',
+                ]);
+            }
+
             $lines = [];
             $subtotal = 0.0;
 
@@ -91,6 +99,15 @@ class CheckoutService
                 if (! $product || ! $product->is_active || ! $product->category?->is_active) {
                     throw ValidationException::withMessages([
                         'cart' => "Produk {$productName} tidak lagi tersedia dan tidak dapat dipesan.",
+                    ]);
+                }
+
+                // Produk yang memiliki varian (termasuk yang seluruhnya nonaktif)
+                // tidak pernah memakai bucket stok utama — item tanpa varian untuk
+                // produk seperti itu ditolak, bukan diam-diam memakai stok utama.
+                if (! $item->product_variant_id && $product->variants()->exists()) {
+                    throw ValidationException::withMessages([
+                        'cart' => "Produk {$productName} memiliki varian. Silakan pilih varian yang tersedia terlebih dahulu.",
                     ]);
                 }
 

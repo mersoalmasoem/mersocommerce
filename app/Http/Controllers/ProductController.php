@@ -16,7 +16,10 @@ class ProductController extends Controller
 
         $products = Product::query()
             ->with('category')
-            ->withCount(['variants as active_variants_count' => fn ($query) => $query->where('is_active', true)])
+            ->withCount([
+                'variants as active_variants_count' => fn ($query) => $query->where('is_active', true),
+                'variants as variants_count',
+            ])
             ->active()
             ->whereHas('category', fn ($query) => $query->active())
             ->when($search !== '', fn ($query) => $query->search($search))
@@ -49,6 +52,7 @@ class ProductController extends Controller
 
         $product->load([
             'category',
+            'variants',
             'activeVariants',
             'images',
         ]);
@@ -60,7 +64,10 @@ class ProductController extends Controller
 
         $relatedProducts = Product::query()
             ->with('category')
-            ->withCount(['variants as active_variants_count' => fn ($query) => $query->where('is_active', true)])
+            ->withCount([
+                'variants as active_variants_count' => fn ($query) => $query->where('is_active', true),
+                'variants as variants_count',
+            ])
             ->active()
             ->whereHas('category', fn ($query) => $query->active())
             ->where('category_id', $product->category_id)

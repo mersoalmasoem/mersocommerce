@@ -36,9 +36,11 @@
                 <p id="search-info" class="hidden rounded-full bg-merso-light px-4 py-1.5 text-sm font-semibold text-merso-navy" role="status"></p>
             </div>
             <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($categories as $category)
+                @forelse ($categories as $category)
                     <x-home.category-card :category="$category" />
-                @endforeach
+                @empty
+                    <p class="rounded-3xl border border-dashed border-merso-primary/40 px-6 py-10 text-center text-sm text-slate-500 sm:col-span-2 lg:col-span-3">Belum ada kategori aktif saat ini.</p>
+                @endforelse
             </div>
         </div>
     </section>
@@ -49,6 +51,7 @@
         title="Produk Unggulan"
         subtitle="Paling dicari dan paling disukai pembeli — pilihan terlaris dari koleksi MERSO."
         :products="$featuredProducts"
+        empty-message="Belum ada produk unggulan saat ini."
         accent
     />
 
@@ -61,5 +64,6 @@
         title="Produk Terbaru"
         subtitle="Baru saja tiba di MERSO. Jadi yang pertama memilikinya sebelum kehabisan."
         :products="$latestProducts"
+        empty-message="Belum ada produk terbaru saat ini."
     />
 @endsection

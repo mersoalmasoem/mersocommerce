@@ -55,6 +55,13 @@ class CheckoutTest extends TestCase
         ]);
         $this->shipping = ShippingMethod::where('name', 'Ekspedisi Reguler (Contoh)')->firstOrFail();
         $this->payment = PaymentMethod::where('code', 'transfer_bank')->firstOrFail();
+        // Checkout kini menolak metode aktif yang belum terkonfigurasi (Stage 8A);
+        // fixture ini memang dimaksudkan sebagai metode transfer yang dapat dipakai.
+        $this->payment->update([
+            'bank_name' => 'BCA',
+            'account_number' => '111222333',
+            'account_name' => 'MERSO',
+        ]);
     }
 
     private function addToCart(Product $product, int $quantity = 1, ?ProductVariant $variant = null): CartItem

@@ -33,9 +33,17 @@
         : ($product['icon'] ?? 'bag');
 
     $gradient = $isModel ? ['#E9F5FC', '#CFE9F7'] : ($product['gradient'] ?? ['#E9F5FC', '#CFE9F7']);
-    $outOfStock = $isModel && $product->stock <= 0 && empty($product->active_variants_count);
+    $activeVariantCount = $isModel ? (int) ($product->active_variants_count ?? 0) : 0;
+    // Produk yang memiliki varian apa pun (termasuk nonaktif) tidak memakai
+    // stok utama: bila tak ada varian aktif, produk dianggap stok habis.
+    $anyVariantCount = $isModel
+        ? (isset($product->variants_count)
+            ? (int) $product->variants_count
+            : ($product->relationLoaded('variants') ? $product->variants->count() : (int) $product->variants()->exists()))
+        : 0;
+    $outOfStock = $isModel && ($anyVariantCount > 0 ? $activeVariantCount <= 0 : $product->stock <= 0);
     $detailUrl = $isModel ? route('products.show', $product->slug) : null;
-    $variantCount = $isModel ? (int) ($product->active_variants_count ?? 0) : 0;
+    $variantCount = $activeVariantCount;
     $galleryImageUrl = $isModel && $product->relationLoaded('images') && $product->images->isNotEmpty()
         ? $product->images->first()->image_url
         : null;

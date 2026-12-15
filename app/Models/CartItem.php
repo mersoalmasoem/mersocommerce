@@ -99,7 +99,12 @@ class CartItem extends Model
                 && (int) $variant->product_id === (int) $this->product_id;
         }
 
-        return true;
+        // Item tanpa varian hanya tersedia bila produk memang tidak memiliki
+        // varian sama sekali — produk bervarian (termasuk seluruhnya nonaktif)
+        // tidak boleh memakai stok utama sebagai pengganti.
+        return $product->relationLoaded('variants')
+            ? $product->variants->isEmpty()
+            : ! $product->variants()->exists();
     }
 
     public function getExceedsStockAttribute(): bool

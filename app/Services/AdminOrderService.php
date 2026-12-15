@@ -65,6 +65,12 @@ class AdminOrderService
                 ]);
             }
 
+            if ($locked->order_status === 'cancelled') {
+                throw ValidationException::withMessages([
+                    'payment_status' => 'Pesanan yang dibatalkan tidak dapat diubah status pembayarannya.',
+                ]);
+            }
+
             $oldPaymentStatus = $locked->payment_status;
 
             $locked->update([

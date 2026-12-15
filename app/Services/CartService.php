@@ -104,7 +104,7 @@ class CartService
     {
         return DB::transaction(function () use ($productId, $variantId, $quantity) {
             $product = Product::query()
-                ->with(['category', 'activeVariants'])
+                ->with(['category', 'variants'])
                 ->lockForUpdate()
                 ->findOrFail($productId);
 
@@ -114,7 +114,10 @@ class CartService
                 ]);
             }
 
-            $hasVariants = $product->activeVariants->isNotEmpty();
+            // Definisi produk bervarian konsisten di semua layer: kepemilikan
+            // varian apa pun (termasuk nonaktif) berarti bucket utamanya tidak
+            // boleh dipakai pelanggan.
+            $hasVariants = $product->variants->isNotEmpty();
 
             if ($hasVariants && ! $variantId) {
                 throw ValidationException::withMessages([

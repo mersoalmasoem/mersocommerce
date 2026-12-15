@@ -15,7 +15,10 @@ class CategoryController extends Controller
         $search = trim((string) $request->input('q', ''));
 
         $products = $category->products()
-            ->withCount(['variants as active_variants_count' => fn ($query) => $query->where('is_active', true)])
+            ->withCount([
+                'variants as active_variants_count' => fn ($query) => $query->where('is_active', true),
+                'variants as variants_count',
+            ])
             ->active()
             ->search($search)
             ->orderByDesc('is_featured')
