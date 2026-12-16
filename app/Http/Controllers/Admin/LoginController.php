@@ -42,7 +42,19 @@ class LoginController extends Controller
         $request->session()->regenerate();
         RateLimiter::clear($this->limiterKey($request));
 
-        return redirect()->intended(route('admin.dashboard'))
+        // Intended URL halaman pelanggan (mis. /account atau /checkout) tidak
+        // boleh membawa Super Admin ke halaman pelanggan; hanya intended di
+        // bawah /admin (termasuk deep-link seperti /admin/products) yang
+        // dihormati, selain itu fallback ke dashboard admin.
+        $intended = $request->session()->pull('url.intended');
+        $intendedPath = $intended ? parse_url($intended, PHP_URL_PATH) : null;
+
+        if (is_string($intendedPath) && ($intendedPath === '/admin' || str_starts_with($intendedPath, '/admin/'))) {
+            return redirect()->to($intended)
+                ->with('success', 'Berhasil masuk ke dashboard admin MERSO.');
+        }
+
+        return redirect()->route('admin.dashboard')
             ->with('success', 'Berhasil masuk ke dashboard admin MERSO.');
     }
 

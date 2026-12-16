@@ -89,6 +89,28 @@ class AdminAccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_admin_login_ignores_customer_intended_url(): void
+    {
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-intended@example.com']);
+
+        $this->withSession(['url.intended' => 'http://localhost/account'])
+            ->post('/admin/login', ['email' => 'admin-intended@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_admin_login_honors_admin_intended_url(): void
+    {
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-deep-link@example.com']);
+
+        $this->withSession(['url.intended' => 'http://localhost/admin/products'])
+            ->post('/admin/login', ['email' => 'admin-deep-link@example.com', 'password' => 'password123'])
+            ->assertRedirect('http://localhost/admin/products');
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
     public function test_customer_credentials_are_rejected_at_admin_login(): void
     {
         $this->userWithRole(User::ROLE_CUSTOMER, ['email' => 'pelanggan@example.com']);
