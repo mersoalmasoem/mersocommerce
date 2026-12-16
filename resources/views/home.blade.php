@@ -7,7 +7,7 @@
     <x-home.hero />
 
     {{-- Keunggulan toko --}}
-    <section class="border-b border-merso-light bg-white" aria-label="Keunggulan belanja di MERSO">
+    <section class="border-b border-merso-light glass-secondary" aria-label="Keunggulan belanja di MERSO">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:px-8">
             @foreach ([
                 ['truck', 'Pengiriman Cepat', 'Dikemas rapi dan dikirim dari Bandung.'],
@@ -28,7 +28,7 @@
     </section>
 
     {{-- Kategori merchandise --}}
-    <section id="kategori" class="scroll-mt-36 bg-white">
+    <section id="kategori" class="scroll-mt-36 glass-secondary">
         <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-merso-primary">Jelajahi</p>
             <div class="mt-2 flex flex-wrap items-end justify-between gap-4">

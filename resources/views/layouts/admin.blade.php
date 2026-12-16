@@ -6,24 +6,24 @@
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Dashboard Admin — MERSO')</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-merso-light/40 font-sans text-merso-dark antialiased">
+<body class="min-h-screen font-sans text-merso-dark antialiased">
     @php
         $admin = auth()->user();
         $menuItem = fn (string $route, string $label, string $icon, bool $active) =>
-            '<a href="'.route($route).'" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition '.($active ? 'bg-white text-merso-navy shadow' : 'text-white/80 hover:bg-white/10 hover:text-white').'" '.($active ? 'aria-current="page"' : '').'>'
-            .'<span class="flex h-8 w-8 items-center justify-center rounded-xl '.($active ? 'bg-merso-light text-merso-primary' : 'bg-white/10 text-white').'">'.$icon.'</span>'.$label.'</a>';
+            '<a href="'.route($route).'" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition '.($active ? 'btn-glass-primary text-white shadow-lg shadow-merso-primary/25' : 'text-merso-navy/75 hover:bg-white/60 hover:text-merso-navy').'" '.($active ? 'aria-current="page"' : '').'>'
+            .'<span class="flex h-8 w-8 items-center justify-center rounded-xl '.($active ? 'bg-white/25 text-white' : 'bg-white/55 text-merso-primary').'">'.$icon.'</span>'.$label.'</a>';
     @endphp
 
     {{-- Sidebar desktop --}}
-    <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-gradient-to-b from-merso-navy to-merso-primary p-6 text-white lg:flex" aria-label="Navigasi admin">
+    <aside class="glass-sidebar fixed inset-y-0 left-0 z-40 hidden w-72 flex-col p-6 text-merso-navy lg:flex" aria-label="Navigasi admin">
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-lg font-extrabold text-merso-navy">M</span>
+            <span class="btn-glass-primary flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-extrabold text-white">M</span>
             <span class="leading-tight">
                 <span class="block text-xl font-extrabold tracking-[0.18em]">MERSO</span>
-                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-accent">Dashboard Admin</span>
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-primary">Dashboard Admin</span>
             </span>
         </a>
 
@@ -39,12 +39,12 @@
                 {!! $menuItem('admin.reports.index', 'Laporan & Statistik', '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>', request()->routeIs('admin.reports.index')) !!}
         </nav>
 
-        <div class="space-y-2 border-t border-white/15 pt-5">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">← Beranda Toko</a>
-            <a href="{{ route('products.index') }}" class="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">Katalog Produk</a>
+        <div class="space-y-2 border-t border-sky-200/70 pt-5">
+            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-merso-navy/75 transition hover:bg-white/60 hover:text-merso-navy">← Beranda Toko</a>
+            <a href="{{ route('products.index') }}" class="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-merso-navy/75 transition hover:bg-white/60 hover:text-merso-navy">Katalog Produk</a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
-                <button type="submit" class="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm font-semibold text-merso-accent transition hover:bg-white/10">Keluar dari Admin</button>
+                <button type="submit" class="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm font-semibold text-merso-primary transition hover:bg-white/60">Keluar dari Admin</button>
             </form>
         </div>
     </aside>
@@ -52,13 +52,13 @@
     {{-- Sidebar mobile --}}
     <div id="admin-mobile-sidebar" class="fixed inset-0 z-50 hidden lg:hidden" aria-hidden="true">
         <div class="absolute inset-0 bg-merso-navy/60" data-admin-close></div>
-        <aside class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-gradient-to-b from-merso-navy to-merso-primary p-6 text-white shadow-2xl">
+        <aside class="glass-sidebar absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col p-6 text-merso-navy shadow-2xl">
             <div class="flex items-center justify-between">
                 <span class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-base font-extrabold text-merso-navy">M</span>
+                    <span class="btn-glass-primary flex h-10 w-10 items-center justify-center rounded-xl text-base font-extrabold text-white">M</span>
                     <span class="text-lg font-extrabold tracking-[0.18em]">MERSO</span>
                 </span>
-                <button type="button" data-admin-close class="rounded-full p-2 text-white/80 hover:bg-white/10" aria-label="Tutup menu admin">✕</button>
+                <button type="button" data-admin-close class="rounded-full p-2 text-merso-navy/70 transition hover:bg-white/60" aria-label="Tutup menu admin">✕</button>
             </div>
             <nav class="mt-8 flex-1 space-y-2 overflow-y-auto">
                 {!! $menuItem('admin.dashboard', 'Dashboard', '', request()->routeIs('admin.dashboard')) !!}
@@ -71,11 +71,11 @@
                 {!! $menuItem('admin.shipping-methods.index', 'Metode Pengiriman', '', request()->routeIs('admin.shipping-methods.*')) !!}
                 {!! $menuItem('admin.reports.index', 'Laporan & Statistik', '', request()->routeIs('admin.reports.index')) !!}
             </nav>
-            <div class="space-y-2 border-t border-white/15 pt-5">
-                <a href="{{ route('home') }}" class="block rounded-2xl px-4 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10">← Beranda Toko</a>
+            <div class="space-y-2 border-t border-sky-200/70 pt-5">
+                <a href="{{ route('home') }}" class="block rounded-2xl px-4 py-2.5 text-sm font-medium text-merso-navy/75 hover:bg-white/60">← Beranda Toko</a>
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button type="submit" class="block w-full rounded-2xl px-4 py-2.5 text-left text-sm font-semibold text-merso-accent hover:bg-white/10">Keluar dari Admin</button>
+                    <button type="submit" class="block w-full rounded-2xl px-4 py-2.5 text-left text-sm font-semibold text-merso-primary hover:bg-white/60">Keluar dari Admin</button>
                 </form>
             </div>
         </aside>
@@ -83,7 +83,7 @@
 
     <div class="lg:pl-72">
         {{-- Header --}}
-        <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur">
+        <header class="glass-nav sticky top-0 z-30">
             <div class="flex items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
                 <button type="button" id="admin-mobile-menu-button" class="rounded-full p-2 text-merso-navy transition hover:bg-merso-light lg:hidden" aria-expanded="false" aria-controls="admin-mobile-sidebar" aria-label="Buka menu admin">
                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
@@ -97,7 +97,7 @@
                         <p class="text-sm font-bold text-merso-navy">{{ $admin?->name }}</p>
                         <p class="text-xs font-semibold text-merso-primary">{{ $admin?->role_label }}</p>
                     </div>
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-merso-primary font-extrabold text-white">{{ Str::upper(Str::substr($admin?->name ?? 'A', 0, 1)) }}</span>
+                    <span class="btn-glass-primary flex h-10 w-10 items-center justify-center rounded-full font-extrabold text-white">{{ Str::upper(Str::substr($admin?->name ?? 'A', 0, 1)) }}</span>
                 </div>
             </div>
         </header>
@@ -105,7 +105,7 @@
         <main id="admin-content" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             @if (session('success'))
                 <div class="mb-6 flex items-center gap-3 rounded-2xl bg-merso-light px-5 py-4 text-sm font-semibold text-merso-navy" role="status">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-merso-primary text-xs font-bold text-white">✓</span>
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center btn-glass-primary rounded-full text-xs font-bold text-white">✓</span>
                     {{ session('success') }}
                 </div>
             @endif
@@ -119,14 +119,14 @@
             @yield('content')
         </main>
 
-        <footer class="border-t border-slate-200/70 px-4 py-5 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
+        <footer class="border-t border-sky-200/70 px-4 py-5 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
             MERSO Admin · Merchandise & Souvenir Al-Ma'soem Bandung
         </footer>
     </div>
 
     <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[70] hidden -translate-x-1/2" role="status" aria-live="polite" @if (session('success')) data-flash-message="{{ session('success') }}" @endif>
-        <div class="flex items-center gap-3 rounded-full bg-merso-navy px-5 py-3 text-sm font-semibold text-white shadow-2xl shadow-merso-navy/30">
-            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-merso-accent text-xs font-bold text-merso-navy">✓</span>
+        <div class="glass-floating flex items-center gap-3 rounded-full px-5 py-3 text-sm font-semibold text-merso-navy">
+            <span class="btn-glass-primary flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white">✓</span>
             <span id="toast-message">Berhasil.</span>
         </div>
     </div>

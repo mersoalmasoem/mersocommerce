@@ -1,7 +1,7 @@
 @props(['paymentMethod', 'types'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
     $currentType = old('type', $paymentMethod->effective_type);
 @endphp
@@ -54,7 +54,7 @@
     <div class="sm:col-span-2" data-payment-fields="qris">
         <label for="payment-qris-image" class="{{ $labelClass }}">Gambar QRIS</label>
         @if ($paymentMethod->exists && $paymentMethod->qris_image_url)
-            <div class="mb-3 flex items-center gap-4 rounded-2xl border border-slate-200 bg-merso-light/40 p-3">
+            <div class="mb-3 flex items-center gap-4 rounded-2xl border border-sky-200/70 bg-merso-light/40 p-3">
                 <img src="{{ $paymentMethod->qris_image_url }}" alt="QRIS saat ini {{ $paymentMethod->name }}" class="h-24 w-24 rounded-xl object-contain">
                 <p class="text-sm text-slate-500">Gambar QRIS saat ini. Mengunggah gambar baru akan menggantinya setelah tersimpan.</p>
             </div>
@@ -77,7 +77,7 @@
     </div>
 
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">
-        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_active', $paymentMethod->exists ? $paymentMethod->is_active : true))>
+        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_active', $paymentMethod->exists ? $paymentMethod->is_active : true))>
         Metode aktif (hanya dapat disimpan aktif bila konfigurasi sesuai jenisnya lengkap)
     </label>
 </div>

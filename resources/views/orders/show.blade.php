@@ -3,7 +3,7 @@
 @section('title', 'Pesanan '.$order->order_number.' — MERSO Al-Ma\'soem Bandung')
 
 @section('content')
-    <section class="bg-white">
+    <section class="glass-secondary">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
             <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
                 <a href="{{ route('orders.index') }}" class="transition hover:text-merso-primary">Riwayat Pesanan</a>
@@ -13,7 +13,7 @@
 
             @if (session('success'))
                 <div class="mt-6 flex items-center gap-3 rounded-2xl bg-merso-light px-5 py-4 text-sm font-semibold text-merso-navy" role="status">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-merso-primary text-xs font-bold text-white">✓</span>
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center btn-glass-primary rounded-full text-xs font-bold text-white">✓</span>
                     {{ session('success') }}
                 </div>
             @endif
@@ -33,9 +33,9 @@
             <div class="mt-9 grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
                 <div class="space-y-6">
                     {{-- Item pesanan --}}
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="order-items-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="order-items-title">
                         <h2 id="order-items-title" class="text-lg font-extrabold text-merso-navy">Item yang Dipesan</h2>
-                        <ul class="mt-5 divide-y divide-dashed divide-slate-200">
+                        <ul class="mt-5 divide-y divide-dashed divide-sky-200/70">
                             @foreach ($order->items as $item)
                                 <li class="flex items-start justify-between gap-4 py-4 first:pt-0 last:pb-0">
                                     <div>
@@ -82,7 +82,7 @@
                             @endif
                             @if ($qrisUrl)
                                 <div class="mt-4">
-                                    <img src="{{ $qrisUrl }}" alt="Kode QRIS pembayaran pesanan {{ $order->order_number }}" class="max-h-64 rounded-2xl border border-slate-200 bg-white object-contain p-2">
+                                    <img src="{{ $qrisUrl }}" alt="Kode QRIS pembayaran pesanan {{ $order->order_number }}" class="max-h-64 rounded-2xl border border-sky-200/70 glass-secondary object-contain p-2">
                                     <p class="mt-2 text-xs font-semibold text-slate-500">Pindai kode QRIS untuk membayar pesanan ini.</p>
                                 </div>
                             @endif
@@ -93,7 +93,7 @@
                     @endif
 
                     @if ($order->notes)
-                        <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 sm:p-8" aria-labelledby="order-notes-title">
+                        <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 sm:p-8" aria-labelledby="order-notes-title">
                             <h2 id="order-notes-title" class="text-lg font-extrabold text-merso-navy">Catatan Pesanan</h2>
                             <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ $order->notes }}</p>
                         </section>
@@ -102,7 +102,7 @@
 
                 <div class="space-y-6">
                     {{-- Alamat snapshot --}}
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="order-address-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="order-address-title">
                         <h2 id="order-address-title" class="text-base font-extrabold text-merso-navy">Alamat Pengiriman</h2>
                         <address class="mt-3 text-sm not-italic leading-relaxed text-slate-600">
                             <span class="font-bold text-merso-navy">{{ $order->recipient_name }}</span> · {{ $order->recipient_phone }}<br>
@@ -113,7 +113,7 @@
                     </section>
 
                     {{-- Pengiriman & pembayaran --}}
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="order-shipping-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="order-shipping-title">
                         <h2 id="order-shipping-title" class="text-base font-extrabold text-merso-navy">Pengiriman & Pembayaran</h2>
                         <dl class="mt-4 space-y-3 text-sm">
                             <div>
@@ -155,7 +155,7 @@
                     </section>
 
                     {{-- Total --}}
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="order-total-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="order-total-title">
                         <h2 id="order-total-title" class="text-base font-extrabold text-merso-navy">Ringkasan Pembayaran</h2>
                         <dl class="mt-4 space-y-3 text-sm">
                             <div class="flex items-center justify-between">
@@ -170,7 +170,7 @@
                                 <dt class="text-slate-500">Diskon</dt>
                                 <dd class="font-bold text-merso-dark">-{{ $order->formatted_discount_amount }}</dd>
                             </div>
-                            <div class="flex items-center justify-between border-t border-dashed border-slate-200 pt-3">
+                            <div class="flex items-center justify-between border-t border-dashed border-sky-200/70 pt-3">
                                 <dt class="font-bold text-merso-navy">Total</dt>
                                 <dd class="text-xl font-extrabold text-merso-navy">{{ $order->formatted_total_amount }}</dd>
                             </div>

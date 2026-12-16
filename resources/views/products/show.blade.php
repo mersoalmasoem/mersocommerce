@@ -28,7 +28,7 @@
 @endphp
 
 @section('content')
-    <div id="product-detail" class="bg-white">
+    <div id="product-detail" class="glass-secondary">
         <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
             {{-- Breadcrumb --}}
             <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
@@ -46,7 +46,7 @@
             <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
                 {{-- Galeri --}}
                 <div>
-                    <div class="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-slate-200/80 shadow-[0_8px_30px_rgba(48,52,137,0.08)]" style="background: linear-gradient(135deg, #E9F5FC, #CFE9F7);">
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-sky-200/70 shadow-[0_8px_30px_rgba(3,25,91,0.08)]" style="background: linear-gradient(135deg, #E9F5FC, #CFE9F7);">
                         @if ($galleryImages->isNotEmpty())
                             <img id="gallery-main-image" src="{{ $galleryImages->first()['url'] }}" alt="{{ $galleryImages->first()['alt'] }}" class="h-full w-full object-cover">
                         @else
@@ -130,7 +130,7 @@
                                         type="button"
                                         data-variant-size="{{ $size }}"
                                         aria-pressed="false"
-                                        class="min-w-14 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $sizeOutOfStock ? 'border-slate-200 bg-slate-50 text-slate-400 line-through' : 'border-slate-300 bg-white text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
+                                        class="min-w-14 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $sizeOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-400 line-through' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
                                     >
                                         {{ $size }}
                                     </button>
@@ -154,7 +154,7 @@
                                         type="button"
                                         data-variant-color="{{ $color }}"
                                         aria-pressed="false"
-                                        class="inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $colorOutOfStock ? 'border-slate-200 bg-slate-50 text-slate-400' : 'border-slate-300 bg-white text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
+                                        class="inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $colorOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-400' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
                                     >
                                         <span class="h-4 w-4 rounded-full ring-1 ring-slate-300" style="background-color: {{ $swatch }};" aria-hidden="true"></span>
                                         {{ $color }}
@@ -167,7 +167,7 @@
                     {{-- Jumlah & tombol beli (form ke keranjang; harga diambil server dari database) --}}
                     @if (session('success'))
                         <div class="mt-6 flex items-center gap-3 rounded-2xl bg-merso-light px-5 py-4 text-sm font-semibold text-merso-navy" role="status">
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-merso-primary text-xs font-bold text-white">✓</span>
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center btn-glass-primary rounded-full text-xs font-bold text-white">✓</span>
                             {{ session('success') }}
                         </div>
                     @endif
@@ -188,7 +188,7 @@
                         <div class="mt-8 flex flex-wrap items-center gap-3">
                             <div>
                                 <label for="detail-quantity" class="mb-1.5 block text-sm font-bold text-merso-navy">Jumlah</label>
-                                <div class="inline-flex items-center overflow-hidden rounded-full border border-slate-300 bg-white">
+                                <div class="inline-flex items-center overflow-hidden rounded-full border border-slate-300 glass-secondary">
                                     <button type="button" id="quantity-minus" class="px-4 py-3 text-lg font-bold text-merso-navy transition hover:bg-merso-light disabled:cursor-not-allowed disabled:opacity-40" aria-label="Kurangi jumlah">−</button>
                                     <input
                                         id="detail-quantity"
@@ -196,7 +196,7 @@
                                         type="number"
                                         min="1"
                                         value="{{ old('quantity', 1) }}"
-                                        class="w-14 border-x border-slate-200 py-3 text-center text-sm font-bold text-merso-dark outline-none"
+                                        class="w-14 border-x border-sky-200/70 py-3 text-center text-sm font-bold text-merso-dark outline-none"
                                         aria-describedby="detail-max-stock"
                                     >
                                     <button type="button" id="quantity-plus" class="px-4 py-3 text-lg font-bold text-merso-navy transition hover:bg-merso-light disabled:cursor-not-allowed disabled:opacity-40" aria-label="Tambah jumlah">+</button>
@@ -227,11 +227,11 @@
                     {{-- Keunggulan --}}
                     <div class="mt-9 grid gap-3 sm:grid-cols-2">
                         <div class="flex items-center gap-3 rounded-2xl bg-merso-light/60 px-4 py-3.5">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-merso-primary"><x-icon name="shield" class="h-5 w-5" /></span>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-secondary text-merso-primary"><x-icon name="shield" class="h-5 w-5" /></span>
                             <span class="text-sm leading-snug"><strong class="block text-merso-navy">Produk Resmi</strong><span class="text-slate-500">Merchandise asli Al-Ma'soem</span></span>
                         </div>
                         <div class="flex items-center gap-3 rounded-2xl bg-merso-light/60 px-4 py-3.5">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-merso-primary"><x-icon name="truck" class="h-5 w-5" /></span>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-secondary text-merso-primary"><x-icon name="truck" class="h-5 w-5" /></span>
                             <span class="text-sm leading-snug"><strong class="block text-merso-navy">Dikirim dari Bandung</strong><span class="text-slate-500">Dikemas rapi untuk pengiriman</span></span>
                         </div>
                     </div>

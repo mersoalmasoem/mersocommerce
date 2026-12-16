@@ -25,15 +25,15 @@
         <p class="mt-1 text-sm text-slate-500">{{ $orders->total() }} pesanan ditemukan, terbaru terlebih dahulu.</p>
     </div>
 
-    <form method="GET" action="{{ route('admin.orders.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_16px_rgba(48,52,137,0.05)] sm:p-5 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto_auto]" role="search">
+    <form method="GET" action="{{ route('admin.orders.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-sky-200/70 glass-secondary p-4 shadow-[0_2px_16px_rgba(3,25,91,0.05)] sm:p-5 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto_auto]" role="search">
         <div>
             <label for="admin-order-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nomor / Nama / Email</label>
             <input id="admin-order-search" name="q" type="search" value="{{ $search }}" placeholder="MRS-…, nama, email…"
-                class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-order-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status Pesanan</label>
-            <select id="admin-order-status" name="order_status" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-order-status" name="order_status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="">Semua Status</option>
                 @foreach (['pending' => 'Pesanan Dibuat', 'processing' => 'Sedang Diproses', 'shipped' => 'Dikirim', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'] as $value => $label)
                     <option value="{{ $value }}" @selected($selectedOrderStatus === $value)>{{ $label }}</option>
@@ -42,7 +42,7 @@
         </div>
         <div>
             <label for="admin-payment-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status Pembayaran</label>
-            <select id="admin-payment-status" name="payment_status" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-payment-status" name="payment_status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="">Semua Status</option>
                 @foreach (['pending' => 'Menunggu Pembayaran', 'paid' => 'Lunas', 'failed' => 'Gagal', 'refunded' => 'Dikembalikan'] as $value => $label)
                     <option value="{{ $value }}" @selected($selectedPaymentStatus === $value)>{{ $label }}</option>
@@ -51,23 +51,23 @@
         </div>
         <div>
             <label for="admin-date-from" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Dari Tanggal</label>
-            <input id="admin-date-from" name="date_from" type="date" value="{{ $dateFrom }}" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <input id="admin-date-from" name="date_from" type="date" value="{{ $dateFrom }}" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-date-to" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Sampai Tanggal</label>
-            <input id="admin-date-to" name="date_to" type="date" value="{{ $dateTo }}" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <input id="admin-date-to" name="date_to" type="date" value="{{ $dateTo }}" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div class="flex items-end">
-            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy lg:w-auto">Terapkan</button>
+            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy lg:w-auto">Terapkan</button>
         </div>
         @if ($search !== '' || $selectedOrderStatus !== '' || $selectedPaymentStatus !== '' || $dateFrom !== '' || $dateTo !== '')
             <div class="flex items-end">
-                <a href="{{ route('admin.orders.index') }}" class="w-full rounded-full border border-slate-200 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light lg:w-auto">Atur Ulang</a>
+                <a href="{{ route('admin.orders.index') }}" class="w-full rounded-full border border-sky-200/70 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light lg:w-auto">Atur Ulang</a>
             </div>
         @endif
     </form>
 
-    <section class="mt-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-label="Daftar pesanan">
+    <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-label="Daftar pesanan">
         @if ($orders->isEmpty())
             <div class="px-6 py-16 text-center">
                 <p class="font-extrabold text-merso-navy">Tidak ada pesanan yang cocok</p>
@@ -77,7 +77,7 @@
             <div class="overflow-x-auto">
                 <table class="min-w-[920px] w-full text-left text-sm">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                        <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
                             <th class="px-5 py-4">Pesanan</th>
                             <th class="px-4 py-4">Pelanggan</th>
                             <th class="px-4 py-4">Tanggal</th>

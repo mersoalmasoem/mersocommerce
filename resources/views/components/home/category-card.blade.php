@@ -2,7 +2,7 @@
 
 <a
     href="{{ route('categories.show', $category['slug']) }}"
-    class="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-merso-primary/40 hover:shadow-[0_16px_32px_rgba(29,91,168,0.14)]"
+    class="group flex items-center gap-4 rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-merso-primary/40 hover:shadow-[0_16px_32px_rgba(25,81,252,0.14)]"
 >
     <span
         class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg transition duration-300 group-hover:scale-105"

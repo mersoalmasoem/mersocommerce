@@ -7,7 +7,7 @@
     'emptyMessage' => 'Belum ada produk yang ditampilkan saat ini.',
 ])
 
-<section id="{{ $id }}" class="scroll-mt-36 {{ $accent ? 'bg-merso-light/50' : 'bg-white' }}">
+<section id="{{ $id }}" class="scroll-mt-36 {{ $accent ? 'bg-merso-light/50' : 'glass-secondary' }}">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -22,7 +22,7 @@
         </div>
 
         @if ($products->isEmpty())
-            <div class="mt-8 rounded-3xl border border-dashed border-merso-primary/40 bg-white px-6 py-10 text-center">
+            <div class="mt-8 rounded-3xl border border-dashed border-merso-primary/40 glass-secondary px-6 py-10 text-center">
                 <p class="font-bold text-merso-navy">{{ $emptyMessage }}</p>
                 <p class="mt-1 text-sm text-slate-500">Kamu tetap bisa menjelajahi seluruh koleksi melalui katalog.</p>
             </div>
@@ -34,7 +34,7 @@
             </div>
         @endif
 
-        <p class="no-results mt-8 hidden rounded-3xl border border-dashed border-merso-primary/40 bg-white px-6 py-10 text-center text-sm text-slate-500" data-no-results>
+        <p class="no-results mt-8 hidden rounded-3xl border border-dashed border-merso-primary/40 glass-secondary px-6 py-10 text-center text-sm text-slate-500" data-no-results>
             Tidak ada produk yang cocok dengan pencarianmu. Coba kata kunci lain, ya.
         </p>
     </div>

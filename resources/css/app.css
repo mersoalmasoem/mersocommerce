@@ -5,15 +5,26 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/*
+ * MERSO — Light Premium Liquid Glass design system.
+ * 70% Liquid Glass + 30% Clean Minimalism: ice/sky/white surfaces,
+ * royal blue + cyan accents, navy text, subtle purple ambient light.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-merso-primary: #1D5BA8;
-    --color-merso-navy: #303489;
-    --color-merso-light: #E9F5FC;
-    --color-merso-accent: #F5F177;
-    --color-merso-dark: #374151;
+    --color-merso-deep: #03051f;
+    --color-merso-darkblue: #03195b;
+    --color-merso-royal: #1951fc;
+    --color-merso-electric: #3781fc;
+    --color-merso-sky: #77b8fc;
+    --color-merso-ice: #cbe9fd;
+    --color-merso-primary: #1951fc;
+    --color-merso-navy: #03195b;
+    --color-merso-light: #eaf6ff;
+    --color-merso-accent: #7dd3fc;
+    --color-merso-dark: #1e2a4a;
 }
 
 html {
@@ -21,7 +32,190 @@ html {
 }
 
 body {
-    @apply bg-white font-sans text-merso-dark antialiased;
+    font-family: var(--font-sans);
+    color: var(--color-merso-dark);
+    -webkit-font-smoothing: antialiased;
+    background-color: #eaf6ff;
+    background-image:
+        radial-gradient(1100px 520px at 88% -12%, rgba(168, 85, 247, 0.16), transparent 60%),
+        radial-gradient(950px 620px at -12% 8%, rgba(55, 129, 252, 0.22), transparent 55%),
+        radial-gradient(900px 560px at 55% 112%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(620px 380px at 22% 42%, rgba(119, 184, 252, 0.16), transparent 65%),
+        linear-gradient(160deg, #ffffff 0%, #eaf6ff 36%, #cbe9fd 76%, #e8f4ff 100%);
+    background-attachment: fixed;
+}
+
+::selection {
+    background: rgba(55, 129, 252, 0.25);
+}
+
+/* Form controls tanpa kelas utilitas khusus tetap terasa seperti kaca. */
+@layer base {
+    input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']),
+    select,
+    textarea {
+        background-color: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(119, 184, 252, 0.45);
+        color: var(--color-merso-dark);
+        backdrop-filter: blur(10px) saturate(150%);
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+    select:focus,
+    textarea:focus {
+        border-color: rgba(25, 81, 252, 0.55);
+        box-shadow: 0 0 0 4px rgba(55, 129, 252, 0.16);
+        outline: none;
+    }
+
+    thead th {
+        background-color: rgba(203, 233, 253, 0.45);
+        color: var(--color-merso-navy);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
+
+@layer components {
+    /* Level 1 — Primary glass: kartu & panel utama (paling buram, paling terbaca). */
+    .glass-primary {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(234, 246, 255, 0.55));
+        backdrop-filter: blur(20px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 18px 40px -18px rgba(3, 25, 91, 0.28);
+    }
+
+    /* Level 2 — Secondary glass: panel pendukung & baris (lebih buram dari primary). */
+    .glass-secondary {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.68));
+        backdrop-filter: blur(14px) saturate(150%);
+        -webkit-backdrop-filter: blur(14px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            0 10px 28px -14px rgba(3, 25, 91, 0.22);
+    }
+
+    /* Alias semantik kartu. */
+    .glass-card {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(234, 246, 255, 0.62));
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 14px 36px -16px rgba(3, 25, 91, 0.26);
+    }
+
+    /* Level 3 — Floating glass: elemen melayang (toast, kartu promo, dropdown). */
+    .glass-floating {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(203, 233, 253, 0.42));
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 24px 48px -16px rgba(3, 25, 91, 0.32);
+    }
+
+    /* Level 4 — Highlight glass: permukaan glossy terang untuk CTA/hero card. */
+    .glass-highlight {
+        background: linear-gradient(140deg, rgba(255, 255, 255, 0.9) 0%, rgba(203, 233, 253, 0.55) 55%, rgba(119, 184, 252, 0.35) 100%);
+        backdrop-filter: blur(18px) saturate(170%);
+        -webkit-backdrop-filter: blur(18px) saturate(170%);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            inset 0 -12px 24px -12px rgba(55, 129, 252, 0.25),
+            0 18px 40px -18px rgba(3, 25, 91, 0.3);
+    }
+
+    /* Level 5 — Glass navigation: header/sidebar terang melayang. */
+    .glass-nav {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(234, 246, 255, 0.52));
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            0 12px 32px -18px rgba(3, 25, 91, 0.28);
+    }
+
+    .glass-sidebar {
+        background: linear-gradient(180deg, rgba(203, 233, 253, 0.55) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(55, 129, 252, 0.20) 100%);
+        backdrop-filter: blur(24px) saturate(165%);
+        -webkit-backdrop-filter: blur(24px) saturate(165%);
+        border-right: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            18px 0 44px -24px rgba(3, 25, 91, 0.35);
+    }
+
+    /* Level 6 — Glass form controls. */
+    .glass-input {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(234, 246, 255, 0.55));
+        backdrop-filter: blur(10px) saturate(150%);
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+        border: 1px solid rgba(119, 184, 252, 0.5);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .glass-input:focus {
+        border-color: rgba(25, 81, 252, 0.6);
+        box-shadow: 0 0 0 4px rgba(55, 129, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        outline: none;
+    }
+
+    /* Tombol utama: gradien royal blue → electric → cyan. */
+    .btn-glass-primary {
+        background-image: linear-gradient(135deg, #1951fc 0%, #3781fc 52%, #06b6d4 115%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.35),
+            0 12px 28px -10px rgba(25, 81, 252, 0.55);
+        transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .btn-glass-primary:hover {
+        filter: brightness(1.07);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
+            0 16px 34px -10px rgba(25, 81, 252, 0.6);
+    }
+
+    .btn-glass-primary:active {
+        transform: translateY(1px) scale(0.99);
+    }
+
+    .glass-hover {
+        transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .glass-hover:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Fallback untuk browser tanpa backdrop-filter: permukaan dibuat lebih buram. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-primary,
+    .glass-secondary,
+    .glass-card,
+    .glass-floating,
+    .glass-highlight,
+    .glass-nav,
+    .glass-sidebar,
+    .glass-input {
+        background-color: rgba(255, 255, 255, 0.94);
+    }
+
+    .glass-sidebar {
+        background-color: rgba(219, 238, 253, 0.96);
+    }
 }
 
 .no-scrollbar {
@@ -43,4 +237,26 @@ body {
 
 .hero-slide {
     transition: opacity 700ms ease, transform 700ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-float-soft {
+        animation: none;
+    }
+
+    .hero-slide,
+    .glass-hover,
+    .btn-glass-primary,
+    .glass-input {
+        transition: none;
+    }
+
+    .glass-hover:hover,
+    .btn-glass-primary:active {
+        transform: none;
+    }
 }

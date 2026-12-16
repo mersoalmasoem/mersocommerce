@@ -16,32 +16,32 @@
     </nav>
 
     <div class="mt-5 flex flex-wrap items-center gap-4">
-        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-merso-primary text-2xl font-extrabold text-white shadow-lg shadow-merso-primary/25">{{ Str::upper(Str::substr($customer->name, 0, 1)) }}</span>
+        <span class="flex h-16 w-16 items-center justify-center btn-glass-primary rounded-full text-2xl font-extrabold text-white shadow-lg shadow-merso-primary/25">{{ Str::upper(Str::substr($customer->name, 0, 1)) }}</span>
         <div class="min-w-0">
             <h1 class="truncate text-2xl font-extrabold text-merso-navy sm:text-3xl">{{ $customer->name }}</h1>
             <p class="mt-1 text-sm text-slate-500">Bergabung {{ $customer->created_at->format('d M Y') }} · {{ $customer->email }}@if ($customer->phone) · {{ $customer->phone }} @endif</p>
         </div>
-        <span class="rounded-full bg-white px-4 py-2 text-xs font-bold text-merso-navy shadow-sm ring-1 ring-slate-200">{{ $customer->role_label }}</span>
+        <span class="rounded-full glass-secondary px-4 py-2 text-xs font-bold text-merso-navy shadow-sm ring-1 ring-slate-200">{{ $customer->role_label }}</span>
     </div>
 
     {{-- Ringkasan transaksi --}}
     <section class="mt-7 grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Ringkasan transaksi pelanggan">
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Pesanan</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['ordersCount']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Semua status</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Transaksi Lunas</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['paidOrdersCount']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Lunas dan tidak dibatalkan</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Belanja (Lunas)</p>
             <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy">{{ $rp($summary['paidTotalSpending']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Definisi sama dengan laporan pendapatan</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Pesanan Terakhir</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $summary['lastTransactionAt'] ? $summary['lastTransactionAt']->format('d M Y') : '—' }}</p>
             <p class="mt-1 text-xs text-slate-400">Berdasarkan tanggal dibuat, semua status</p>
@@ -51,7 +51,7 @@
     <div class="mt-6 grid gap-6 lg:grid-cols-[380px_1fr] lg:items-start">
         {{-- Profil & alamat --}}
         <div class="space-y-6">
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="customer-profile-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="customer-profile-title">
                 <h2 id="customer-profile-title" class="text-lg font-extrabold text-merso-navy">Profil Pelanggan</h2>
                 <dl class="mt-4 space-y-3 text-sm">
                     <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Nama</dt><dd class="text-right text-slate-700">{{ $customer->name }}</dd></div>
@@ -72,7 +72,7 @@
                 </dl>
             </section>
 
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="customer-addresses-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="customer-addresses-title">
                 <h2 id="customer-addresses-title" class="text-lg font-extrabold text-merso-navy">Alamat Tersimpan</h2>
                 @if ($addresses->isEmpty())
                     <div class="mt-4 rounded-2xl bg-merso-light/60 px-5 py-6 text-center text-sm font-semibold text-merso-navy">
@@ -81,7 +81,7 @@
                 @else
                     <ul class="mt-4 space-y-3">
                         @foreach ($addresses as $address)
-                            <li class="rounded-2xl border {{ $address->is_primary ? 'border-merso-primary/50 bg-merso-light/50' : 'border-slate-200' }} p-4">
+                            <li class="rounded-2xl border {{ $address->is_primary ? 'border-merso-primary/50 bg-merso-light/50' : 'border-sky-200/70' }} p-4">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <p class="font-bold text-merso-navy">{{ $address->recipient_name }}</p>
                                     @if ($address->is_primary)
@@ -98,7 +98,7 @@
         </div>
 
         {{-- Riwayat pesanan milik pelanggan ini --}}
-        <section class="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="customer-orders-title">
+        <section class="overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="customer-orders-title">
             <div class="px-6 pt-6 sm:px-7">
                 <h2 id="customer-orders-title" class="text-lg font-extrabold text-merso-navy">Riwayat Pesanan</h2>
                 <p class="mt-1 text-xs text-slate-400">Hanya pesanan milik pelanggan ini, terbaru terlebih dahulu.</p>
@@ -112,7 +112,7 @@
                 <div class="mt-4 overflow-x-auto">
                     <table class="min-w-[760px] w-full text-left text-sm">
                         <thead>
-                            <tr class="border-b border-slate-200 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                            <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
                                 <th class="px-5 py-4">Pesanan</th>
                                 <th class="px-4 py-4">Tanggal</th>
                                 <th class="px-4 py-4">Pembayaran</th>

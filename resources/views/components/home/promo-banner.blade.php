@@ -1,4 +1,4 @@
-<section id="promo" class="scroll-mt-36 bg-white">
+<section id="promo" class="scroll-mt-36 glass-secondary">
     <div class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
         <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-merso-navy to-merso-primary px-6 py-10 sm:px-10 lg:px-14">
             <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-merso-accent/25 blur-3xl" aria-hidden="true"></div>
@@ -22,7 +22,7 @@
                             @if ($i < 2)<span class="pb-6 text-xl font-extrabold text-white/60">:</span>@endif
                         @endforeach
                     </div>
-                    <a href="#produk-terbaru" class="ml-2 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-merso-navy shadow-xl transition hover:bg-merso-accent">
+                    <a href="#produk-terbaru" class="ml-2 inline-flex items-center gap-2 rounded-full glass-secondary px-6 py-3 text-sm font-bold text-merso-navy shadow-xl transition hover:bg-merso-accent">
                         Ambil Promo
                         <x-icon name="arrow" class="h-4 w-4" />
                     </a>

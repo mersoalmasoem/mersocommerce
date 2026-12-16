@@ -1,7 +1,7 @@
 @props(['shippingMethod'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
 @endphp
 
@@ -44,7 +44,7 @@
         <p class="mt-1 text-xs text-slate-400">Semakin kecil, semakin dahulu tampil di checkout.</p>
     </div>
     <label class="inline-flex items-end gap-2 pb-2 text-sm font-semibold text-merso-dark">
-        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_active', $shippingMethod->exists ? $shippingMethod->is_active : true))>
+        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_active', $shippingMethod->exists ? $shippingMethod->is_active : true))>
         Metode aktif (dapat dipilih pelanggan saat checkout)
     </label>
 </div>

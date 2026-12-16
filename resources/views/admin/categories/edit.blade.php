@@ -27,13 +27,13 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('admin.categories.update', $category) }}" enctype="multipart/form-data" class="mt-7 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8">
+        <form method="POST" action="{{ route('admin.categories.update', $category) }}" enctype="multipart/form-data" class="mt-7 rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8">
             @csrf
             @method('PUT')
             @include('admin.categories._form', ['category' => $category])
             <div class="mt-7 flex flex-wrap gap-3">
-                <button type="submit" class="rounded-full bg-merso-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Perubahan</button>
-                <a href="{{ route('admin.categories.index') }}" class="inline-flex items-center rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Kembali</a>
+                <button type="submit" class="btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Perubahan</button>
+                <a href="{{ route('admin.categories.index') }}" class="inline-flex items-center rounded-full border border-sky-200/70 px-6 py-3 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Kembali</a>
             </div>
         </form>
     </div>

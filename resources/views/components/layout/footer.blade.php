@@ -1,10 +1,10 @@
-<footer id="footer" class="bg-merso-navy text-white">
+<footer id="footer" class="bg-gradient-to-br from-merso-deep via-merso-darkblue to-merso-royal text-white">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {{-- Identitas toko --}}
             <div>
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-lg font-extrabold text-merso-navy">M</span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl glass-secondary text-lg font-extrabold text-merso-navy">M</span>
                     <span class="leading-tight">
                         <span class="block text-[22px] font-extrabold tracking-[0.18em]">MERSO</span>
                         <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">Merchandise &amp; Souvenir</span>

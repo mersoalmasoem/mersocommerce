@@ -31,7 +31,7 @@
 
         return (($variant->product?->name ?? 'Produk').' — '.($label !== '' ? $label : 'Tanpa keterangan').' ('.$variant->sku.')');
     };
-    $inputClass = 'w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy';
     $hasActiveFilter = $search !== '' || $dateFrom || $dateTo || $productId || $variantId || $movementType;
 @endphp
@@ -42,7 +42,7 @@
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Riwayat Pergerakan Stok</h1>
             <p class="mt-1 text-sm text-slate-500">{{ $movements->total() }} catatan {{ $hasActiveFilter ? 'sesuai filter aktif' : 'ditampilkan' }}. Catatan yang sudah tersimpan tidak dapat diubah atau dihapus; penyesuaian baru dicatat melalui formulir di bawah.</p>
         </div>
-        <a href="#penyesuaian-stok-manual" class="inline-flex items-center gap-2 rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">+ Penyesuaian Stok</a>
+        <a href="#penyesuaian-stok-manual" class="inline-flex items-center gap-2 btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">+ Penyesuaian Stok</a>
     </div>
 
     @if ($errors->any())
@@ -57,34 +57,34 @@
 
     {{-- Ringkasan mengikuti hasil filter yang diterapkan --}}
     <section class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5" aria-label="Ringkasan pergerakan stok dalam hasil filter">
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Stok Masuk</p>
             <p class="mt-1.5 text-2xl font-extrabold text-emerald-700">+{{ $num($summary['totalIn']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Perubahan positif selain saldo awal</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Stok Keluar</p>
             <p class="mt-1.5 text-2xl font-extrabold text-red-700">−{{ $num($summary['totalOut']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Perubahan negatif selain saldo awal</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Pengembalian</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">+{{ $num($summary['totalReturn']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Rincian dari stok masuk</p>
         </div>
-        <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Penyesuaian Bersih</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $signed($summary['netAdjustment']) }}</p>
             <p class="mt-1 text-xs text-slate-400">Manual masuk/keluar &amp; penyesuaian</p>
         </div>
-        <div class="rounded-3xl border border-merso-primary/25 bg-merso-light/60 p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+        <div class="rounded-3xl border border-merso-primary/25 bg-merso-light/60 p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-merso-primary">Saldo Awal</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">+{{ $num($summary['openingBalance']) }}</p>
             <p class="mt-1 text-xs text-slate-500">Opening balance, terpisah dari aktivitas</p>
         </div>
     </section>
 
-    <form method="GET" action="{{ route('admin.stock-movements.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_16px_rgba(48,52,137,0.05)] sm:p-5 md:grid-cols-2 xl:grid-cols-3" role="search">
+    <form method="GET" action="{{ route('admin.stock-movements.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-sky-200/70 glass-secondary p-4 shadow-[0_2px_16px_rgba(3,25,91,0.05)] sm:p-5 md:grid-cols-2 xl:grid-cols-3" role="search">
         <div>
             <label for="stock-movement-search" class="{{ $labelClass }}">Cari</label>
             <input id="stock-movement-search" name="q" type="search" value="{{ $search }}" placeholder="Nama/SKU produk, SKU varian, no. pesanan, alasan…"
@@ -126,15 +126,15 @@
             </select>
         </div>
         <div class="flex flex-wrap items-end gap-3 md:col-span-2 xl:col-span-3">
-            <button type="submit" class="rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy">Terapkan Filter</button>
+            <button type="submit" class="btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy">Terapkan Filter</button>
             @if ($hasActiveFilter)
-                <a href="{{ route('admin.stock-movements.index') }}" class="rounded-full border border-slate-200 px-5 py-3 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Atur Ulang Filter</a>
+                <a href="{{ route('admin.stock-movements.index') }}" class="rounded-full border border-sky-200/70 px-5 py-3 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Atur Ulang Filter</a>
             @endif
         </div>
     </form>
 
     {{-- Penyesuaian stok manual: hanya super_admin (grup route admin.role); perubahan selalu lewat StockMovementService --}}
-    <section id="penyesuaian-stok-manual" class="mt-6 scroll-mt-24 rounded-[28px] border border-merso-primary/25 bg-white p-5 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-6" aria-labelledby="manual-stock-title">
+    <section id="penyesuaian-stok-manual" class="mt-6 scroll-mt-24 rounded-[28px] border border-merso-primary/25 glass-secondary p-5 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-6" aria-labelledby="manual-stock-title">
         <h2 id="manual-stock-title" class="text-lg font-extrabold text-merso-navy">Penyesuaian Stok Manual</h2>
         <p class="mt-1 text-sm text-slate-500">Catat stok masuk, stok keluar, atau sesuaikan saldo berdasarkan stok fisik aktual. Setiap penyimpanan wajib beralasan dan tercatat sebagai pergerakan baru di ledger — pengubahan stok langsung tanpa catatan tidak dilakukan.</p>
 
@@ -178,12 +178,12 @@
             </div>
             <div class="sm:col-span-2">
                 <label for="manual-reason" class="{{ $labelClass }}">Alasan <span class="text-red-600">*</span></label>
-                <textarea id="manual-reason" name="reason" rows="3" maxlength="500" required placeholder="Contoh: Opname gudang akhir pekan, ditemukan selisih…" class="w-full rounded-3xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('reason') }}</textarea>
+                <textarea id="manual-reason" name="reason" rows="3" maxlength="500" required placeholder="Contoh: Opname gudang akhir pekan, ditemukan selisih…" class="w-full rounded-3xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('reason') }}</textarea>
                 <p class="mt-1.5 text-xs text-slate-400">Wajib diisi, maksimal 500 karakter.</p>
             </div>
             <div class="flex flex-col justify-end gap-2 sm:col-span-2 xl:col-span-3">
                 <p id="manual-current-stock-info" class="rounded-2xl bg-merso-light/60 px-4 py-2.5 text-xs font-semibold text-merso-navy" role="status">Stok saat ini: pilih produk terlebih dahulu. Angka ini hanya informatif — stok terkini diverifikasi dan dikunci server saat penyimpanan.</p>
-                <button type="submit" class="w-full rounded-full bg-merso-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy sm:w-auto sm:self-end">Simpan Penyesuaian</button>
+                <button type="submit" class="w-full btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy sm:w-auto sm:self-end">Simpan Penyesuaian</button>
             </div>
         </form>
     </section>
@@ -194,20 +194,20 @@
         Nama produk, SKU, label varian, dan nomor pesanan yang tampil adalah snapshot pada catatan ledger.
     </p>
 
-    <section class="mt-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-label="Riwayat pergerakan stok">
+    <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-label="Riwayat pergerakan stok">
         @if ($movements->isEmpty())
             <div class="px-6 py-16 text-center">
                 <p class="font-extrabold text-merso-navy">Tidak ada riwayat pergerakan stok yang cocok dengan filter saat ini</p>
                 <p class="mt-1 text-sm text-slate-500">Coba longgarkan kata pencarian, rentang tanggal, atau filter lainnya.</p>
                 @if ($hasActiveFilter)
-                    <a href="{{ route('admin.stock-movements.index') }}" class="mt-4 inline-flex rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Atur Ulang Filter</a>
+                    <a href="{{ route('admin.stock-movements.index') }}" class="mt-4 inline-flex rounded-full border border-sky-200/70 px-5 py-2.5 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Atur Ulang Filter</a>
                 @endif
             </div>
         @else
             <div class="overflow-x-auto">
                 <table class="min-w-[1180px] w-full text-left text-sm">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                        <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
                             <th class="px-5 py-4">Waktu</th>
                             <th class="px-4 py-4">Produk</th>
                             <th class="px-4 py-4">Varian</th>

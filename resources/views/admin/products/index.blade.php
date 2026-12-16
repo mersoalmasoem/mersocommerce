@@ -9,21 +9,21 @@
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Daftar Produk</h1>
             <p class="mt-1 text-sm text-slate-500">{{ $products->total() }} produk ditemukan.</p>
         </div>
-        <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">
+        <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">
             + Tambah Produk
         </a>
     </div>
 
     {{-- Pencarian & filter --}}
-    <form method="GET" action="{{ route('admin.products.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_16px_rgba(48,52,137,0.05)] sm:p-5 md:grid-cols-[1fr_220px_180px_auto_auto]" role="search">
+    <form method="GET" action="{{ route('admin.products.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-sky-200/70 glass-secondary p-4 shadow-[0_2px_16px_rgba(3,25,91,0.05)] sm:p-5 md:grid-cols-[1fr_220px_180px_auto_auto]" role="search">
         <div>
             <label for="admin-product-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nama / SKU</label>
             <input id="admin-product-search" name="q" type="search" value="{{ $search }}" placeholder="Cari produk atau SKU…"
-                class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-product-category" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Kategori</label>
-            <select id="admin-product-category" name="category_id" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-product-category" name="category_id" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="">Semua Kategori</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}" @selected((string) $selectedCategoryId === (string) $category->id)>{{ $category->name }}</option>
@@ -32,24 +32,24 @@
         </div>
         <div>
             <label for="admin-product-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status</label>
-            <select id="admin-product-status" name="status" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-product-status" name="status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedStatus === 'all')>Semua Status</option>
                 <option value="active" @selected($selectedStatus === 'active')>Aktif</option>
                 <option value="inactive" @selected($selectedStatus === 'inactive')>Nonaktif</option>
             </select>
         </div>
         <div class="flex items-end">
-            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy md:w-auto">Terapkan</button>
+            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy md:w-auto">Terapkan</button>
         </div>
         @if ($search !== '' || $selectedCategoryId || $selectedStatus !== 'all')
             <div class="flex items-end">
-                <a href="{{ route('admin.products.index') }}" class="w-full rounded-full border border-slate-200 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light md:w-auto">Atur Ulang</a>
+                <a href="{{ route('admin.products.index') }}" class="w-full rounded-full border border-sky-200/70 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light md:w-auto">Atur Ulang</a>
             </div>
         @endif
     </form>
 
     {{-- Daftar produk --}}
-    <section class="mt-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-label="Daftar produk">
+    <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-label="Daftar produk">
         @if ($products->isEmpty())
             <div class="px-6 py-16 text-center">
                 <p class="font-extrabold text-merso-navy">Tidak ada produk yang cocok</p>
@@ -59,7 +59,7 @@
             <div class="overflow-x-auto">
                 <table class="min-w-[880px] w-full text-left text-sm">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                        <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
                             <th class="px-5 py-4">Produk</th>
                             <th class="px-4 py-4">Kategori</th>
                             <th class="px-4 py-4">Harga</th>
@@ -118,10 +118,10 @@
                                 <td class="px-5 py-3.5">
                                     <div class="flex flex-wrap items-center justify-end gap-1.5">
                                         <a href="{{ route('admin.products.edit', $product) }}" class="rounded-full border border-merso-primary/40 px-3 py-1.5 text-xs font-bold text-merso-primary transition hover:bg-merso-light">Edit</a>
-                                        <a href="{{ route('admin.products.variants.index', $product) }}" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">Varian</a>
+                                        <a href="{{ route('admin.products.variants.index', $product) }}" class="rounded-full border border-sky-200/70 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">Varian</a>
                                         <form method="POST" action="{{ route('admin.products.toggle-active', $product) }}">
                                             @csrf
-                                            <button type="submit" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">
+                                            <button type="submit" class="rounded-full border border-sky-200/70 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">
                                                 {{ $product->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                             </button>
                                         </form>

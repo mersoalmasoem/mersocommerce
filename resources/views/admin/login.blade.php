@@ -15,7 +15,7 @@
         <section class="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-merso-navy via-merso-primary to-[#2B7FD4] p-12 text-white lg:flex" aria-hidden="true">
             <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-merso-accent/20 blur-3xl"></div>
             <div class="flex items-center gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-merso-navy">M</span>
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl glass-secondary text-xl font-extrabold text-merso-navy">M</span>
                 <span class="leading-tight">
                     <span class="block text-2xl font-extrabold tracking-[0.18em]">MERSO</span>
                     <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-accent">Dashboard Admin</span>
@@ -30,9 +30,9 @@
 
         {{-- Formulir login --}}
         <section class="flex items-center justify-center bg-merso-light/60 px-4 py-14">
-            <div class="w-full max-w-md rounded-[28px] border border-slate-200/80 bg-white p-7 shadow-[0_16px_40px_rgba(48,52,137,0.12)] sm:p-9">
+            <div class="w-full max-w-md rounded-[28px] border border-sky-200/70 glass-secondary p-7 shadow-[0_16px_40px_rgba(3,25,91,0.12)] sm:p-9">
                 <div class="text-center lg:hidden">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-merso-primary text-lg font-extrabold text-white">M</span>
+                    <span class="mx-auto flex h-12 w-12 items-center justify-center btn-glass-primary rounded-2xl text-lg font-extrabold text-white">M</span>
                 </div>
                 <h2 class="mt-2 text-center text-2xl font-extrabold text-merso-navy">Login Admin</h2>
                 <p class="mt-1.5 text-center text-sm text-slate-500">Hanya akun dengan role admin yang dapat masuk ke dashboard.</p>
@@ -53,15 +53,15 @@
                     <div>
                         <label for="email" class="mb-1.5 block text-sm font-bold text-merso-navy">Email Admin</label>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="admin@merso.id"
-                            class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <div>
                         <label for="password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password</label>
                         <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••"
-                            class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <label class="inline-flex items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="remember" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('remember'))>
+                        <input type="checkbox" name="remember" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('remember'))>
                         Ingat saya di perangkat ini
                     </label>
                     <button type="submit" class="w-full rounded-full bg-merso-navy px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-merso-navy/25 transition hover:bg-merso-primary">Masuk ke Dashboard</button>

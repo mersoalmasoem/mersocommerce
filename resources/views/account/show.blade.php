@@ -8,7 +8,7 @@
             {{-- Kepala akun --}}
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <span class="flex h-16 w-16 items-center justify-center rounded-full bg-merso-primary text-2xl font-extrabold text-white shadow-lg shadow-merso-primary/25">
+                    <span class="flex h-16 w-16 items-center justify-center btn-glass-primary rounded-full text-2xl font-extrabold text-white shadow-lg shadow-merso-primary/25">
                         {{ Str::upper(Str::substr($user->name, 0, 1)) }}
                     </span>
                     <div>
@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('orders.index') }}" class="rounded-full bg-merso-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Riwayat Pesanan</a>
+                    <a href="{{ route('orders.index') }}" class="btn-glass-primary rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Riwayat Pesanan</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="rounded-full border border-red-200 px-5 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-50">Keluar</button>
@@ -28,7 +28,7 @@
 
             @if (session('success'))
                 <div class="mt-7 flex items-center gap-3 rounded-2xl bg-merso-light px-5 py-4 text-sm font-semibold text-merso-navy" role="status">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-merso-primary text-xs font-bold text-white">✓</span>
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center btn-glass-primary rounded-full text-xs font-bold text-white">✓</span>
                     {{ session('success') }}
                 </div>
             @endif
@@ -43,7 +43,7 @@
             <div class="mt-9 grid gap-6 lg:grid-cols-2 lg:items-start">
                 {{-- Profil --}}
                 <div class="space-y-6">
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="profile-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="profile-title">
                         <h2 id="profile-title" class="text-xl font-extrabold text-merso-navy">Informasi Profil</h2>
                         <form method="POST" action="{{ route('account.profile.update') }}" class="mt-6 space-y-4">
                             @csrf
@@ -51,23 +51,23 @@
                             <div>
                                 <label for="name" class="mb-1.5 block text-sm font-bold text-merso-navy">Nama Lengkap</label>
                                 <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required autocomplete="name"
-                                    class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div>
                                 <label for="email" class="mb-1.5 block text-sm font-bold text-merso-navy">Email</label>
                                 <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required autocomplete="email"
-                                    class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div>
                                 <label for="phone" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Telepon</label>
                                 <input id="phone" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" autocomplete="tel" placeholder="08xxxxxxxxxx"
-                                    class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
-                            <button type="submit" class="rounded-full bg-merso-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Profil</button>
+                            <button type="submit" class="btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Profil</button>
                         </form>
                     </section>
 
-                    <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="password-title">
+                    <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="password-title">
                         <h2 id="password-title" class="text-xl font-extrabold text-merso-navy">Ubah Password</h2>
                         <form method="POST" action="{{ route('account.password.update') }}" class="mt-6 space-y-4">
                             @csrf
@@ -75,18 +75,18 @@
                             <div>
                                 <label for="current_password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password Saat Ini</label>
                                 <input id="current_password" name="current_password" type="password" required autocomplete="current-password"
-                                    class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div class="grid gap-4 sm:grid-cols-2">
                                 <div>
                                     <label for="password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password Baru</label>
                                     <input id="password" name="password" type="password" required autocomplete="new-password" placeholder="Minimal 8 karakter"
-                                        class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                                 </div>
                                 <div>
                                     <label for="password_confirmation" class="mb-1.5 block text-sm font-bold text-merso-navy">Konfirmasi Password Baru</label>
                                     <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" placeholder="Ulangi password baru"
-                                        class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                                 </div>
                             </div>
                             <button type="submit" class="rounded-full bg-merso-navy px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-navy/25 transition hover:bg-merso-primary">Ubah Password</button>
@@ -95,7 +95,7 @@
                 </div>
 
                 {{-- Alamat pengiriman --}}
-                <section id="addresses" class="scroll-mt-40 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="addresses-title">
+                <section id="addresses" class="scroll-mt-40 rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="addresses-title">
                     <h2 id="addresses-title" class="text-xl font-extrabold text-merso-navy">Alamat Pengiriman</h2>
                     <p class="mt-1.5 text-sm text-slate-500">Kamu dapat menyimpan beberapa alamat. Hanya satu alamat yang menjadi alamat utama.</p>
 
@@ -106,7 +106,7 @@
                     @else
                         <ul class="mt-6 space-y-4">
                             @foreach ($addresses as $address)
-                                <li class="rounded-2xl border {{ $address->is_primary ? 'border-merso-primary/50 bg-merso-light/50' : 'border-slate-200 bg-white' }} p-5">
+                                <li class="rounded-2xl border {{ $address->is_primary ? 'border-merso-primary/50 bg-merso-light/50' : 'border-sky-200/70 glass-secondary' }} p-5">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <p class="font-extrabold text-merso-navy">{{ $address->recipient_name }}</p>
                                         <span class="text-sm text-slate-500">· {{ $address->phone }}</span>
@@ -120,7 +120,7 @@
                                         @unless ($address->is_primary)
                                             <form method="POST" action="{{ route('account.addresses.primary', $address) }}">
                                                 @csrf
-                                                <button type="submit" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-bold text-merso-dark transition hover:bg-merso-light">Jadikan Utama</button>
+                                                <button type="submit" class="rounded-full border border-sky-200/70 px-4 py-2 text-xs font-bold text-merso-dark transition hover:bg-merso-light">Jadikan Utama</button>
                                             </form>
                                         @endunless
                                         <form method="POST" action="{{ route('account.addresses.destroy', $address) }}" onsubmit="return confirm('Hapus alamat ini?');">
@@ -140,49 +140,49 @@
                         <div>
                             <label for="recipient_name" class="mb-1.5 block text-sm font-bold text-merso-navy">Nama Penerima</label>
                             <input id="recipient_name" name="recipient_name" type="text" value="{{ old('recipient_name') }}" required autocomplete="name"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="address-phone" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Telepon</label>
                             <input id="address-phone" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" required autocomplete="tel" placeholder="08xxxxxxxxxx"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="province" class="mb-1.5 block text-sm font-bold text-merso-navy">Provinsi</label>
                             <input id="province" name="province" type="text" value="{{ old('province') }}" required autocomplete="address-level1" placeholder="Jawa Barat"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="city" class="mb-1.5 block text-sm font-bold text-merso-navy">Kota / Kabupaten</label>
                             <input id="city" name="city" type="text" value="{{ old('city') }}" required autocomplete="address-level2" placeholder="Bandung"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="district" class="mb-1.5 block text-sm font-bold text-merso-navy">Kecamatan</label>
                             <input id="district" name="district" type="text" value="{{ old('district') }}" required autocomplete="address-level3"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="village" class="mb-1.5 block text-sm font-bold text-merso-navy">Kelurahan / Desa</label>
                             <input id="village" name="village" type="text" value="{{ old('village') }}" required autocomplete="address-level4"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="postal_code" class="mb-1.5 block text-sm font-bold text-merso-navy">Kode Pos <span class="font-medium text-slate-400">(opsional)</span></label>
                             <input id="postal_code" name="postal_code" type="text" value="{{ old('postal_code') }}" autocomplete="postal-code" placeholder="40115"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div class="sm:col-span-2">
                             <label for="address_line" class="mb-1.5 block text-sm font-bold text-merso-navy">Alamat Lengkap</label>
                             <textarea id="address_line" name="address_line" rows="3" required autocomplete="street-address" placeholder="Nama jalan, nomor rumah / gedung, RT/RW, patokan"
-                                class="w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line') }}</textarea>
+                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line') }}</textarea>
                         </div>
                         <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">
-                            <input type="checkbox" name="is_primary" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_primary'))>
+                            <input type="checkbox" name="is_primary" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_primary'))>
                             Tandai sebagai alamat utama
                         </label>
                         <div class="sm:col-span-2">
-                            <button type="submit" class="rounded-full bg-merso-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Tambah Alamat</button>
+                            <button type="submit" class="btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Tambah Alamat</button>
                         </div>
                     </form>
                 </section>

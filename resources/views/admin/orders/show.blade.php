@@ -18,7 +18,7 @@
         'refunded' => 'bg-slate-200 text-slate-600',
     ];
     $allowedNext = $order->allowedNextOrderStatuses();
-    $inputClass = 'w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
 @endphp
 
 @section('content')
@@ -50,9 +50,9 @@
     <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
         <div class="space-y-6">
             {{-- Item snapshot --}}
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="admin-order-items-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="admin-order-items-title">
                 <h2 id="admin-order-items-title" class="text-lg font-extrabold text-merso-navy">Item Pesanan (Snapshot)</h2>
-                <ul class="mt-5 divide-y divide-dashed divide-slate-200">
+                <ul class="mt-5 divide-y divide-dashed divide-sky-200/70">
                     @foreach ($order->items as $item)
                         <li class="flex items-start justify-between gap-4 py-4 first:pt-0 last:pb-0">
                             <div>
@@ -67,16 +67,16 @@
                         </li>
                     @endforeach
                 </ul>
-                <dl class="mt-6 space-y-2.5 border-t border-dashed border-slate-200 pt-5 text-sm">
+                <dl class="mt-6 space-y-2.5 border-t border-dashed border-sky-200/70 pt-5 text-sm">
                     <div class="flex justify-between"><dt class="text-slate-500">Subtotal</dt><dd class="font-bold text-merso-dark">{{ $order->formatted_subtotal }}</dd></div>
                     <div class="flex justify-between"><dt class="text-slate-500">Ongkir</dt><dd class="font-bold text-merso-dark">{{ $order->formatted_shipping_cost }}</dd></div>
                     <div class="flex justify-between"><dt class="text-slate-500">Diskon</dt><dd class="font-bold text-merso-dark">-{{ $order->formatted_discount_amount }}</dd></div>
-                    <div class="flex justify-between border-t border-dashed border-slate-200 pt-3"><dt class="font-bold text-merso-navy">Total</dt><dd class="text-lg font-extrabold text-merso-navy">{{ $order->formatted_total_amount }}</dd></div>
+                    <div class="flex justify-between border-t border-dashed border-sky-200/70 pt-3"><dt class="font-bold text-merso-navy">Total</dt><dd class="text-lg font-extrabold text-merso-navy">{{ $order->formatted_total_amount }}</dd></div>
                 </dl>
             </section>
 
             {{-- Verifikasi pembayaran --}}
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="verify-payment-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="verify-payment-title">
                 <h2 id="verify-payment-title" class="text-lg font-extrabold text-merso-navy">Verifikasi Pembayaran</h2>
 
                 <div class="mt-4 rounded-2xl bg-merso-light/60 px-5 py-4 text-sm text-slate-600">
@@ -101,7 +101,7 @@
                     <div class="mt-5 grid gap-5 sm:grid-cols-2">
                         <form method="POST" action="{{ route('admin.orders.verify-payment', $order) }}" onsubmit="return confirm('Tandai pembayaran pesanan ini sebagai LUNAS? Status pesanan akan langsung berpindah ke Sedang Diproses.');">
                             @csrf
-                            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Verifikasi: Tandai Lunas</button>
+                            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Verifikasi: Tandai Lunas</button>
                             <p class="mt-2 text-center text-xs text-slate-400">Total pesanan tidak berubah.</p>
                         </form>
                         <form method="POST" action="{{ route('admin.orders.reject-payment', $order) }}">
@@ -115,11 +115,11 @@
             </section>
 
             {{-- Riwayat status --}}
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-8" aria-labelledby="order-history-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="order-history-title">
                 <h2 id="order-history-title" class="text-lg font-extrabold text-merso-navy">Riwayat Status</h2>
                 <ol class="relative mt-6 space-y-5 border-s-2 border-merso-light ps-6">
                     <li>
-                        <span class="absolute -start-[7px] mt-1.5 h-3 w-3 rounded-full bg-merso-primary ring-4 ring-white"></span>
+                        <span class="absolute -start-[7px] mt-1.5 h-3 w-3 rounded-full bg-gradient-to-br from-merso-royal to-merso-electric ring-4 ring-white"></span>
                         <p class="font-bold text-merso-navy">Pesanan dibuat</p>
                         <p class="text-sm text-slate-500">{{ $order->created_at->format('d M Y · H:i') }} WIB · oleh pelanggan</p>
                     </li>
@@ -148,25 +148,25 @@
 
         <div class="space-y-6">
             {{-- Pelanggan & alamat snapshot --}}
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="admin-customer-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="admin-customer-title">
                 <h2 id="admin-customer-title" class="text-base font-extrabold text-merso-navy">Pelanggan & Alamat Penerima</h2>
                 <dl class="mt-4 space-y-2.5 text-sm">
                     <div><dt class="font-bold text-slate-400">Nama Akun</dt><dd class="text-slate-700">{{ $order->user?->name ?? '—' }}</dd></div>
                     <div><dt class="font-bold text-slate-400">Email</dt><dd class="text-slate-700">{{ $order->user?->email ?? '—' }}</dd></div>
                     <div><dt class="font-bold text-slate-400">Penerima</dt><dd class="text-slate-700">{{ $order->recipient_name }} · {{ $order->recipient_phone }}</dd></div>
                 </dl>
-                <address class="mt-4 border-t border-dashed border-slate-200 pt-4 text-sm not-italic leading-relaxed text-slate-600">
+                <address class="mt-4 border-t border-dashed border-sky-200/70 pt-4 text-sm not-italic leading-relaxed text-slate-600">
                     {{ $order->shipping_address }}<br>
                     Kel./Desa {{ $order->village }}, Kec. {{ $order->district }}<br>
                     {{ $order->city }}, {{ $order->province }}@if ($order->postal_code) {{ $order->postal_code }} @endif
                 </address>
                 @if ($order->notes)
-                    <p class="mt-4 border-t border-dashed border-slate-200 pt-4 text-sm text-slate-600"><strong class="text-merso-navy">Catatan pelanggan:</strong> {{ $order->notes }}</p>
+                    <p class="mt-4 border-t border-dashed border-sky-200/70 pt-4 text-sm text-slate-600"><strong class="text-merso-navy">Catatan pelanggan:</strong> {{ $order->notes }}</p>
                 @endif
             </section>
 
             {{-- Status & aksi --}}
-            <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-labelledby="admin-order-status-title">
+            <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="admin-order-status-title">
                 <h2 id="admin-order-status-title" class="text-base font-extrabold text-merso-navy">Status & Tindakan</h2>
                 <dl class="mt-4 space-y-3 text-sm">
                     <div class="flex items-center justify-between"><dt class="font-bold text-slate-400">Status Pesanan</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $orderStatusColors[$order->order_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->order_status_label }}</span></dd></div>
@@ -181,12 +181,12 @@
                     @endif
                 </dl>
 
-                <div class="mt-6 space-y-5 border-t border-dashed border-slate-200 pt-5">
+                <div class="mt-6 space-y-5 border-t border-dashed border-sky-200/70 pt-5">
                     @if (in_array('processing', $allowedNext, true) && $order->payment_status === 'paid')
                         <form method="POST" action="{{ route('admin.orders.update-status', $order) }}">
                             @csrf
                             <input type="hidden" name="order_status" value="processing">
-                            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Mulai Proses Pesanan</button>
+                            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Mulai Proses Pesanan</button>
                         </form>
                     @endif
 
@@ -210,7 +210,7 @@
                         <form method="POST" action="{{ route('admin.orders.update-status', $order) }}" onsubmit="return confirm('Tandai pesanan ini sebagai Selesai?');">
                             @csrf
                             <input type="hidden" name="order_status" value="completed">
-                            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Tandai Selesai</button>
+                            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Tandai Selesai</button>
                         </form>
                     @endif
 

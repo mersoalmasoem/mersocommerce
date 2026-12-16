@@ -15,7 +15,7 @@
 
 <div class="sticky top-0 z-50">
     {{-- Top bar --}}
-    <div class="bg-merso-navy text-white">
+    <div class="bg-gradient-to-r from-merso-deep via-merso-darkblue to-merso-royal text-white">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-[12px] font-medium sm:px-6 lg:px-8">
             <p class="flex items-center gap-2">
                 <span class="hidden sm:inline">✦</span>
@@ -30,7 +30,7 @@
     </div>
 
     {{-- Header utama --}}
-    <header class="border-b border-merso-light bg-white/95 shadow-[0_8px_30px_rgba(48,52,137,0.06)] backdrop-blur">
+    <header class="glass-nav">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex items-center gap-3 py-4 sm:gap-6">
                 {{-- Mobile menu button --}}
@@ -40,7 +40,7 @@
 
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="MERSO — ke beranda">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-merso-primary text-lg font-extrabold tracking-tight text-white shadow-lg shadow-merso-primary/25">M</span>
+                    <span class="btn-glass-primary flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-extrabold tracking-tight text-white">M</span>
                     <span class="leading-tight">
                         <span class="block text-[22px] font-extrabold tracking-[0.18em] text-merso-navy">MERSO</span>
                         <span class="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-merso-primary sm:block">Merchandise &amp; Souvenir</span>
@@ -53,8 +53,8 @@
                     <div class="group relative w-full">
                         <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-merso-primary" />
                         <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Cari kaos, tumbler, totebag, souvenir…"
-                            class="w-full rounded-full border border-slate-200 bg-merso-light/60 py-3 pl-11 pr-28 text-sm text-merso-dark outline-none transition placeholder:text-slate-400 focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
-                        <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-merso-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-merso-navy">Cari</button>
+                            class="glass-input w-full rounded-full py-3 pl-11 pr-28 text-sm text-merso-dark outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-merso-primary/15">
+                        <button type="submit" class="btn-glass-primary absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full px-5 py-2 text-sm font-semibold text-white">Cari</button>
                     </div>
                 </form>
 
@@ -91,7 +91,7 @@
                 <div class="relative">
                     <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                     <input id="search-input-mobile" name="q" type="search" autocomplete="off" placeholder="Cari produk…"
-                        class="w-full rounded-full border border-slate-200 bg-merso-light/60 py-2.5 pl-11 pr-4 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="glass-input w-full rounded-full py-2.5 pl-11 pr-4 text-sm outline-none transition focus:ring-4 focus:ring-merso-primary/15">
                 </div>
             </form>
         </div>
@@ -109,7 +109,7 @@
         </nav>
 
         {{-- Mobile menu --}}
-        <div id="mobile-menu" class="hidden border-t border-merso-light bg-white lg:hidden">
+        <div id="mobile-menu" class="hidden border-t border-merso-light glass-secondary lg:hidden">
             <nav class="space-y-1 px-4 py-4" aria-label="Menu seluler">
                 <a href="{{ route('home') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold text-merso-navy transition hover:bg-merso-light">Beranda</a>
                 <a href="{{ route('products.index') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold text-merso-navy transition hover:bg-merso-light">Semua Produk</a>

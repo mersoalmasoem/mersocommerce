@@ -31,7 +31,7 @@
     </section>
 
     {{-- Pencarian dalam kategori + daftar produk --}}
-    <section class="bg-white">
+    <section class="glass-secondary">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-catalog.filter-bar
                 :action="route('categories.show', $category->slug)"
@@ -45,11 +45,11 @@
 
             {{-- Pindah kategori --}}
             <nav class="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Pindah kategori">
-                <a href="{{ route('products.index') }}" class="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-merso-dark ring-1 ring-slate-200 transition hover:bg-merso-light hover:text-merso-navy">Semua Produk</a>
+                <a href="{{ route('products.index') }}" class="shrink-0 rounded-full glass-secondary px-4 py-2 text-sm font-semibold text-merso-dark ring-1 ring-slate-200 transition hover:bg-merso-light hover:text-merso-navy">Semua Produk</a>
                 @foreach ($categories as $otherCategory)
                     <a
                         href="{{ route('categories.show', $otherCategory->slug) }}"
-                        class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition {{ $otherCategory->is($category) ? 'bg-merso-primary text-white' : 'bg-white text-merso-dark ring-1 ring-slate-200 hover:bg-merso-light hover:text-merso-navy' }}"
+                        class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition {{ $otherCategory->is($category) ? 'bg-merso-primary text-white' : 'glass-secondary text-merso-dark ring-1 ring-slate-200 hover:bg-merso-light hover:text-merso-navy' }}"
                         @if ($otherCategory->is($category)) aria-current="page" @endif
                     >
                         {{ $otherCategory->name }}
@@ -76,7 +76,7 @@
                     </div>
                 @else
                     <div class="rounded-[32px] border border-dashed border-merso-primary/40 bg-merso-light/40 px-6 py-16 text-center">
-                        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-merso-primary shadow-sm">
+                        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full glass-secondary text-merso-primary shadow-sm">
                             <x-icon name="search" class="h-8 w-8" />
                         </span>
                         <h2 class="mt-5 text-xl font-extrabold text-merso-navy">Belum ada produk yang cocok</h2>
@@ -87,7 +87,7 @@
                                 Kategori {{ $category->name }} belum memiliki produk aktif. Jelajahi kategori lain, yuk.
                             @endif
                         </p>
-                        <a href="{{ route('products.index') }}" class="mt-6 inline-flex rounded-full bg-merso-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-merso-navy">
+                        <a href="{{ route('products.index') }}" class="mt-6 inline-flex btn-glass-primary rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-merso-navy">
                             Ke Katalog Utama
                         </a>
                     </div>

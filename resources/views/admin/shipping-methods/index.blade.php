@@ -9,36 +9,36 @@
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Daftar Metode Pengiriman</h1>
             <p class="mt-1 text-sm text-slate-500">{{ $shippingMethods->total() }} metode ditemukan. Khusus Super Admin.</p>
         </div>
-        <a href="{{ route('admin.shipping-methods.create') }}" class="inline-flex items-center gap-2 rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">
+        <a href="{{ route('admin.shipping-methods.create') }}" class="inline-flex items-center gap-2 btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">
             + Tambah Metode
         </a>
     </div>
 
-    <form method="GET" action="{{ route('admin.shipping-methods.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_16px_rgba(48,52,137,0.05)] sm:p-5 sm:grid-cols-[1.4fr_200px_auto_auto]" role="search">
+    <form method="GET" action="{{ route('admin.shipping-methods.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-sky-200/70 glass-secondary p-4 shadow-[0_2px_16px_rgba(3,25,91,0.05)] sm:p-5 sm:grid-cols-[1.4fr_200px_auto_auto]" role="search">
         <div>
             <label for="admin-shipping-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nama / Kurir / Layanan</label>
             <input id="admin-shipping-search" name="q" type="search" value="{{ $search }}" placeholder="Cari metode pengiriman…"
-                class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-shipping-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status</label>
-            <select id="admin-shipping-status" name="status" class="w-full rounded-full border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-shipping-status" name="status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedStatus === 'all')>Semua Status</option>
                 <option value="active" @selected($selectedStatus === 'active')>Aktif</option>
                 <option value="inactive" @selected($selectedStatus === 'inactive')>Nonaktif</option>
             </select>
         </div>
         <div class="flex items-end">
-            <button type="submit" class="w-full rounded-full bg-merso-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy sm:w-auto">Terapkan</button>
+            <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy sm:w-auto">Terapkan</button>
         </div>
         @if ($search !== '' || $selectedStatus !== 'all')
             <div class="flex items-end">
-                <a href="{{ route('admin.shipping-methods.index') }}" class="w-full rounded-full border border-slate-200 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light sm:w-auto">Atur Ulang</a>
+                <a href="{{ route('admin.shipping-methods.index') }}" class="w-full rounded-full border border-sky-200/70 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light sm:w-auto">Atur Ulang</a>
             </div>
         @endif
     </form>
 
-    <section class="mt-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(48,52,137,0.07)]" aria-label="Daftar metode pengiriman">
+    <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-label="Daftar metode pengiriman">
         @if ($shippingMethods->isEmpty())
             <div class="px-6 py-16 text-center">
                 <p class="font-extrabold text-merso-navy">Tidak ada metode pengiriman yang cocok</p>
@@ -48,7 +48,7 @@
             <div class="overflow-x-auto">
                 <table class="min-w-[980px] w-full text-left text-sm">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                        <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
                             <th class="px-5 py-4">Metode</th>
                             <th class="px-4 py-4">Tarif</th>
                             <th class="px-4 py-4">Estimasi</th>
@@ -89,7 +89,7 @@
                                         <a href="{{ route('admin.shipping-methods.edit', $method) }}" class="rounded-full border border-merso-primary/40 px-3 py-1.5 text-xs font-bold text-merso-primary transition hover:bg-merso-light">Edit</a>
                                         <form method="POST" action="{{ route('admin.shipping-methods.toggle-active', $method) }}">
                                             @csrf
-                                            <button type="submit" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">
+                                            <button type="submit" class="rounded-full border border-sky-200/70 px-3 py-1.5 text-xs font-bold text-merso-dark transition hover:bg-merso-light">
                                                 {{ $method->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                             </button>
                                         </form>

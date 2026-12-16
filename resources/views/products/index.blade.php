@@ -21,7 +21,7 @@
                         Merchandise resmi Al-Ma'soem Bandung untuk siswa, orang tua, dan alumni. Cari dan saring berdasarkan kategori favoritmu.
                     </p>
                 </div>
-                <p class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-merso-navy shadow-sm ring-1 ring-merso-light">
+                <p class="rounded-full glass-secondary px-4 py-2 text-sm font-semibold text-merso-navy shadow-sm ring-1 ring-merso-light">
                     {{ $products->total() }} produk ditemukan
                 </p>
             </div>
@@ -40,7 +40,7 @@
     </section>
 
     {{-- Daftar produk --}}
-    <section class="bg-white">
+    <section class="glass-secondary">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             @if ($products->total() > 0)
                 @if ($search !== '' || $selectedCategorySlug !== '')
@@ -64,7 +64,7 @@
                 </div>
             @else
                 <div class="rounded-[32px] border border-dashed border-merso-primary/40 bg-merso-light/40 px-6 py-16 text-center">
-                    <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-merso-primary shadow-sm">
+                    <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full glass-secondary text-merso-primary shadow-sm">
                         <x-icon name="search" class="h-8 w-8" />
                     </span>
                     <h2 class="mt-5 text-xl font-extrabold text-merso-navy">Produk tidak ditemukan</h2>
@@ -75,7 +75,7 @@
                             Belum ada produk aktif pada kategori ini. Silakan kembali ke katalog utama.
                         @endif
                     </p>
-                    <a href="{{ route('products.index') }}" class="mt-6 inline-flex rounded-full bg-merso-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-merso-navy">
+                    <a href="{{ route('products.index') }}" class="mt-6 inline-flex btn-glass-primary rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-merso-navy">
                         Lihat Semua Produk
                     </a>
                 </div>

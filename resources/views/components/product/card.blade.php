@@ -51,7 +51,7 @@
 @endphp
 
 <article
-    class="product-card group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition duration-300 hover:-translate-y-1 hover:border-merso-primary/30 hover:shadow-[0_20px_40px_rgba(29,91,168,0.14)]"
+    class="product-card glass-card glass-hover group flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:border-merso-primary/40"
     data-product-card
     data-name="{{ Str::lower($name.' '.$categoryName) }}"
     data-category="{{ $categoryName }}"
@@ -66,7 +66,7 @@
         @else
             <span class="absolute -right-4 -top-6 select-none text-[100px] font-extrabold leading-none text-white/25" aria-hidden="true">{{ Str::upper(Str::substr($name, 0, 1)) }}</span>
             <div class="absolute inset-0 flex items-center justify-center">
-                <span class="flex h-24 w-24 items-center justify-center rounded-[28px] bg-white/90 text-merso-primary shadow-xl shadow-merso-navy/10 transition duration-300 group-hover:scale-110">
+                <span class="glass-highlight flex h-24 w-24 items-center justify-center rounded-[28px] text-merso-primary transition duration-300 group-hover:scale-110">
                     <x-icon :name="$icon" class="h-12 w-12" />
                 </span>
             </div>
@@ -130,7 +130,7 @@
                     Lihat Detail
                 </a>
                 @if ($variantCount > 0)
-                    <a href="{{ $detailUrl }}" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-merso-primary px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-merso-navy focus:outline-none focus:ring-4 focus:ring-merso-primary/25">
+                    <a href="{{ $detailUrl }}" class="btn-glass-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-4 focus:ring-merso-primary/25">
                         <x-icon name="cart" class="h-5 w-5" />
                         Pilih Varian
                     </a>
@@ -142,7 +142,7 @@
                         <button
                             type="submit"
                             @disabled($outOfStock)
-                            class="inline-flex w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-semibold text-white transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $outOfStock ? 'cursor-not-allowed bg-slate-300' : 'bg-merso-primary hover:bg-merso-navy' }}"
+                            class="inline-flex w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-semibold text-white transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $outOfStock ? 'cursor-not-allowed bg-slate-300' : 'btn-glass-primary' }}"
                         >
                             <x-icon name="cart" class="h-5 w-5" />
                             {{ $outOfStock ? 'Stok Habis' : 'Keranjang' }}
@@ -154,7 +154,7 @@
             <button
                 type="button"
                 data-add-to-cart="{{ $name }}"
-                class="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-merso-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-merso-navy focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98]"
+                class="mt-4 flex w-full items-center justify-center gap-2 btn-glass-primary rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-merso-navy focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98]"
             >
                 <x-icon name="cart" class="h-5 w-5" />
                 Tambah ke Keranjang

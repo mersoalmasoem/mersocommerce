@@ -27,7 +27,9 @@
     ];
 @endphp
 
-<section class="relative overflow-hidden bg-gradient-to-br from-merso-navy via-merso-primary to-[#2B7FD4]" aria-label="Banner promosi">
+<section class="relative overflow-hidden" aria-label="Banner promosi">
+    {{-- Panel hero melayang di atas background liquid --}}
+    <div class="absolute inset-x-3 top-3 bottom-3 overflow-hidden rounded-[36px] bg-gradient-to-br from-merso-darkblue via-merso-royal to-merso-electric shadow-[0_30px_70px_-24px_rgba(3,25,91,0.55)] sm:inset-x-4 sm:top-4 sm:bottom-4" aria-hidden="true"></div>
     {{-- Dekorasi latar --}}
     <div class="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-merso-accent/20 blur-3xl" aria-hidden="true"></div>
@@ -50,7 +52,7 @@
                     </h1>
                     <p class="mt-4 max-w-lg text-base leading-relaxed text-white/80">{{ $slide['description'] }}</p>
                     <div class="mt-7 flex flex-wrap items-center gap-3">
-                        <a href="{{ $slide['href'] }}" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-merso-navy shadow-xl shadow-black/10 transition hover:bg-merso-accent">
+                        <a href="{{ $slide['href'] }}" class="glass-highlight inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-merso-navy transition hover:-translate-y-0.5">
                             {{ $slide['cta'] }}
                             <x-icon name="arrow" class="h-4 w-4" />
                         </a>
@@ -77,7 +79,7 @@
         <div class="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
             <div class="animate-float-soft relative rounded-[32px] border border-white/25 bg-white/10 p-5 shadow-2xl backdrop-blur">
                 <div class="flex items-start gap-4">
-                    <span class="flex h-28 w-24 shrink-0 flex-col items-center justify-center rounded-3xl bg-white text-merso-primary shadow-lg">
+                    <span class="flex h-28 w-24 shrink-0 flex-col items-center justify-center rounded-3xl glass-secondary text-merso-primary shadow-lg">
                         <x-icon name="shirt" class="h-12 w-12" />
                         <span class="mt-2 text-[10px] font-extrabold uppercase tracking-widest text-merso-navy">MERSO</span>
                     </span>
@@ -98,7 +100,7 @@
                 </div>
             </div>
 
-            <div class="absolute -bottom-5 -left-2 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl sm:-left-6">
+            <div class="absolute -bottom-5 -left-2 flex items-center gap-3 rounded-2xl glass-secondary px-4 py-3 shadow-2xl sm:-left-6">
                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-merso-light text-merso-primary">
                     <x-icon name="truck" class="h-5 w-5" />
                 </span>

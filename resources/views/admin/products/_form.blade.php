@@ -1,7 +1,7 @@
 @props(['product', 'categories'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-slate-200 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
 @endphp
 
@@ -66,7 +66,7 @@
     <div class="sm:col-span-2">
         <label for="product-image" class="{{ $labelClass }}">Foto Utama Produk</label>
         @if ($product->exists && $product->image_url)
-            <div class="mb-3 flex items-center gap-4 rounded-2xl border border-slate-200 bg-merso-light/40 p-3">
+            <div class="mb-3 flex items-center gap-4 rounded-2xl border border-sky-200/70 bg-merso-light/40 p-3">
                 <img src="{{ $product->image_url }}" alt="Foto saat ini {{ $product->name }}" class="h-20 w-24 rounded-xl object-cover">
                 <p class="text-sm text-slate-500">Foto saat ini. Mengunggah foto baru akan menggantinya setelah tersimpan.</p>
             </div>
@@ -76,11 +76,11 @@
     </div>
 
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark">
-        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_active', $product->exists ? $product->is_active : true))>
+        <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_active', $product->exists ? $product->is_active : true))>
         Produk aktif (tampil di katalog pelanggan)
     </label>
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark">
-        <input type="checkbox" name="is_featured" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1D5BA8]" @checked(old('is_featured', $product->is_featured))>
+        <input type="checkbox" name="is_featured" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_featured', $product->is_featured))>
         Tandai sebagai produk unggulan
     </label>
 </div>

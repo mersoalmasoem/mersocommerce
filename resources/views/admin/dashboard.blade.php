@@ -18,14 +18,14 @@
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Ringkasan Toko</h1>
             <p class="mt-1 text-sm text-slate-500">Statistik langsung dari database MERSO.</p>
         </div>
-        <span class="rounded-full bg-white px-4 py-2 text-xs font-bold text-merso-navy shadow-sm ring-1 ring-slate-200">
+        <span class="rounded-full glass-secondary px-4 py-2 text-xs font-bold text-merso-navy shadow-sm ring-1 ring-slate-200">
             {{ auth()->user()->role_label }}
         </span>
     </div>
 
     {{-- KPI utama: pendapatan sepanjang waktu + aksi yang perlu perhatian --}}
     <section class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4" aria-label="Indikator utama">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-merso-navy to-merso-primary p-6 text-white shadow-[0_12px_35px_rgba(48,52,137,0.22)]">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-merso-navy to-merso-primary p-6 text-white shadow-[0_12px_35px_rgba(3,25,91,0.22)]">
             <span class="absolute -right-6 -top-6 flex h-24 w-24 items-center justify-center rounded-full bg-white/10 text-3xl font-extrabold" aria-hidden="true">M</span>
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-merso-accent">Pendapatan Total (Lunas)</p>
             <p class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ $stats['formattedRevenue'] }}</p>
@@ -35,21 +35,21 @@
             </p>
         </div>
 
-        <a href="{{ route('admin.orders.index', ['payment_status' => 'pending']) }}" class="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(48,52,137,0.12)]">
+        <a href="{{ route('admin.orders.index', ['payment_status' => 'pending']) }}" class="group rounded-3xl border border-sky-200/70 glass-secondary p-6 shadow-[0_2px_16px_rgba(3,25,91,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(3,25,91,0.12)]">
             <span class="block h-2 w-10 rounded-full bg-merso-accent" aria-hidden="true"></span>
             <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Menunggu Pembayaran</p>
             <p class="mt-1.5 text-3xl font-extrabold text-merso-navy">{{ $num($stats['pendingPaymentOrders']) }}</p>
             <p class="mt-2 text-sm font-bold text-merso-primary group-hover:text-merso-navy">Lihat pesanan menunggu →</p>
         </a>
 
-        <a href="{{ route('admin.orders.index', ['order_status' => 'processing']) }}" class="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(48,52,137,0.12)]">
-            <span class="block h-2 w-10 rounded-full bg-merso-primary" aria-hidden="true"></span>
+        <a href="{{ route('admin.orders.index', ['order_status' => 'processing']) }}" class="group rounded-3xl border border-sky-200/70 glass-secondary p-6 shadow-[0_2px_16px_rgba(3,25,91,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(3,25,91,0.12)]">
+            <span class="block h-2 w-10 rounded-full bg-gradient-to-r from-merso-royal to-merso-electric" aria-hidden="true"></span>
             <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Pesanan Diproses</p>
             <p class="mt-1.5 text-3xl font-extrabold text-merso-navy">{{ $num($stats['processingOrders']) }}</p>
             <p class="mt-2 text-sm font-bold text-merso-primary group-hover:text-merso-navy">Lihat pesanan diproses →</p>
         </a>
 
-        <a href="{{ route('admin.reports.index') }}" class="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(48,52,137,0.12)]">
+        <a href="{{ route('admin.reports.index') }}" class="group rounded-3xl border border-sky-200/70 glass-secondary p-6 shadow-[0_2px_16px_rgba(3,25,91,0.05)] transition hover:border-merso-primary/40 hover:shadow-[0_8px_30px_rgba(3,25,91,0.12)]">
             <span class="block h-2 w-10 rounded-full bg-merso-navy" aria-hidden="true"></span>
             <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Pendapatan 30 Hari</p>
             <p class="mt-1.5 text-3xl font-extrabold text-merso-navy">{{ $rp($trendRevenueTotal) }}</p>
@@ -67,13 +67,13 @@
             ['Total Stok Produk Utama', $num($stats['totalStock']), route('admin.products.index')],
         ] as [$label, $value, $href])
             @if ($href)
-                <a href="{{ $href }}" class="group rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)] transition hover:border-merso-primary/40">
+                <a href="{{ $href }}" class="group rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)] transition hover:border-merso-primary/40">
                     <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{{ $label }}</p>
                     <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy">{{ $value }}</p>
                     <p class="mt-1 text-xs font-bold text-merso-primary group-hover:text-merso-navy">Buka halaman →</p>
                 </a>
             @else
-                <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_16px_rgba(48,52,137,0.05)]">
+                <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
                     <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{{ $label }}</p>
                     <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy">{{ $value }}</p>
                     <p class="mt-1 text-xs text-slate-400">Akun pelanggan terdaftar</p>
@@ -84,7 +84,7 @@
 
     {{-- Grafik & produk terlaris (30 hari terakhir, sumber sama dengan halaman laporan) --}}
     <div class="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
-        <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-7" aria-labelledby="dashboard-trend-title">
+        <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="dashboard-trend-title">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 id="dashboard-trend-title" class="text-lg font-extrabold text-merso-navy">Tren Pendapatan Harian</h2>
@@ -114,7 +114,7 @@
             </div>
         </section>
 
-        <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-7" aria-labelledby="dashboard-top-products-title">
+        <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="dashboard-top-products-title">
             <div class="flex items-center justify-between gap-3">
                 <h2 id="dashboard-top-products-title" class="text-lg font-extrabold text-merso-navy">Produk Terlaris</h2>
                 <a href="{{ route('admin.reports.index') }}" class="text-sm font-bold text-merso-primary transition hover:text-merso-navy">Laporan →</a>
@@ -128,7 +128,7 @@
             @else
                 <ol class="mt-5 space-y-3">
                     @foreach ($topProducts as $index => $row)
-                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 px-4 py-3">
+                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-bold text-merso-navy">{{ $index + 1 }}. {{ $row['product_name'] }}</p>
                                 <p class="truncate text-xs text-slate-500">{{ $row['product_sku'] }} · {{ $num($row['quantity']) }} terjual</p>
@@ -143,7 +143,7 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
         {{-- Pesanan terbaru --}}
-        <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-7" aria-labelledby="recent-orders-title">
+        <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="recent-orders-title">
             <div class="flex items-center justify-between gap-3">
                 <h2 id="recent-orders-title" class="text-lg font-extrabold text-merso-navy">Pesanan Terbaru</h2>
                 <a href="{{ route('admin.orders.index') }}" class="text-sm font-bold text-merso-primary transition hover:text-merso-navy">Kelola Pesanan →</a>
@@ -154,7 +154,7 @@
                     Belum ada pesanan yang tercatat.
                 </div>
             @else
-                <ul class="mt-5 divide-y divide-dashed divide-slate-200">
+                <ul class="mt-5 divide-y divide-dashed divide-sky-200/70">
                     @foreach ($recentOrders as $order)
                         <li class="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
                             <div class="min-w-0">
@@ -178,7 +178,7 @@
         </section>
 
         {{-- Stok menipis: produk utama dan varian --}}
-        <section class="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(48,52,137,0.07)] sm:p-7" aria-labelledby="low-stock-title">
+        <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="low-stock-title">
             <h2 id="low-stock-title" class="text-lg font-extrabold text-merso-navy">Stok Menipis</h2>
             <p class="mt-1 text-xs text-slate-400">Stok ≤ 10 pada produk aktif dan varian aktif.</p>
 
@@ -188,7 +188,7 @@
             @else
                 <ul class="mt-3 space-y-3">
                     @foreach ($lowStockProducts as $product)
-                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 px-4 py-3">
+                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-bold text-merso-navy">{{ $product->name }}</p>
                                 <p class="truncate text-xs text-slate-500">{{ $product->category?->name ?? 'Tanpa kategori' }}</p>
@@ -207,7 +207,7 @@
             @else
                 <ul class="mt-3 space-y-3">
                     @foreach ($lowStockVariants as $variant)
-                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 px-4 py-3">
+                        <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-bold text-merso-navy">{{ $variant->product?->name ?? 'Produk terhapus' }}</p>
                                 <p class="truncate text-xs text-slate-500">{{ collect([$variant->size, $variant->color])->filter()->implode(' · ') ?: 'Tanpa varian' }} · {{ $variant->sku }}</p>
