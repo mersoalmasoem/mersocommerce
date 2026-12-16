@@ -16,7 +16,25 @@ class PaymentMethodSeeder extends Seeder
                 'description' => 'Pembayaran via transfer bank manual mengikuti instruksi admin.',
                 'account_number' => null,
                 'account_name' => null,
-                'instructions' => 'BELUM DIKONFIGURASI: nomor rekening dan nama pemilik rekening belum diatur admin. Setelah pesanan dibuat, pembayaran diselesaikan secara manual mengikuti instruksi admin — jangan transfer sebelum memperoleh nomor rekening resmi dari MERSO.',
+                'instructions' => <<<'TXT'
+Instruksi Pembayaran Transfer Bank MERSO
+
+1. Pilih metode pembayaran Transfer Bank saat checkout.
+2. Selesaikan checkout dan pastikan pesanan berhasil dibuat.
+3. Buka halaman detail pesanan untuk melihat instruksi pembayaran dari Admin MERSO.
+4. Transfer sejumlah nominal yang tertera pada tagihan ke rekening resmi MERSO.
+5. Pastikan nama pemilik rekening dan nomor rekening sesuai dengan informasi resmi yang ditampilkan.
+6. Periksa kembali nominal transfer sebelum menyelesaikan transaksi.
+7. Simpan bukti transfer sebagai bukti pembayaran.
+8. Setelah melakukan pembayaran, konfirmasikan pembayaran kepada Admin MERSO untuk proses verifikasi.
+
+**Penting:**
+- Jangan melakukan transfer sebelum memperoleh nomor rekening resmi dari MERSO.
+- Jangan transfer ke rekening pribadi atau rekening lain yang tidak tercantum pada instruksi resmi.
+- Transfer sesuai nominal tagihan pesanan.
+- Pesanan akan diproses setelah pembayaran berhasil diverifikasi oleh Admin MERSO.
+- Jika mengalami kendala, hubungi Admin MERSO dengan menyertakan nomor pesanan.
+TXT,
                 'is_active' => true,
             ],
             [
@@ -25,7 +43,25 @@ class PaymentMethodSeeder extends Seeder
                 'description' => 'Pembayaran QRIS statis mengikuti instruksi admin.',
                 'account_number' => null,
                 'account_name' => null,
-                'instructions' => 'BELUM DIKONFIGURASI: kode QRIS belum diatur admin. Setelah pesanan dibuat, pembayaran diselesaikan secara manual mengikuti instruksi admin.',
+                'instructions' => <<<'TXT'
+Instruksi Pembayaran QRIS MERSO
+
+1. Pilih metode pembayaran QRIS saat checkout.
+2. Periksa kembali nomor pesanan dan total pembayaran.
+3. Setelah pesanan berhasil dibuat, buka halaman detail pesanan untuk melihat kode QRIS.
+4. Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS.
+5. Pilih menu **Scan QRIS**, lalu pindai kode QR yang ditampilkan.
+6. Pastikan nominal pembayaran sesuai dengan total tagihan pesanan.
+7. Selesaikan pembayaran dan simpan bukti transaksi.
+8. Setelah melakukan pembayaran, konfirmasikan pembayaran kepada Admin MERSO untuk proses verifikasi.
+
+**Penting:**
+- Bayar sesuai nominal tagihan yang tertera.
+- Pastikan nama merchant dan nominal sudah benar sebelum menyelesaikan transaksi.
+- Jangan melakukan pembayaran ke kode QR dari sumber yang tidak resmi.
+- Pesanan akan diproses setelah pembayaran berhasil diverifikasi oleh Admin MERSO.
+- Jika mengalami kendala, hubungi Admin MERSO dengan menyertakan nomor pesanan.
+TXT,
                 'is_active' => true,
             ],
             [

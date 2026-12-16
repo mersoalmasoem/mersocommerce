@@ -297,7 +297,7 @@ class CheckoutTest extends TestCase
             ->assertSee('Mug Keramik Bandung')
             ->assertSee('Menunggu Pembayaran')
             ->assertSee('Transfer Bank Manual')
-            ->assertSee('BELUM DIKONFIGURASI')
+            ->assertSee('Setelah melakukan pembayaran, konfirmasikan pembayaran kepada Admin MERSO untuk proses verifikasi.')
             ->assertSee('Bandung');
 
         $other = User::factory()->create();
