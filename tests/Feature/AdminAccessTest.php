@@ -131,13 +131,33 @@ class AdminAccessTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_logged_in_customer_is_redirected_from_admin_login_to_account(): void
+    public function test_admin_login_ignores_checkout_intended_url(): void
     {
-        $customer = $this->userWithRole(User::ROLE_CUSTOMER);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-checkout-intended@example.com']);
 
+        $this->withSession(['url.intended' => 'http://localhost/checkout'])
+            ->post('/admin/login', ['email' => 'admin-checkout-intended@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_logged_in_customer_can_switch_to_super_admin_via_admin_login(): void
+    {
+        $customer = $this->userWithRole(User::ROLE_CUSTOMER, ['email' => 'pelanggan-lama@example.com']);
+        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-switch@example.com']);
+
+        // Sesi customer lama tidak lagi dialihkan ke /account dari halaman login admin.
         $this->actingAs($customer)
             ->get('/admin/login')
-            ->assertRedirect(route('account'));
+            ->assertOk()
+            ->assertViewIs('admin.login');
+
+        $this->actingAs($customer)
+            ->post('/admin/login', ['email' => 'admin-switch@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_logged_in_admin_is_redirected_from_admin_login_to_dashboard(): void

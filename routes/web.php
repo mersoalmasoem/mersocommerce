@@ -2,17 +2,17 @@
 
 use App\Http\Controllers\Account\AddressController;
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PaymentMethodController;
-use App\Http\Controllers\Admin\ShippingMethodController;
-use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\StockMovementController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductVariantController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ShippingMethodController;
+use App\Http\Controllers\Admin\StockMovementController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -76,10 +76,12 @@ Route::middleware('auth')->group(function () {
 
 // Area admin: hanya super_admin. Middleware admin.role mengalihkan tamu ke login admin dan menolak customer/role lain (403) di server.
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::middleware('guest')->group(function () {
-        Route::get('/login', [AdminLoginController::class, 'create'])->name('login');
-        Route::post('/login', [AdminLoginController::class, 'store'])->middleware('throttle:login');
-    });
+    // Sengaja tanpa middleware guest: sesi customer lama tidak boleh dicegat ke
+    // /account sebelum kredensial Super Admin diperiksa. Controller login admin
+    // menangani admin yang sudah aktif (redirect dashboard) dan pergantian
+    // identitas sesi customer menjadi Super Admin saat attempt berhasil.
+    Route::get('/login', [AdminLoginController::class, 'create'])->name('login');
+    Route::post('/login', [AdminLoginController::class, 'store'])->middleware('throttle:login');
 
     Route::middleware('admin.role')->group(function () {
         Route::post('/logout', [AdminLoginController::class, 'destroy'])->name('logout');

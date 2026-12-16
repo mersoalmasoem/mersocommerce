@@ -12,8 +12,15 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    public function create(): View
+    public function create(Request $request): View|RedirectResponse
     {
+        // Tanpa middleware guest, sesi Super Admin yang masih aktif langsung
+        // diarahkan ke dashboard; sesi customer lama tetap dapat membuka form
+        // untuk beralih (switch) menjadi Super Admin.
+        if ($request->user()?->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('admin.login');
     }
 
@@ -23,6 +30,8 @@ class LoginController extends Controller
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
         ]);
+
+        $previousUser = $request->user();
 
         if (! Auth::attempt($validated, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
@@ -37,6 +46,13 @@ class LoginController extends Controller
             throw ValidationException::withMessages([
                 'email' => 'Akun ini bukan akun admin dan tidak memiliki akses ke dashboard admin.',
             ]);
+        }
+
+        // Berhasil attempt sebagai Super Admin mengganti identitas sesi yang
+        // lama (mis. customer) menjadi Super Admin; bersihkan penanda keranjang
+        // sesi lama agar tidak terbawa ke sesi Super Admin.
+        if ($previousUser && $previousUser->isNot($request->user())) {
+            $request->session()->forget('cart_id');
         }
 
         $request->session()->regenerate();
