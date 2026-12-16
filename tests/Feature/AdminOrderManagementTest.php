@@ -7,6 +7,7 @@ use App\Models\PaymentMethod;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\ShippingMethod;
+use App\Models\StockMovement;
 use App\Models\User;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\PaymentMethodSeeder;
@@ -304,6 +305,43 @@ class AdminOrderManagementTest extends TestCase
             ->post('/admin/orders/'.$order->order_number.'/status', ['order_status' => 'cancelled', 'reason' => 'Alasan uji'])
             ->assertSessionHasErrors('order_status');
         $this->assertSame('completed', $order->refresh()->order_status);
+    }
+
+    public function test_shipped_order_cannot_be_cancelled_and_stock_is_not_restored(): void
+    {
+        $customer = $this->customerWithAddress();
+        $mug = Product::where('slug', 'mug-keramik-bandung')->firstOrFail();
+        $stockBefore = $mug->stock;
+
+        $order = $this->mugOrder($customer, 2);
+        $stockAfterCheckout = $mug->refresh()->stock;
+        $this->assertSame($stockBefore - 2, $stockAfterCheckout);
+
+        $this->actingAs($this->superAdmin)
+            ->post('/admin/orders/'.$order->order_number.'/verify-payment');
+        $this->actingAs($this->superAdmin)
+            ->post('/admin/orders/'.$order->order_number.'/status', [
+                'order_status' => 'shipped',
+                'courier_name' => 'JNE REG',
+                'tracking_number' => 'MRS-RESI-BATAL',
+            ])->assertRedirect(route('admin.orders.show', $order->order_number));
+        $this->assertSame('shipped', $order->refresh()->order_status);
+
+        // Pembatalan hanya valid dari pending/processing; shipped tidak dapat dibatalkan.
+        $this->actingAs($this->superAdmin)
+            ->post('/admin/orders/'.$order->order_number.'/status', [
+                'order_status' => 'cancelled',
+                'reason' => 'Percobaan membatalkan pesanan yang sudah dikirim.',
+            ])
+            ->assertSessionHasErrors('order_status');
+
+        $order->refresh();
+        $this->assertSame('shipped', $order->order_status);
+        $this->assertSame('paid', $order->payment_status);
+        $this->assertNull($order->cancelled_at);
+        $this->assertNull($order->stock_restored_at);
+        $this->assertSame($stockAfterCheckout, $mug->refresh()->stock);
+        $this->assertSame(0, StockMovement::where('type', StockMovement::TYPE_RETURN_IN)->where('order_id', $order->id)->count());
     }
 
     public function test_cancelling_paid_order_restores_stock_once_and_keeps_order_history(): void
