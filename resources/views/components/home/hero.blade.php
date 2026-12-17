@@ -10,8 +10,8 @@
         ],
         [
             'badge' => 'Diskon hingga 30%',
-            'title' => 'Paket Souvenir Bandung untuk Orang Tersayang',
-            'highlight' => 'Souvenir Bandung',
+            'title' => 'Paket Souvenir untuk Orang Tersayang',
+            'highlight' => 'Souvenir',
             'description' => 'Rangkaian souvenir pilihan dalam satu paket istimewa. Cocok untuk kenang-kenangan, hadiah kelulusan, dan oleh-oleh keluarga.',
             'cta' => 'Lihat Promo',
             'href' => '#promo',

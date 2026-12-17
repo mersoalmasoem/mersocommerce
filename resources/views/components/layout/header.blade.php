@@ -15,13 +15,9 @@
 
 <div class="sticky top-0 z-50">
     {{-- Top bar --}}
-    <div class="bg-gradient-to-r from-merso-deep via-merso-darkblue to-merso-royal text-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-[12px] font-medium sm:px-6 lg:px-8">
-            <p class="flex items-center gap-2">
-                <span class="hidden sm:inline">✦</span>
-                <span>Gratis ongkir untuk pembelian di atas Rp150.000</span>
-            </p>
-            <nav class="hidden items-center gap-5 text-white/80 md:flex" aria-label="Tautan bantuan">
+    <div class="hidden bg-gradient-to-r from-merso-deep via-merso-darkblue to-merso-royal text-white md:block">
+        <div class="mx-auto flex max-w-7xl items-center justify-end gap-4 px-4 py-2 text-[12px] font-medium sm:px-6 lg:px-8">
+            <nav class="flex items-center gap-5 text-white/80" aria-label="Tautan bantuan">
                 <a href="#footer" class="transition hover:text-white">Bantuan</a>
                 <a href="{{ route('products.index') }}" class="transition hover:text-white">Katalog Produk</a>
                 <a href="{{ route('home') }}#promo" class="transition hover:text-white">Promo</a>

@@ -67,7 +67,6 @@
                     {{-- Metode pengiriman --}}
                     <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="checkout-shipping-title">
                         <h2 id="checkout-shipping-title" class="text-lg font-extrabold text-merso-navy">Metode Pengiriman</h2>
-                        <p class="mt-1 text-xs text-slate-600">Tarif contoh untuk pengembangan — bukan tarif kurir resmi.</p>
                         <div class="mt-5 space-y-3">
                             @foreach ($shippingMethods as $method)
                                 <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition has-checked:border-merso-primary has-checked:bg-merso-light/60 has-checked:ring-4 has-checked:ring-merso-primary/15 {{ $loop->first ? 'border-merso-primary bg-merso-light/60 ring-4 ring-merso-primary/15' : 'border-sky-200/70 hover:border-merso-primary/50' }}">
@@ -104,7 +103,7 @@
                                             <img src="{{ $method->qris_image_url }}" alt="QRIS {{ $method->name }}" class="mt-2 h-28 w-28 rounded-xl border border-sky-200/70 glass-secondary object-contain p-1">
                                         @endif
                                         @if ($method->description)<span class="mt-1 block text-sm text-slate-500">{{ $method->description }}</span>@endif
-                                        @if ($method->instructions)<span class="mt-1 block text-xs leading-relaxed text-slate-600">{{ $method->instructions }}</span>@endif
+                                        @if ($method->instructions)<x-payment-instructions :instructions="$method->instructions" class="mt-2 text-xs" />@endif
                                     </span>
                                 </label>
                             @endforeach

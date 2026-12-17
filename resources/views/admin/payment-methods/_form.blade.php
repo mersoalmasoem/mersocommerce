@@ -73,7 +73,14 @@
     </div>
     <div class="sm:col-span-2">
         <label for="payment-instructions" class="{{ $labelClass }}">Instruksi Pembayaran</label>
-        <textarea id="payment-instructions" name="instructions" rows="4" placeholder="Langkah pembayaran yang dilihat pelanggan…" class="{{ $inputClass }}">{{ old('instructions', $paymentMethod->instructions) }}</textarea>
+        <textarea id="payment-instructions" name="instructions" rows="8" placeholder="Langkah pembayaran yang dilihat pelanggan…" class="{{ $inputClass }}">{{ old('instructions', $paymentMethod->instructions) }}</textarea>
+        <p class="mt-1 text-xs text-slate-600">Tulis satu langkah per baris: <code>1. …</code> untuk daftar bernomor, <code>- …</code> untuk butir penting, dan <code>Penting:</code> sebagai judul bagian.</p>
+        @if ($paymentMethod->exists && $paymentMethod->instructions)
+            <div class="mt-3 rounded-2xl border border-sky-200/70 bg-merso-light/40 p-4">
+                <p class="mb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-merso-primary">Pratinjau tampilan</p>
+                <x-payment-instructions :instructions="$paymentMethod->instructions" />
+            </div>
+        @endif
     </div>
 
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">

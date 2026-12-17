@@ -87,7 +87,7 @@
                                 </div>
                             @endif
                             @if ($paymentInstructions)
-                                <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ $paymentInstructions }}</p>
+                                <x-payment-instructions :instructions="$paymentInstructions" class="mt-4" />
                             @endif
                         </section>
                     @endif

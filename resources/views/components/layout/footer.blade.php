@@ -41,16 +41,15 @@
                     <p>Al-Ma'soem Bandung<br>Jalan Raya Cipacing No. 10<br>Jatinangor, Sumedang — Jawa Barat</p>
                     <p>
                         <a href="tel:+62227790123" class="transition hover:text-white">☎ (022) 779-0123</a><br>
-                        <a href="mailto:halo@merso.id" class="transition hover:text-white">✉ halo@merso.id</a>
+                        <a href="mailto:mersoalmasoem@gmail.com" class="transition hover:text-white">✉ mersoalmasoem@gmail.com</a>
                     </p>
-                    <p class="text-white/60">Senin–Sabtu · 08.00–16.00 WIB</p>
+                    <p class="text-white/60">Senin–Jumat · 08.00–17.00 WIB</p>
                 </address>
             </div>
         </div>
 
-        <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row">
-            <p>© {{ date('Y') }} MERSO — Merchandise &amp; Souvenir Al-Ma'soem Bandung. Seluruh hak cipta dilindungi.</p>
-            <p>Dibuat dengan bangga di Bandung</p>
+        <div class="mt-12 border-t border-white/15 pt-6 text-center text-xs text-white/60">
+            <p>© {{ date('Y') }} MERSO — Merchandise &amp; Souvenir Al-Ma'soem Bandung.</p>
         </div>
     </div>
 </footer>
