@@ -27,42 +27,42 @@
                 <div>
                     <label for="recipient_name" class="mb-1.5 block text-sm font-bold text-merso-navy">Nama Penerima</label>
                     <input id="recipient_name" name="recipient_name" type="text" value="{{ old('recipient_name', $address->recipient_name) }}" required autocomplete="name"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="phone" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Telepon</label>
                     <input id="phone" name="phone" type="tel" value="{{ old('phone', $address->phone) }}" required autocomplete="tel"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="province" class="mb-1.5 block text-sm font-bold text-merso-navy">Provinsi</label>
                     <input id="province" name="province" type="text" value="{{ old('province', $address->province) }}" required autocomplete="address-level1"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="city" class="mb-1.5 block text-sm font-bold text-merso-navy">Kota / Kabupaten</label>
                     <input id="city" name="city" type="text" value="{{ old('city', $address->city) }}" required autocomplete="address-level2"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="district" class="mb-1.5 block text-sm font-bold text-merso-navy">Kecamatan</label>
                     <input id="district" name="district" type="text" value="{{ old('district', $address->district) }}" required autocomplete="address-level3"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="village" class="mb-1.5 block text-sm font-bold text-merso-navy">Kelurahan / Desa</label>
                     <input id="village" name="village" type="text" value="{{ old('village', $address->village) }}" required autocomplete="address-level4"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
-                    <label for="postal_code" class="mb-1.5 block text-sm font-bold text-merso-navy">Kode Pos <span class="font-medium text-slate-400">(opsional)</span></label>
+                    <label for="postal_code" class="mb-1.5 block text-sm font-bold text-merso-navy">Kode Pos <span class="font-medium text-slate-600">(opsional)</span></label>
                     <input id="postal_code" name="postal_code" type="text" value="{{ old('postal_code', $address->postal_code) }}" autocomplete="postal-code"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div class="sm:col-span-2">
                     <label for="address_line" class="mb-1.5 block text-sm font-bold text-merso-navy">Alamat Lengkap</label>
                     <textarea id="address_line" name="address_line" rows="3" required autocomplete="street-address"
-                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line', $address->address_line) }}</textarea>
+                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line', $address->address_line) }}</textarea>
                 </div>
                 <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">
                     <input type="checkbox" name="is_primary" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_primary', $address->is_primary))>

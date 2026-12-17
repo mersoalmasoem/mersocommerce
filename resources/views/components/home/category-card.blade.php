@@ -12,7 +12,7 @@
     </span>
     <span class="min-w-0">
         <span class="block truncate font-bold text-merso-navy">{{ $category['name'] }}</span>
-        <span class="block truncate text-sm text-slate-500">{{ $category['description'] }}</span>
+        <span class="block line-clamp-2 text-sm leading-relaxed text-slate-500">{{ $category['description'] }}</span>
         <span class="mt-1 block text-xs font-semibold text-merso-primary">{{ $category['count'] }} produk</span>
     </span>
     <x-icon name="arrow" class="ml-auto h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-1 group-hover:text-merso-primary" />

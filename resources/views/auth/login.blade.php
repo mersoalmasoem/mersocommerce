@@ -28,12 +28,12 @@
                     <div>
                         <label for="email" class="mb-1.5 block text-sm font-bold text-merso-navy">Email</label>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="email" placeholder="nama@email.com"
-                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <div>
                         <label for="password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password</label>
                         <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••"
-                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <label class="inline-flex items-center gap-2 text-slate-600">

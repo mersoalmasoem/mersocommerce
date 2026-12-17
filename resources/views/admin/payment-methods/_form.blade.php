@@ -1,7 +1,7 @@
 @props(['paymentMethod', 'types'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
     $currentType = old('type', $paymentMethod->effective_type);
 @endphp
@@ -14,7 +14,7 @@
     <div>
         <label for="payment-code" class="{{ $labelClass }}">Kode Unik <span class="text-red-600">*</span></label>
         <input id="payment-code" name="code" type="text" value="{{ old('code', $paymentMethod->code) }}" required placeholder="mis. transfer_bca" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Huruf kecil, angka, garis bawah, atau tanda hubung.</p>
+        <p class="mt-1 text-xs text-slate-600">Huruf kecil, angka, garis bawah, atau tanda hubung.</p>
         @if ($paymentMethod->exists && ($paymentMethod->orders_count ?? 0) > 0)
             <p class="mt-1 text-xs font-semibold text-merso-navy">Metode ini sudah dipakai {{ $paymentMethod->orders_count }} pesanan — kode tidak dapat diubah.</p>
         @endif
@@ -31,7 +31,7 @@
     <div>
         <label for="payment-sort-order" class="{{ $labelClass }}">Urutan Tampil</label>
         <input id="payment-sort-order" name="sort_order" type="number" min="0" step="1" value="{{ old('sort_order', $paymentMethod->sort_order ?? 0) }}" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Semakin kecil, semakin dahulu tampil di checkout.</p>
+        <p class="mt-1 text-xs text-slate-600">Semakin kecil, semakin dahulu tampil di checkout.</p>
     </div>
 
     {{-- Field transfer bank --}}
@@ -60,10 +60,10 @@
             </div>
         @endif
         <input id="payment-qris-image" name="qris_image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full rounded-2xl border border-dashed border-slate-300 bg-merso-light/40 px-4 py-4 text-sm outline-none transition focus:border-merso-primary focus:ring-4 focus:ring-merso-primary/15">
-        <p class="mt-1 text-xs text-slate-400">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB.</p>
+        <p class="mt-1 text-xs text-slate-600">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB.</p>
     </div>
 
-    <p class="text-xs font-semibold text-slate-400 sm:col-span-2" data-payment-fields="cod other">
+    <p class="text-xs font-semibold text-slate-600 sm:col-span-2" data-payment-fields="cod other">
         Untuk COD dan metode lainnya, lengkapi instruksi pembayaran di bawah ini sebelum mengaktifkan.
     </p>
 

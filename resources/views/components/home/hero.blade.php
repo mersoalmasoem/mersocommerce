@@ -35,7 +35,7 @@
     <div class="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-merso-accent/20 blur-3xl" aria-hidden="true"></div>
     <span class="pointer-events-none absolute -right-6 top-6 hidden select-none text-[180px] font-extrabold leading-none text-white/5 lg:block" aria-hidden="true">M</span>
 
-    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-24 pt-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-28 lg:pt-20">
         {{-- Teks slider --}}
         <div class="relative min-h-[260px] sm:min-h-[240px]">
             @foreach ($slides as $index => $slide)
@@ -104,7 +104,7 @@
                 </div>
             </div>
 
-            <div class="absolute -bottom-5 -left-2 flex items-center gap-3 rounded-2xl glass-secondary px-4 py-3 shadow-2xl sm:-left-6">
+            <div class="absolute left-2 top-full mt-3 flex items-center gap-3 rounded-2xl glass-secondary px-4 py-3 shadow-2xl">
                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-merso-light text-merso-primary">
                     <x-icon name="truck" class="h-5 w-5" />
                 </span>
@@ -113,7 +113,7 @@
                     <span class="block text-xs text-slate-500">Dikirim dari Bandung</span>
                 </span>
             </div>
-            <div class="absolute -right-2 -top-5 flex items-center gap-2 rounded-full bg-merso-accent px-4 py-2 text-xs font-extrabold text-merso-navy shadow-xl sm:-right-4">
+            <div class="absolute -top-5 left-5 flex items-center gap-2 rounded-full bg-merso-accent px-4 py-2 text-xs font-extrabold text-merso-navy shadow-xl">
                 ★ 4.9 dari pembeli
             </div>
         </div>

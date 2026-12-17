@@ -51,17 +51,17 @@
                             <div>
                                 <label for="name" class="mb-1.5 block text-sm font-bold text-merso-navy">Nama Lengkap</label>
                                 <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required autocomplete="name"
-                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div>
                                 <label for="email" class="mb-1.5 block text-sm font-bold text-merso-navy">Email</label>
                                 <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required autocomplete="email"
-                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div>
                                 <label for="phone" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Telepon</label>
                                 <input id="phone" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" autocomplete="tel" placeholder="08xxxxxxxxxx"
-                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <button type="submit" class="btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Profil</button>
                         </form>
@@ -75,21 +75,21 @@
                             <div>
                                 <label for="current_password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password Saat Ini</label>
                                 <input id="current_password" name="current_password" type="password" required autocomplete="current-password"
-                                    class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                    class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                             </div>
                             <div class="grid gap-4 sm:grid-cols-2">
                                 <div>
                                     <label for="password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password Baru</label>
                                     <input id="password" name="password" type="password" required autocomplete="new-password" placeholder="Minimal 8 karakter"
-                                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                                 </div>
                                 <div>
                                     <label for="password_confirmation" class="mb-1.5 block text-sm font-bold text-merso-navy">Konfirmasi Password Baru</label>
                                     <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" placeholder="Ulangi password baru"
-                                        class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                        class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                                 </div>
                             </div>
-                            <button type="submit" class="rounded-full bg-merso-navy px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-navy/25 transition hover:bg-merso-primary">Ubah Password</button>
+                            <button type="submit" class="btn-glass-primary rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition">Ubah Password</button>
                         </form>
                     </section>
                 </div>
@@ -140,42 +140,42 @@
                         <div>
                             <label for="recipient_name" class="mb-1.5 block text-sm font-bold text-merso-navy">Nama Penerima</label>
                             <input id="recipient_name" name="recipient_name" type="text" value="{{ old('recipient_name') }}" required autocomplete="name"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="address-phone" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Telepon</label>
                             <input id="address-phone" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" required autocomplete="tel" placeholder="08xxxxxxxxxx"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="province" class="mb-1.5 block text-sm font-bold text-merso-navy">Provinsi</label>
                             <input id="province" name="province" type="text" value="{{ old('province') }}" required autocomplete="address-level1" placeholder="Jawa Barat"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="city" class="mb-1.5 block text-sm font-bold text-merso-navy">Kota / Kabupaten</label>
                             <input id="city" name="city" type="text" value="{{ old('city') }}" required autocomplete="address-level2" placeholder="Bandung"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="district" class="mb-1.5 block text-sm font-bold text-merso-navy">Kecamatan</label>
                             <input id="district" name="district" type="text" value="{{ old('district') }}" required autocomplete="address-level3"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="village" class="mb-1.5 block text-sm font-bold text-merso-navy">Kelurahan / Desa</label>
                             <input id="village" name="village" type="text" value="{{ old('village') }}" required autocomplete="address-level4"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
-                            <label for="postal_code" class="mb-1.5 block text-sm font-bold text-merso-navy">Kode Pos <span class="font-medium text-slate-400">(opsional)</span></label>
+                            <label for="postal_code" class="mb-1.5 block text-sm font-bold text-merso-navy">Kode Pos <span class="font-medium text-slate-600">(opsional)</span></label>
                             <input id="postal_code" name="postal_code" type="text" value="{{ old('postal_code') }}" autocomplete="postal-code" placeholder="40115"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div class="sm:col-span-2">
                             <label for="address_line" class="mb-1.5 block text-sm font-bold text-merso-navy">Alamat Lengkap</label>
                             <textarea id="address_line" name="address_line" rows="3" required autocomplete="street-address" placeholder="Nama jalan, nomor rumah / gedung, RT/RW, patokan"
-                                class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line') }}</textarea>
+                                class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('address_line') }}</textarea>
                         </div>
                         <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">
                             <input type="checkbox" name="is_primary" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_primary'))>

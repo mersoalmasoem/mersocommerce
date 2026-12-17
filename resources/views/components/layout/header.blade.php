@@ -48,9 +48,9 @@
                 <form id="search-form" class="mx-auto hidden w-full max-w-xl flex-1 md:flex" role="search" action="{{ route('products.index') }}" method="GET">
                     <label for="search-input" class="sr-only">Cari produk MERSO</label>
                     <div class="group relative w-full">
-                        <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-merso-primary" />
+                        <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600 transition group-focus-within:text-merso-primary" />
                         <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Cari kaos, tumbler, totebag, souvenir…"
-                            class="glass-input w-full rounded-full py-3 pl-11 pr-28 text-sm text-merso-dark outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-merso-primary/15">
+                            class="glass-input w-full rounded-full py-3 pl-11 pr-28 text-sm text-merso-dark outline-none transition placeholder:text-slate-600 focus:ring-4 focus:ring-merso-primary/15">
                         <button type="submit" class="btn-glass-primary absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full px-5 py-2 text-sm font-semibold text-white">Cari</button>
                     </div>
                 </form>
@@ -86,7 +86,7 @@
             <form id="search-form-mobile" class="pb-4 md:hidden" role="search" action="{{ route('products.index') }}" method="GET">
                 <label for="search-input-mobile" class="sr-only">Cari produk MERSO</label>
                 <div class="relative">
-                    <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                    <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600" />
                     <input id="search-input-mobile" name="q" type="search" autocomplete="off" placeholder="Cari produk…"
                         class="glass-input w-full rounded-full py-2.5 pl-11 pr-4 text-sm outline-none transition focus:ring-4 focus:ring-merso-primary/15">
                 </div>
@@ -95,7 +95,7 @@
 
         {{-- Navigasi kategori --}}
         <nav class="hidden border-t border-merso-light lg:block" aria-label="Navigasi kategori">
-            <div class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-2 no-scrollbar sm:px-6 lg:px-8">
+            <div class="scroll-fade-x mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-2 no-scrollbar sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-merso-navy transition hover:bg-merso-light">Beranda</a>
                 <a href="{{ route('products.index') }}" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition {{ request()->routeIs('products.index') && !request('category') ? 'bg-merso-light text-merso-navy' : 'text-merso-dark hover:bg-merso-light hover:text-merso-navy' }}">Semua Produk</a>
                 @foreach ($headerCategories as $navCategory)

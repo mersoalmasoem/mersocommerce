@@ -18,11 +18,11 @@
         <div>
             <label for="admin-shipping-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nama / Kurir / Layanan</label>
             <input id="admin-shipping-search" name="q" type="search" value="{{ $search }}" placeholder="Cari metode pengiriman…"
-                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-shipping-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status</label>
-            <select id="admin-shipping-status" name="status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-shipping-status" name="status" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedStatus === 'all')>Semua Status</option>
                 <option value="active" @selected($selectedStatus === 'active')>Aktif</option>
                 <option value="inactive" @selected($selectedStatus === 'inactive')>Nonaktif</option>
@@ -45,7 +45,7 @@
                 <p class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau filter status.</p>
             </div>
         @else
-            <div class="overflow-x-auto">
+            <div class="scroll-shadow-x overflow-x-auto">
                 <table class="min-w-[980px] w-full text-left text-sm">
                     <thead>
                         <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -68,7 +68,7 @@
                                             <span class="block truncate font-bold text-merso-navy">{{ $method->name }}</span>
                                             <span class="block text-xs text-slate-500">{{ $method->code }}@if ($method->courier_name || $method->service_name) · {{ $method->courier_service_label }} @endif</span>
                                             @if ($method->description)
-                                                <span class="mt-0.5 block max-w-md truncate text-xs text-slate-400">{{ $method->description }}</span>
+                                                <span class="mt-0.5 block max-w-md truncate text-xs text-slate-600">{{ $method->description }}</span>
                                             @endif
                                         </span>
                                     </div>

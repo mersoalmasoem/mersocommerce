@@ -14,7 +14,7 @@
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-2xl font-extrabold text-merso-navy sm:text-3xl">Edit Produk</h1>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('admin.products.variants.index', $product) }}" class="rounded-full bg-merso-navy px-5 py-2.5 text-sm font-bold text-white transition hover:bg-merso-primary">
+                <a href="{{ route('admin.products.variants.index', $product) }}" class="btn-glass-primary rounded-full px-5 py-2.5 text-sm font-bold text-white transition">
                     Kelola Varian ({{ $product->active_variants_count }} aktif)
                 </a>
                 <a href="{{ route('products.show', $product->slug) }}" target="_blank" rel="noopener" class="rounded-full border border-sky-200/70 glass-secondary px-5 py-2.5 text-sm font-bold text-merso-dark transition hover:bg-merso-light">Lihat di Toko ↗</a>

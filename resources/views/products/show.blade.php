@@ -65,7 +65,7 @@
                     </div>
 
                     @if ($galleryImages->count() > 1)
-                        <div class="mt-4 flex gap-3 overflow-x-auto pb-1 no-scrollbar" aria-label="Galeri foto produk">
+                        <div class="scroll-fade-x mt-4 flex gap-3 overflow-x-auto pb-1 no-scrollbar" aria-label="Galeri foto produk">
                             @foreach ($galleryImages as $index => $image)
                                 <button
                                     type="button"
@@ -130,7 +130,7 @@
                                         type="button"
                                         data-variant-size="{{ $size }}"
                                         aria-pressed="false"
-                                        class="min-w-14 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $sizeOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-400 line-through' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
+                                        class="min-w-14 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $sizeOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-600 line-through' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
                                     >
                                         {{ $size }}
                                     </button>
@@ -154,7 +154,7 @@
                                         type="button"
                                         data-variant-color="{{ $color }}"
                                         aria-pressed="false"
-                                        class="inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $colorOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-400' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
+                                        class="inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-merso-primary/20 {{ $colorOutOfStock ? 'border-sky-200/70 bg-merso-light/50 text-slate-600' : 'border-slate-300 glass-secondary text-merso-dark hover:border-merso-primary hover:text-merso-navy' }}"
                                     >
                                         <span class="h-4 w-4 rounded-full ring-1 ring-slate-300" style="background-color: {{ $swatch }};" aria-hidden="true"></span>
                                         {{ $color }}
@@ -201,7 +201,7 @@
                                     >
                                     <button type="button" id="quantity-plus" class="px-4 py-3 text-lg font-bold text-merso-navy transition hover:bg-merso-light disabled:cursor-not-allowed disabled:opacity-40" aria-label="Tambah jumlah">+</button>
                                 </div>
-                                <p id="detail-max-stock" class="mt-1.5 text-xs text-slate-400">
+                                <p id="detail-max-stock" class="mt-1.5 text-xs text-slate-600">
                                     @if ($hasVariants)
                                         Maks. mengikuti stok varian yang dipilih
                                     @elseif ($hasAnyVariants)
@@ -216,7 +216,7 @@
                                 type="submit"
                                 id="detail-buy-button"
                                 @disabled($hasVariants || ($hasAnyVariants && ! $hasVariants) || $product->stock <= 0)
-                                class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $hasVariants || ($hasAnyVariants && ! $hasVariants) || $product->stock <= 0 ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'bg-merso-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
+                                class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 active:scale-[0.98] {{ $hasVariants || ($hasAnyVariants && ! $hasVariants) || $product->stock <= 0 ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'btn-glass-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
                             >
                                 <x-icon name="cart" class="h-5 w-5" />
                                 <span id="detail-buy-label">{{ $hasAnyVariants && ! $hasVariants ? 'Stok Habis' : ($hasVariants ? 'Pilih Varian Dulu' : ($product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis')) }}</span>

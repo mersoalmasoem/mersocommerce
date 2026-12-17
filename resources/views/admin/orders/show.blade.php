@@ -18,7 +18,7 @@
         'refunded' => 'bg-slate-200 text-slate-600',
     ];
     $allowedNext = $order->allowedNextOrderStatuses();
-    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
 @endphp
 
 @section('content')
@@ -61,7 +61,7 @@
                                     SKU: {{ $item->product_sku }}
                                     @if ($item->variant_description) · {{ $item->variant_description }} @endif
                                 </p>
-                                <p class="mt-0.5 text-sm text-slate-400">{{ $item->quantity }} × {{ $item->formatted_unit_price }}</p>
+                                <p class="mt-0.5 text-sm text-slate-600">{{ $item->quantity }} × {{ $item->formatted_unit_price }}</p>
                             </div>
                             <p class="shrink-0 font-extrabold text-merso-navy">{{ $item->formatted_subtotal }}</p>
                         </li>
@@ -102,7 +102,7 @@
                         <form method="POST" action="{{ route('admin.orders.verify-payment', $order) }}" onsubmit="return confirm('Tandai pembayaran pesanan ini sebagai LUNAS? Status pesanan akan langsung berpindah ke Sedang Diproses.');">
                             @csrf
                             <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Verifikasi: Tandai Lunas</button>
-                            <p class="mt-2 text-center text-xs text-slate-400">Total pesanan tidak berubah.</p>
+                            <p class="mt-2 text-center text-xs text-slate-600">Total pesanan tidak berubah.</p>
                         </form>
                         <form method="POST" action="{{ route('admin.orders.reject-payment', $order) }}">
                             @csrf
@@ -130,7 +130,7 @@
                                 {{ $history->status_type === 'payment' ? 'Pembayaran' : 'Status Pesanan' }}:
                                 {{ $history->label }}
                                 @if ($history->old_status)
-                                    <span class="font-medium text-slate-400">({{ \Illuminate\Support\Str::headline($history->old_status) }} → {{ $history->label }})</span>
+                                    <span class="font-medium text-slate-600">({{ \Illuminate\Support\Str::headline($history->old_status) }} → {{ $history->label }})</span>
                                 @endif
                             </p>
                             <p class="text-sm text-slate-500">
@@ -151,9 +151,9 @@
             <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="admin-customer-title">
                 <h2 id="admin-customer-title" class="text-base font-extrabold text-merso-navy">Pelanggan & Alamat Penerima</h2>
                 <dl class="mt-4 space-y-2.5 text-sm">
-                    <div><dt class="font-bold text-slate-400">Nama Akun</dt><dd class="text-slate-700">{{ $order->user?->name ?? '—' }}</dd></div>
-                    <div><dt class="font-bold text-slate-400">Email</dt><dd class="text-slate-700">{{ $order->user?->email ?? '—' }}</dd></div>
-                    <div><dt class="font-bold text-slate-400">Penerima</dt><dd class="text-slate-700">{{ $order->recipient_name }} · {{ $order->recipient_phone }}</dd></div>
+                    <div><dt class="font-bold text-slate-600">Nama Akun</dt><dd class="text-slate-700">{{ $order->user?->name ?? '—' }}</dd></div>
+                    <div><dt class="font-bold text-slate-600">Email</dt><dd class="text-slate-700">{{ $order->user?->email ?? '—' }}</dd></div>
+                    <div><dt class="font-bold text-slate-600">Penerima</dt><dd class="text-slate-700">{{ $order->recipient_name }} · {{ $order->recipient_phone }}</dd></div>
                 </dl>
                 <address class="mt-4 border-t border-dashed border-sky-200/70 pt-4 text-sm not-italic leading-relaxed text-slate-600">
                     {{ $order->shipping_address }}<br>
@@ -169,15 +169,15 @@
             <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="admin-order-status-title">
                 <h2 id="admin-order-status-title" class="text-base font-extrabold text-merso-navy">Status & Tindakan</h2>
                 <dl class="mt-4 space-y-3 text-sm">
-                    <div class="flex items-center justify-between"><dt class="font-bold text-slate-400">Status Pesanan</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $orderStatusColors[$order->order_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->order_status_label }}</span></dd></div>
-                    <div class="flex items-center justify-between"><dt class="font-bold text-slate-400">Pembayaran</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $paymentStatusColors[$order->payment_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->payment_status_label }}</span></dd></div>
-                    <div><dt class="font-bold text-slate-400">Pengiriman</dt><dd class="mt-0.5 text-slate-700">{{ $order->shipping_method_display_name ?? '—' }}<span class="block text-xs text-slate-400">{{ $order->shipping_estimated_delivery_display ?? '' }}</span></dd></div>
-                    <div><dt class="font-bold text-slate-400">Pembayaran via</dt><dd class="mt-0.5 text-slate-700">{{ $order->payment_method_display_name ?? '—' }}</dd></div>
+                    <div class="flex items-center justify-between"><dt class="font-bold text-slate-600">Status Pesanan</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $orderStatusColors[$order->order_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->order_status_label }}</span></dd></div>
+                    <div class="flex items-center justify-between"><dt class="font-bold text-slate-600">Pembayaran</dt><dd><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $paymentStatusColors[$order->payment_status] ?? 'bg-slate-100 text-slate-600' }}">{{ $order->payment_status_label }}</span></dd></div>
+                    <div><dt class="font-bold text-slate-600">Pengiriman</dt><dd class="mt-0.5 text-slate-700">{{ $order->shipping_method_display_name ?? '—' }}<span class="block text-xs text-slate-600">{{ $order->shipping_estimated_delivery_display ?? '' }}</span></dd></div>
+                    <div><dt class="font-bold text-slate-600">Pembayaran via</dt><dd class="mt-0.5 text-slate-700">{{ $order->payment_method_display_name ?? '—' }}</dd></div>
                     @if ($order->courier_name || $order->tracking_number)
-                        <div><dt class="font-bold text-slate-400">Kurir / Resi</dt><dd class="mt-0.5 font-semibold text-slate-700">{{ $order->courier_name }} · {{ $order->tracking_number }}<span class="block text-xs font-normal text-slate-400">Dikirim {{ $order->shipped_at?->format('d M Y · H:i') }} WIB</span></dd></div>
+                        <div><dt class="font-bold text-slate-600">Kurir / Resi</dt><dd class="mt-0.5 font-semibold text-slate-700">{{ $order->courier_name }} · {{ $order->tracking_number }}<span class="block text-xs font-normal text-slate-600">Dikirim {{ $order->shipped_at?->format('d M Y · H:i') }} WIB</span></dd></div>
                     @endif
                     @if ($order->cancellation_reason)
-                        <div><dt class="font-bold text-slate-400">Alasan Pembatalan</dt><dd class="mt-0.5 text-slate-700">{{ $order->cancellation_reason }}<span class="block text-xs text-slate-400">Dibatalkan {{ $order->cancelled_at?->format('d M Y · H:i') }} WIB @if ($order->stock_restored_at) · stok sudah dikembalikan @endif</span></dd></div>
+                        <div><dt class="font-bold text-slate-600">Alasan Pembatalan</dt><dd class="mt-0.5 text-slate-700">{{ $order->cancellation_reason }}<span class="block text-xs text-slate-600">Dibatalkan {{ $order->cancelled_at?->format('d M Y · H:i') }} WIB @if ($order->stock_restored_at) · stok sudah dikembalikan @endif</span></dd></div>
                     @endif
                 </dl>
 
@@ -202,7 +202,7 @@
                                 <label for="tracking_number" class="mb-1.5 block text-sm font-bold text-merso-navy">Nomor Resi <span class="text-red-600">*</span></label>
                                 <input id="tracking_number" name="tracking_number" type="text" value="{{ old('tracking_number') }}" required placeholder="Nomor resi pengiriman" class="{{ $inputClass }}">
                             </div>
-                            <button type="submit" class="w-full rounded-full bg-merso-navy px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-navy/25 transition hover:bg-merso-primary">Tandai Dikirim</button>
+                            <button type="submit" class="btn-glass-primary w-full rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition">Tandai Dikirim</button>
                         </form>
                     @endif
 
@@ -221,7 +221,7 @@
                             <label for="cancel-reason" class="mb-1.5 block text-sm font-bold text-red-700">Alasan Pembatalan <span class="text-red-600">*</span></label>
                             <textarea id="cancel-reason" name="reason" rows="2" required minlength="5" maxlength="500" placeholder="Alasan wajib dicatat…" class="{{ $inputClass }}">{{ old('reason') }}</textarea>
                             <button type="submit" class="mt-3 w-full rounded-full border border-red-300 px-5 py-3 text-sm font-bold text-red-600 transition hover:bg-red-50">Batalkan Pesanan</button>
-                            <p class="mt-2 text-center text-xs text-slate-400">Stok dikembalikan sekali pada pembatalan. Dana yang sudah lunas ditandai kembali (refund) dan diselesaikan di luar sistem.</p>
+                            <p class="mt-2 text-center text-xs text-slate-600">Stok dikembalikan sekali pada pembatalan. Dana yang sudah lunas ditandai kembali (refund) dan diselesaikan di luar sistem.</p>
                         </form>
                     @endif
 

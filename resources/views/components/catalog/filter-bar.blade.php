@@ -13,7 +13,7 @@
         <div>
             <label for="catalog-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Pencarian</label>
             <div class="relative">
-                <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <x-icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600" />
                 <input
                     id="catalog-search"
                     name="q"
@@ -21,7 +21,7 @@
                     value="{{ $search }}"
                     placeholder="{{ $searchPlaceholder }}"
                     autocomplete="off"
-                    class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15"
+                    class="w-full rounded-full glass-input py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-600 focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15"
                 >
             </div>
         </div>
@@ -32,7 +32,7 @@
                 <select
                     id="catalog-category"
                     name="category"
-                    class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15"
+                    class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15"
                 >
                     <option value="">Semua Kategori</option>
                     @foreach ($categories as $category)
@@ -58,7 +58,7 @@
 
 {{-- Pilihan kategori cepat --}}
 @if ($showCategoryFilter && $categories->isNotEmpty())
-    <nav class="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filter kategori cepat">
+    <nav class="scroll-fade-x mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filter kategori cepat">
         <a
             href="{{ $action }}"
             class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition {{ $selectedCategorySlug === '' ? 'bg-merso-navy text-white' : 'glass-secondary text-merso-dark ring-1 ring-slate-200 hover:bg-merso-light hover:text-merso-navy' }}"

@@ -216,6 +216,32 @@ body {
     display: none;
 }
 
+/* Affordance horizontal: tepi kanan memudar menandakan konten masih bisa digeser. */
+.scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
+}
+
+/* Affordance tabel: bayangan kanan + scrollbar tipis bergaya glass. */
+.scroll-shadow-x {
+    box-shadow: inset -28px 0 28px -28px rgba(3, 25, 91, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(3, 25, 91, 0.35) transparent;
+}
+
+.scroll-shadow-x::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scroll-shadow-x::-webkit-scrollbar-thumb {
+    background: rgba(3, 25, 91, 0.3);
+    border-radius: 999px;
+}
+
+.scroll-shadow-x::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 @keyframes float-soft {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }

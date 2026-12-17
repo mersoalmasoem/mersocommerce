@@ -26,17 +26,17 @@
                     <div>
                         <label for="email" class="mb-1.5 block text-sm font-bold text-merso-navy">Email</label>
                         <input id="email" name="email" type="email" value="{{ old('email', $email) }}" required autocomplete="email"
-                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <div>
                         <label for="password" class="mb-1.5 block text-sm font-bold text-merso-navy">Password Baru</label>
                         <input id="password" name="password" type="password" required autofocus autocomplete="new-password" placeholder="Minimal 8 karakter"
-                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <div>
                         <label for="password_confirmation" class="mb-1.5 block text-sm font-bold text-merso-navy">Konfirmasi Password Baru</label>
                         <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" placeholder="Ulangi password baru"
-                            class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                     </div>
                     <button type="submit" class="w-full btn-glass-primary rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-merso-primary/25 transition hover:bg-merso-navy">Simpan Password Baru</button>
                 </form>

@@ -18,11 +18,11 @@
         <div>
             <label for="admin-payment-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nama / Kode / Bank</label>
             <input id="admin-payment-search" name="q" type="search" value="{{ $search }}" placeholder="Cari metode pembayaran…"
-                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-payment-type" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Jenis</label>
-            <select id="admin-payment-type" name="type" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-payment-type" name="type" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedType === 'all')>Semua Jenis</option>
                 @foreach ($types as $value => $label)
                     <option value="{{ $value }}" @selected($selectedType === $value)>{{ $label }}</option>
@@ -31,7 +31,7 @@
         </div>
         <div>
             <label for="admin-payment-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status</label>
-            <select id="admin-payment-status" name="status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-payment-status" name="status" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedStatus === 'all')>Semua Status</option>
                 <option value="active" @selected($selectedStatus === 'active')>Aktif</option>
                 <option value="inactive" @selected($selectedStatus === 'inactive')>Nonaktif</option>
@@ -54,7 +54,7 @@
                 <p class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau filter.</p>
             </div>
         @else
-            <div class="overflow-x-auto">
+            <div class="scroll-shadow-x overflow-x-auto">
                 <table class="min-w-[980px] w-full text-left text-sm">
                     <thead>
                         <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">

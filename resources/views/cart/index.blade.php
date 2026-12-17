@@ -81,7 +81,7 @@
                 <div class="mt-9 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
                     {{-- Daftar item --}}
                     <div class="space-y-4">
-                        <div class="hidden grid-cols-[1fr_170px_210px_110px] gap-4 px-5 text-xs font-extrabold uppercase tracking-[0.14em] text-slate-400 md:grid" aria-hidden="true">
+                        <div class="hidden grid-cols-[1fr_170px_210px_110px] gap-4 px-5 text-xs font-extrabold uppercase tracking-[0.14em] text-slate-600 xl:grid" aria-hidden="true">
                             <span>Produk</span>
                             <span>Harga Satuan</span>
                             <span>Jumlah</span>
@@ -99,7 +99,7 @@
                             @endphp
 
                             <article class="rounded-3xl border {{ $available ? 'border-sky-200/70' : 'border-red-200 bg-red-50/40' }} glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-                                <div class="grid gap-5 md:grid-cols-[1fr_170px_210px_110px] md:items-center">
+                                <div class="grid gap-5 xl:grid-cols-[1fr_170px_210px_110px] xl:items-center">
                                     {{-- Produk --}}
                                     <div class="flex items-center gap-4">
                                         <div class="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl" style="background: linear-gradient(135deg, #E9F5FC, #CFE9F7);">
@@ -131,15 +131,15 @@
 
                                     {{-- Harga satuan --}}
                                     <div>
-                                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">Harga Satuan</p>
-                                        <p class="mt-1 font-bold text-merso-navy md:mt-0">{{ $item->formatted_unit_price }}</p>
+                                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-600 xl:hidden">Harga Satuan</p>
+                                        <p class="mt-1 font-bold text-merso-navy xl:mt-0">{{ $item->formatted_unit_price }}</p>
                                     </div>
 
                                     {{-- Jumlah --}}
                                     <div>
-                                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">Jumlah</p>
+                                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-600 xl:hidden">Jumlah</p>
                                         @if ($available)
-                                            <form method="POST" action="{{ route('cart.items.update', $item) }}" class="mt-1.5 flex items-center gap-2 md:mt-0">
+                                            <form method="POST" action="{{ route('cart.items.update', $item) }}" class="mt-1.5 flex items-center gap-2 xl:mt-0">
                                                 @csrf
                                                 @method('PUT')
                                                 <div class="inline-flex items-center overflow-hidden rounded-full border border-slate-300">
@@ -158,17 +158,17 @@
                                                 <button type="submit" class="rounded-full border border-merso-primary/40 px-3.5 py-2 text-xs font-bold text-merso-primary transition hover:bg-merso-primary hover:text-white">Perbarui</button>
                                             </form>
                                         @else
-                                            <p class="mt-1.5 text-sm text-slate-400 md:mt-0">{{ $item->quantity }} — tidak dapat diubah</p>
+                                            <p class="mt-1.5 text-sm text-slate-600 xl:mt-0">{{ $item->quantity }} — tidak dapat diubah</p>
                                         @endif
                                     </div>
 
                                     {{-- Subtotal + hapus --}}
-                                    <div class="flex items-center justify-between gap-3 md:block md:text-right">
+                                    <div class="flex items-center justify-between gap-3 xl:block xl:text-right">
                                         <div>
-                                            <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">Subtotal</p>
+                                            <p class="text-xs font-bold uppercase tracking-[0.14em] text-slate-600 xl:hidden">Subtotal</p>
                                             <p class="font-extrabold text-merso-navy">{{ $item->formatted_line_subtotal }}</p>
                                         </div>
-                                        <form method="POST" action="{{ route('cart.items.destroy', $item) }}" class="md:mt-2" onsubmit="return confirm('Hapus produk ini dari keranjang?');">
+                                        <form method="POST" action="{{ route('cart.items.destroy', $item) }}" class="xl:mt-2" onsubmit="return confirm('Hapus produk ini dari keranjang?');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-sm font-semibold text-red-600 transition hover:text-red-700 hover:underline">Hapus</button>
@@ -195,7 +195,7 @@
                             </div>
                             <div class="flex items-center justify-between">
                                 <dt class="text-slate-500">Pengiriman</dt>
-                                <dd class="text-slate-400">Dihitung saat checkout</dd>
+                                <dd class="text-slate-600">Dihitung saat checkout</dd>
                             </div>
                             <div class="flex items-center justify-between border-t border-dashed border-sky-200/70 pt-4">
                                 <dt class="font-bold text-merso-navy">Total Belanja</dt>
@@ -213,7 +213,7 @@
                         <a href="{{ route('products.index') }}" class="mt-3 flex w-full items-center justify-center rounded-full border border-merso-primary/40 px-6 py-3.5 text-sm font-bold text-merso-primary transition hover:bg-merso-light hover:text-merso-navy">
                             Lanjut Belanja
                         </a>
-                        <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">
+                        <p class="mt-4 text-center text-xs leading-relaxed text-slate-600">
                             Harga satuan tersimpan saat produk dimasukkan ke keranjang. Ongkos kirim dihitung pada tahap checkout nanti.
                         </p>
                     </aside>

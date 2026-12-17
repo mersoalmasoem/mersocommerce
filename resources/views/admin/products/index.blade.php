@@ -19,11 +19,11 @@
         <div>
             <label for="admin-product-search" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Cari Nama / SKU</label>
             <input id="admin-product-search" name="q" type="search" value="{{ $search }}" placeholder="Cari produk atau SKU…"
-                class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="admin-product-category" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Kategori</label>
-            <select id="admin-product-category" name="category_id" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-product-category" name="category_id" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="">Semua Kategori</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}" @selected((string) $selectedCategoryId === (string) $category->id)>{{ $category->name }}</option>
@@ -32,7 +32,7 @@
         </div>
         <div>
             <label for="admin-product-status" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Status</label>
-            <select id="admin-product-status" name="status" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="admin-product-status" name="status" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 <option value="all" @selected($selectedStatus === 'all')>Semua Status</option>
                 <option value="active" @selected($selectedStatus === 'active')>Aktif</option>
                 <option value="inactive" @selected($selectedStatus === 'inactive')>Nonaktif</option>
@@ -56,7 +56,7 @@
                 <p class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau filter pencarian.</p>
             </div>
         @else
-            <div class="overflow-x-auto">
+            <div class="scroll-shadow-x overflow-x-auto">
                 <table class="min-w-[880px] w-full text-left text-sm">
                     <thead>
                         <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -91,7 +91,7 @@
                                 <td class="px-4 py-3.5">
                                     <span class="font-bold text-merso-navy">{{ $product->formatted_price }}</span>
                                     @if ($product->discount_percentage)
-                                        <span class="block text-xs text-slate-400 line-through">{{ $product->formatted_compare_at_price }}</span>
+                                        <span class="block text-xs text-slate-600 line-through">{{ $product->formatted_compare_at_price }}</span>
                                         <span class="mt-0.5 inline-block rounded-full bg-merso-accent px-2 py-0.5 text-[11px] font-extrabold text-merso-navy">-{{ $product->discount_percentage }}%</span>
                                     @endif
                                 </td>

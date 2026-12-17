@@ -67,7 +67,7 @@
                     {{-- Metode pengiriman --}}
                     <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="checkout-shipping-title">
                         <h2 id="checkout-shipping-title" class="text-lg font-extrabold text-merso-navy">Metode Pengiriman</h2>
-                        <p class="mt-1 text-xs text-slate-400">Tarif contoh untuk pengembangan — bukan tarif kurir resmi.</p>
+                        <p class="mt-1 text-xs text-slate-600">Tarif contoh untuk pengembangan — bukan tarif kurir resmi.</p>
                         <div class="mt-5 space-y-3">
                             @foreach ($shippingMethods as $method)
                                 <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition has-checked:border-merso-primary has-checked:bg-merso-light/60 has-checked:ring-4 has-checked:ring-merso-primary/15 {{ $loop->first ? 'border-merso-primary bg-merso-light/60 ring-4 ring-merso-primary/15' : 'border-sky-200/70 hover:border-merso-primary/50' }}">
@@ -78,7 +78,7 @@
                                             <span class="font-extrabold text-merso-primary">{{ $method->formatted_cost }}</span>
                                         </span>
                                         @if ($method->description)<span class="mt-1 block text-sm text-slate-500">{{ $method->description }}</span>@endif
-                                        @if ($method->estimated_delivery)<span class="mt-0.5 block text-xs font-semibold text-slate-400">{{ $method->estimated_delivery }}</span>@endif
+                                        @if ($method->estimated_delivery)<span class="mt-0.5 block text-xs font-semibold text-slate-600">{{ $method->estimated_delivery }}</span>@endif
                                     </span>
                                 </label>
                             @endforeach
@@ -104,7 +104,7 @@
                                             <img src="{{ $method->qris_image_url }}" alt="QRIS {{ $method->name }}" class="mt-2 h-28 w-28 rounded-xl border border-sky-200/70 glass-secondary object-contain p-1">
                                         @endif
                                         @if ($method->description)<span class="mt-1 block text-sm text-slate-500">{{ $method->description }}</span>@endif
-                                        @if ($method->instructions)<span class="mt-1 block text-xs leading-relaxed text-slate-400">{{ $method->instructions }}</span>@endif
+                                        @if ($method->instructions)<span class="mt-1 block text-xs leading-relaxed text-slate-600">{{ $method->instructions }}</span>@endif
                                     </span>
                                 </label>
                             @endforeach
@@ -113,9 +113,9 @@
 
                     {{-- Catatan --}}
                     <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-8" aria-labelledby="checkout-notes-title">
-                        <label for="notes" id="checkout-notes-title" class="text-lg font-extrabold text-merso-navy">Catatan Pesanan <span class="text-sm font-medium text-slate-400">(opsional)</span></label>
+                        <label for="notes" id="checkout-notes-title" class="text-lg font-extrabold text-merso-navy">Catatan Pesanan <span class="text-sm font-medium text-slate-600">(opsional)</span></label>
                         <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Catatan untuk penjual, misalnya permintaan kemasan atau jadwal pengambilan…"
-                            class="mt-4 w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('notes') }}</textarea>
+                            class="mt-4 w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('notes') }}</textarea>
                     </section>
                 </div>
 
@@ -135,7 +135,7 @@
                                     <span class="block text-xs text-slate-500">
                                         {{ $variant?->sku ?? $item->product->sku }} @if ($variantLabel) · {{ $variantLabel }} @endif
                                     </span>
-                                    <span class="block text-xs text-slate-400">{{ $item->quantity }} × Rp{{ number_format($unitPrice, 0, ',', '.') }}</span>
+                                    <span class="block text-xs text-slate-600">{{ $item->quantity }} × Rp{{ number_format($unitPrice, 0, ',', '.') }}</span>
                                 </span>
                                 <span class="shrink-0 font-bold text-merso-dark">Rp{{ number_format($unitPrice * $item->quantity, 0, ',', '.') }}</span>
                             </li>
@@ -165,11 +165,11 @@
                         type="submit"
                         id="checkout-submit-button"
                         @disabled($addresses->isEmpty() || $hasUnavailableItems || $items->isEmpty())
-                        class="mt-6 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 {{ $addresses->isEmpty() || $hasUnavailableItems || $items->isEmpty() ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'bg-merso-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
+                        class="mt-6 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-lg transition focus:outline-none focus:ring-4 focus:ring-merso-primary/25 {{ $addresses->isEmpty() || $hasUnavailableItems || $items->isEmpty() ? 'cursor-not-allowed bg-slate-300 shadow-none' : 'btn-glass-primary shadow-merso-primary/25 hover:bg-merso-navy' }}"
                     >
                         <span id="checkout-submit-label">Buat Pesanan</span>
                     </button>
-                    <p class="mt-3 text-center text-xs leading-relaxed text-slate-400">
+                    <p class="mt-3 text-center text-xs leading-relaxed text-slate-600">
                         Harga dan ongkir dihitung ulang di server saat pesanan dibuat. Stok akan langsung dikurangi setelah pesanan berhasil.
                     </p>
                 </aside>

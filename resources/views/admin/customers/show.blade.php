@@ -27,24 +27,24 @@
     {{-- Ringkasan transaksi --}}
     <section class="mt-7 grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Ringkasan transaksi pelanggan">
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Pesanan</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Total Pesanan</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['ordersCount']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">Semua status</p>
+            <p class="mt-1 text-xs text-slate-600">Semua status</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Transaksi Lunas</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Transaksi Lunas</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['paidOrdersCount']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">Lunas dan tidak dibatalkan</p>
+            <p class="mt-1 text-xs text-slate-600">Lunas dan tidak dibatalkan</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Belanja (Lunas)</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Total Belanja (Lunas)</p>
             <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy">{{ $rp($summary['paidTotalSpending']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">Definisi sama dengan laporan pendapatan</p>
+            <p class="mt-1 text-xs text-slate-600">Definisi sama dengan laporan pendapatan</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Pesanan Terakhir</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Pesanan Terakhir</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $summary['lastTransactionAt'] ? $summary['lastTransactionAt']->format('d M Y') : '—' }}</p>
-            <p class="mt-1 text-xs text-slate-400">Berdasarkan tanggal dibuat, semua status</p>
+            <p class="mt-1 text-xs text-slate-600">Berdasarkan tanggal dibuat, semua status</p>
         </div>
     </section>
 
@@ -54,12 +54,12 @@
             <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="customer-profile-title">
                 <h2 id="customer-profile-title" class="text-lg font-extrabold text-merso-navy">Profil Pelanggan</h2>
                 <dl class="mt-4 space-y-3 text-sm">
-                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Nama</dt><dd class="text-right text-slate-700">{{ $customer->name }}</dd></div>
-                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Email</dt><dd class="text-right text-slate-700">{{ $customer->email }}</dd></div>
-                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Telepon</dt><dd class="text-right text-slate-700">{{ $customer->phone ?? '—' }}</dd></div>
-                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Role</dt><dd class="text-right text-slate-700">{{ $customer->role_label }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-600">Nama</dt><dd class="text-right text-slate-700">{{ $customer->name }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-600">Email</dt><dd class="text-right text-slate-700">{{ $customer->email }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-600">Telepon</dt><dd class="text-right text-slate-700">{{ $customer->phone ?? '—' }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-600">Role</dt><dd class="text-right text-slate-700">{{ $customer->role_label }}</dd></div>
                     <div class="flex items-center justify-between gap-3">
-                        <dt class="font-bold text-slate-400">Email</dt>
+                        <dt class="font-bold text-slate-600">Email</dt>
                         <dd>
                             @if ($customer->email_verified_at)
                                 <span class="rounded-full bg-merso-light px-2.5 py-1 text-[11px] font-extrabold text-merso-primary">Terkonfirmasi</span>
@@ -68,7 +68,7 @@
                             @endif
                         </dd>
                     </div>
-                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-400">Bergabung</dt><dd class="text-right text-slate-700">{{ $customer->created_at->format('d M Y · H:i') }} WIB</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="font-bold text-slate-600">Bergabung</dt><dd class="text-right text-slate-700">{{ $customer->created_at->format('d M Y · H:i') }} WIB</dd></div>
                 </dl>
             </section>
 
@@ -101,7 +101,7 @@
         <section class="overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="customer-orders-title">
             <div class="px-6 pt-6 sm:px-7">
                 <h2 id="customer-orders-title" class="text-lg font-extrabold text-merso-navy">Riwayat Pesanan</h2>
-                <p class="mt-1 text-xs text-slate-400">Hanya pesanan milik pelanggan ini, terbaru terlebih dahulu.</p>
+                <p class="mt-1 text-xs text-slate-600">Hanya pesanan milik pelanggan ini, terbaru terlebih dahulu.</p>
             </div>
 
             @if ($orders->isEmpty())
@@ -109,7 +109,7 @@
                     Pelanggan belum pernah membuat pesanan.
                 </div>
             @else
-                <div class="mt-4 overflow-x-auto">
+                <div class="mt-4 scroll-shadow-x overflow-x-auto">
                     <table class="min-w-[760px] w-full text-left text-sm">
                         <thead>
                             <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -126,9 +126,9 @@
                                 <tr class="transition hover:bg-merso-light/30">
                                     <td class="px-5 py-3.5">
                                         <a href="{{ route('admin.orders.show', $order->order_number) }}" class="font-extrabold text-merso-primary transition hover:text-merso-navy">{{ $order->order_number }}</a>
-                                        <span class="block text-xs text-slate-400">{{ $num($order->items_quantity) }} produk</span>
+                                        <span class="block text-xs text-slate-600">{{ $num($order->items_quantity) }} produk</span>
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3.5 text-slate-600">{{ $order->created_at->format('d M Y') }}<span class="block text-xs text-slate-400">{{ $order->created_at->format('H:i') }} WIB</span></td>
+                                    <td class="whitespace-nowrap px-4 py-3.5 text-slate-600">{{ $order->created_at->format('d M Y') }}<span class="block text-xs text-slate-600">{{ $order->created_at->format('H:i') }} WIB</span></td>
                                     <td class="px-4 py-3.5 text-slate-600">{{ $order->payment_method_display_name ?? '—' }}</td>
                                     <td class="px-4 py-3.5"><span class="inline-block rounded-full bg-merso-light px-2.5 py-1 text-[11px] font-extrabold text-merso-navy">{{ $order->order_status_label }}</span></td>
                                     <td class="px-4 py-3.5"><span class="inline-block rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-extrabold text-slate-600">{{ $order->payment_status_label }}</span></td>

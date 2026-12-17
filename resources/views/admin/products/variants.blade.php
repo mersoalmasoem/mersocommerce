@@ -36,23 +36,23 @@
                 @csrf
                 <div>
                     <label for="new-size" class="mb-1.5 block text-sm font-bold text-merso-navy">Ukuran</label>
-                    <input id="new-size" name="size" type="text" value="{{ old('size') }}" placeholder="Mis. L atau All Size" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                    <input id="new-size" name="size" type="text" value="{{ old('size') }}" placeholder="Mis. L atau All Size" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="new-color" class="mb-1.5 block text-sm font-bold text-merso-navy">Warna</label>
-                    <input id="new-color" name="color" type="text" value="{{ old('color') }}" placeholder="Mis. Navy" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                    <input id="new-color" name="color" type="text" value="{{ old('color') }}" placeholder="Mis. Navy" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="new-sku" class="mb-1.5 block text-sm font-bold text-merso-navy">SKU Varian <span class="text-red-600">*</span></label>
-                    <input id="new-sku" name="sku" type="text" value="{{ old('sku') }}" required placeholder="MRS-APR-001-L" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                    <input id="new-sku" name="sku" type="text" value="{{ old('sku') }}" required placeholder="MRS-APR-001-L" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="new-price" class="mb-1.5 block text-sm font-bold text-merso-navy">Harga Khusus (Rp)</label>
-                    <input id="new-price" name="price" type="number" min="0" step="1" value="{{ old('price') }}" placeholder="Kosongkan = harga produk utama" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                    <input id="new-price" name="price" type="number" min="0" step="1" value="{{ old('price') }}" placeholder="Kosongkan = harga produk utama" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <div>
                     <label for="new-stock" class="mb-1.5 block text-sm font-bold text-merso-navy">Stok <span class="text-red-600">*</span></label>
-                    <input id="new-stock" name="stock" type="number" min="0" step="1" value="{{ old('stock', 0) }}" required class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                    <input id="new-stock" name="stock" type="number" min="0" step="1" value="{{ old('stock', 0) }}" required class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 </div>
                 <label class="inline-flex items-center gap-2 self-end pb-1 text-sm font-semibold text-merso-dark">
                     <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" checked>
@@ -93,28 +93,28 @@
 
                         <div>
                             <label for="size-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Ukuran</label>
-                            <input id="size-{{ $variant->id }}" name="size" type="text" value="{{ old('size', $variant->size) }}" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <input id="size-{{ $variant->id }}" name="size" type="text" value="{{ old('size', $variant->size) }}" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="color-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Warna</label>
-                            <input id="color-{{ $variant->id }}" name="color" type="text" value="{{ old('color', $variant->color) }}" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <input id="color-{{ $variant->id }}" name="color" type="text" value="{{ old('color', $variant->color) }}" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="sku-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">SKU Varian</label>
-                            <input id="sku-{{ $variant->id }}" name="sku" type="text" value="{{ old('sku', $variant->sku) }}" required class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <input id="sku-{{ $variant->id }}" name="sku" type="text" value="{{ old('sku', $variant->sku) }}" required class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="price-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Harga Khusus (Rp)</label>
-                            <input id="price-{{ $variant->id }}" name="price" type="number" min="0" step="1" value="{{ old('price', $variant->price) }}" placeholder="Kosongkan = harga produk utama" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <input id="price-{{ $variant->id }}" name="price" type="number" min="0" step="1" value="{{ old('price', $variant->price) }}" placeholder="Kosongkan = harga produk utama" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div>
                             <label for="stock-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Stok</label>
-                            <input id="stock-{{ $variant->id }}" name="stock" type="number" min="0" step="1" value="{{ old('stock', $variant->stock) }}" required class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <input id="stock-{{ $variant->id }}" name="stock" type="number" min="0" step="1" value="{{ old('stock', $variant->stock) }}" required class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                         </div>
                         <div class="sm:col-span-2">
                             <label for="stock-reason-{{ $variant->id }}" class="mb-1.5 block text-sm font-bold text-merso-navy">Alasan Perubahan Stok</label>
-                            <input id="stock-reason-{{ $variant->id }}" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
-                            <p class="mt-1 text-xs text-slate-400">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
+                            <input id="stock-reason-{{ $variant->id }}" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+                            <p class="mt-1 text-xs text-slate-600">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
                         </div>
                         <label class="inline-flex items-center gap-2 self-end pb-1 text-sm font-semibold text-merso-dark">
                             <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_active', $variant->is_active))>

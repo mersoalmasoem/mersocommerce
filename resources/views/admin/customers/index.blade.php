@@ -20,25 +20,25 @@
     {{-- Ringkasan mengikuti hasil filter yang diterapkan --}}
     <section class="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Ringkasan pelanggan dalam hasil filter">
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Pelanggan (Hasil Filter)</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Total Pelanggan (Hasil Filter)</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['total']) }}</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Pernah Transaksi Lunas</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Pernah Transaksi Lunas</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['withPaid']) }}</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Belum Pernah Lunas</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Belum Pernah Lunas</p>
             <p class="mt-1.5 text-2xl font-extrabold text-merso-navy">{{ $num($summary['withoutPaid']) }}</p>
         </div>
         <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Total Belanja Lunas (Hasil Filter)</p>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">Total Belanja Lunas (Hasil Filter)</p>
             <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy">{{ $rp($summary['paidRevenue']) }}</p>
         </div>
     </section>
 
     @php
-        $inputClass = 'w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+        $inputClass = 'w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
         $labelClass = 'mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy';
         $hasActiveFilter = $search !== '' || $joinedFrom || $joinedTo || $paidFilter !== 'all' || $sort !== 'newest';
     @endphp
@@ -98,7 +98,7 @@
                 @endif
             </div>
         @else
-            <div class="overflow-x-auto">
+            <div class="scroll-shadow-x overflow-x-auto">
                 <table class="min-w-[980px] w-full text-left text-sm">
                     <thead>
                         <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -121,7 +121,7 @@
                                             <span class="block truncate font-bold text-merso-navy">{{ $customer->name }}</span>
                                             <span class="block truncate text-xs text-slate-500">{{ $customer->email }}</span>
                                             @if ($customer->primaryAddress)
-                                                <span class="block truncate text-xs text-slate-400">{{ $customer->primaryAddress->city }}, {{ $customer->primaryAddress->province }}</span>
+                                                <span class="block truncate text-xs text-slate-600">{{ $customer->primaryAddress->city }}, {{ $customer->primaryAddress->province }}</span>
                                             @endif
                                         </span>
                                     </div>
@@ -133,7 +133,7 @@
                                 <td class="whitespace-nowrap px-4 py-3.5 text-slate-600">
                                     @if ($customer->last_transaction_at)
                                         {{ \Carbon\Carbon::parse($customer->last_transaction_at)->format('d M Y') }}
-                                        <span class="block text-xs text-slate-400">{{ \Carbon\Carbon::parse($customer->last_transaction_at)->format('H:i') }} WIB · dari {{ $num($customer->orders_count) }} pesanan</span>
+                                        <span class="block text-xs text-slate-600">{{ \Carbon\Carbon::parse($customer->last_transaction_at)->format('H:i') }} WIB · dari {{ $num($customer->orders_count) }} pesanan</span>
                                     @else
                                         Belum pernah transaksi
                                     @endif

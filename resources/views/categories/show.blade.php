@@ -44,7 +44,7 @@
             />
 
             {{-- Pindah kategori --}}
-            <nav class="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Pindah kategori">
+            <nav class="scroll-fade-x mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Pindah kategori">
                 <a href="{{ route('products.index') }}" class="shrink-0 rounded-full glass-secondary px-4 py-2 text-sm font-semibold text-merso-dark ring-1 ring-slate-200 transition hover:bg-merso-light hover:text-merso-navy">Semua Produk</a>
                 @foreach ($categories as $otherCategory)
                     <a

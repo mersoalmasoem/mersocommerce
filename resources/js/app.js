@@ -210,13 +210,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (slides.length > 1) {
+        const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
         dots.forEach((dot) => {
             dot.addEventListener('click', () => {
                 showSlide(Number(dot.dataset.heroDot));
-                startSlider();
+                if (!heroReducedMotion.matches) {
+                    startSlider();
+                }
             });
         });
-        startSlider();
+
+        if (!heroReducedMotion.matches) {
+            startSlider();
+        }
+
+        heroReducedMotion.addEventListener?.('change', (event) => {
+            if (event.matches) {
+                window.clearInterval(slideTimer);
+            } else {
+                startSlider();
+            }
+        });
     }
 
     // --- Hitung mundur promo (contoh, kembali ke awal saat habis) ---
@@ -374,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 buyBtn.classList.toggle('cursor-not-allowed', !canBuy);
                 buyBtn.classList.toggle('bg-slate-300', !canBuy);
                 buyBtn.classList.toggle('shadow-none', !canBuy);
-                buyBtn.classList.toggle('bg-merso-primary', canBuy);
+                buyBtn.classList.toggle('btn-glass-primary', canBuy);
                 buyBtn.classList.toggle('shadow-merso-primary/25', canBuy);
             }
             if (buyLabel) {
@@ -454,16 +469,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const adminMenuButton = document.querySelector('#admin-mobile-menu-button');
     const adminMobileSidebar = document.querySelector('#admin-mobile-sidebar');
     if (adminMenuButton && adminMobileSidebar) {
+        const closeButton = adminMobileSidebar.querySelector('button[data-admin-close]');
+        let previousOverflow = '';
+
         const setAdminSidebar = (open) => {
             adminMobileSidebar.classList.toggle('hidden', !open);
             adminMobileSidebar.setAttribute('aria-hidden', String(!open));
             adminMenuButton.setAttribute('aria-expanded', String(open));
+
+            if (open) {
+                previousOverflow = document.documentElement.style.overflow;
+                document.documentElement.style.overflow = 'hidden';
+                closeButton?.focus();
+            } else {
+                document.documentElement.style.overflow = previousOverflow;
+                adminMenuButton.focus();
+            }
         };
+
+        const isAdminSidebarOpen = () => !adminMobileSidebar.classList.contains('hidden');
+
         adminMenuButton.addEventListener('click', () => {
-            setAdminSidebar(adminMobileSidebar.classList.contains('hidden'));
+            setAdminSidebar(!isAdminSidebarOpen());
         });
         adminMobileSidebar.querySelectorAll('[data-admin-close]').forEach((closer) => {
             closer.addEventListener('click', () => setAdminSidebar(false));
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isAdminSidebarOpen()) {
+                setAdminSidebar(false);
+            }
         });
     }
 

@@ -1,7 +1,7 @@
 @props(['category'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
 @endphp
 
@@ -13,7 +13,7 @@
     <div>
         <label for="product-slug" class="{{ $labelClass }}">Slug</label>
         <input id="product-slug" name="slug" type="text" value="{{ old('slug', $category->slug) }}" placeholder="otomatis dari nama kategori" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Huruf kecil, angka, dan tanda hubung. Kosongkan untuk dibuat otomatis.</p>
+        <p class="mt-1 text-xs text-slate-600">Huruf kecil, angka, dan tanda hubung. Kosongkan untuk dibuat otomatis.</p>
     </div>
     <div class="sm:col-span-2">
         <label for="category-description" class="{{ $labelClass }}">Deskripsi</label>
@@ -28,7 +28,7 @@
             </div>
         @endif
         <input id="category-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full rounded-2xl border border-dashed border-slate-300 bg-merso-light/40 px-4 py-4 text-sm outline-none transition focus:border-merso-primary focus:ring-4 focus:ring-merso-primary/15">
-        <p class="mt-1 text-xs text-slate-400">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB. Disimpan dengan Laravel Storage (disk public).</p>
+        <p class="mt-1 text-xs text-slate-600">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB. Disimpan dengan Laravel Storage (disk public).</p>
     </div>
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark sm:col-span-2">
         <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 accent-[#1951FC]" @checked(old('is_active', $category->exists ? $category->is_active : true))>

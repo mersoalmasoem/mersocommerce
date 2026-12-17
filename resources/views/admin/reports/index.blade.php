@@ -40,7 +40,7 @@
     <form method="GET" action="{{ route('admin.reports.index') }}" class="mt-6 grid gap-3 rounded-3xl border border-sky-200/70 glass-secondary p-4 shadow-[0_2px_16px_rgba(3,25,91,0.05)] sm:p-5 lg:grid-cols-[1.2fr_1fr_1fr_auto_auto]" role="search">
         <div>
             <label for="report-period" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Periode</label>
-            <select id="report-period" name="period" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <select id="report-period" name="period" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
                 @foreach ($presets as $value => $label)
                     <option value="{{ $value }}" @selected($preset === $value)>{{ $label }}</option>
                 @endforeach
@@ -48,11 +48,11 @@
         </div>
         <div>
             <label for="report-date-from" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Dari Tanggal</label>
-            <input id="report-date-from" name="date_from" type="date" value="{{ $dateFrom }}" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <input id="report-date-from" name="date_from" type="date" value="{{ $dateFrom }}" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div>
             <label for="report-date-to" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-merso-navy">Sampai Tanggal</label>
-            <input id="report-date-to" name="date_to" type="date" value="{{ $dateTo }}" class="w-full rounded-full border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
+            <input id="report-date-to" name="date_to" type="date" value="{{ $dateTo }}" class="w-full rounded-full glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">
         </div>
         <div class="flex items-end">
             <button type="submit" class="w-full btn-glass-primary rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-merso-navy lg:w-auto">Terapkan</button>
@@ -60,7 +60,7 @@
         <div class="flex items-end">
             <a href="{{ route('admin.reports.index') }}" class="w-full rounded-full border border-sky-200/70 px-5 py-3 text-center text-sm font-bold text-merso-dark transition hover:bg-merso-light lg:w-auto">Atur Ulang</a>
         </div>
-        <p class="text-xs text-slate-400 lg:col-span-5">Tanggal kustom dipakai bila periode “Kustom” dipilih. Semua angka mengikuti rentang tanggal yang dipilih.</p>
+        <p class="text-xs text-slate-600 lg:col-span-5">Tanggal kustom dipakai bila periode “Kustom” dipilih. Semua angka mengikuti rentang tanggal yang dipilih.</p>
     </form>
 
     {{-- Kartu KPI --}}
@@ -77,9 +77,9 @@
         ] as [$label, $value, $note, $bg])
             <div class="rounded-3xl border border-sky-200/70 glass-secondary p-5 shadow-[0_2px_16px_rgba(3,25,91,0.05)]">
                 <span class="block h-2 w-10 rounded-full {{ $bg }}" aria-hidden="true"></span>
-                <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{{ $label }}</p>
+                <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{{ $label }}</p>
                 <p class="mt-1.5 truncate text-2xl font-extrabold text-merso-navy sm:text-3xl">{{ $value }} <span class="sr-only">({{ $note }})</span></p>
-                <p class="mt-1 text-xs text-slate-400">{{ $note }}</p>
+                <p class="mt-1 text-xs text-slate-600">{{ $note }}</p>
             </div>
         @endforeach
     </section>
@@ -94,12 +94,12 @@
     <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="comparison-title">
         <div class="px-6 pt-6 sm:px-7">
             <h2 id="comparison-title" class="text-lg font-extrabold text-merso-navy">Perbandingan Periode Sebelumnya</h2>
-            <p class="mt-1 text-xs text-slate-400">
+            <p class="mt-1 text-xs text-slate-600">
                 Periode sebelumnya berdurasi sama: {{ $comparison['previousFrom']->format('d M Y') }} – {{ $comparison['previousTo']->format('d M Y') }}.
                 Semua angka memakai definisi pendapatan yang sama (lunas, tidak dibatalkan, tanggal verifikasi).
             </p>
         </div>
-        <div class="mt-4 overflow-x-auto">
+        <div class="mt-4 scroll-shadow-x overflow-x-auto">
             <table class="min-w-[680px] w-full text-left text-sm">
                 <thead>
                     <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -121,7 +121,7 @@
                                 @if ($metric['percent'] === null)
                                     @if ($metric['direction'] === 'new')
                                         <span class="inline-block rounded-full bg-merso-light px-2.5 py-1 text-[11px] font-extrabold text-merso-navy">Baru</span>
-                                        <span class="block text-[11px] text-slate-400">periode sebelumnya kosong</span>
+                                        <span class="block text-[11px] text-slate-600">periode sebelumnya kosong</span>
                                     @else
                                         <span class="inline-block rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-extrabold text-slate-500">—</span>
                                     @endif
@@ -145,9 +145,9 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
                 <h2 id="trend-title" class="text-lg font-extrabold text-merso-navy">Tren Pendapatan Harian</h2>
-                <p class="mt-1 text-xs text-slate-400">Berdasarkan tanggal verifikasi pembayaran. Hari tanpa transaksi bernilai Rp0.</p>
+                <p class="mt-1 text-xs text-slate-600">Berdasarkan tanggal verifikasi pembayaran. Hari tanpa transaksi bernilai Rp0.</p>
             </div>
-            <span class="text-xs font-bold text-slate-400">{{ $num($trendCount) }} hari</span>
+            <span class="text-xs font-bold text-slate-600">{{ $num($trendCount) }} hari</span>
         </div>
 
         <div class="mt-6 flex h-52 items-end gap-1" role="img" aria-label="Grafik batang pendapatan harian, tertinggi {{ $rp($trendMax) }}">
@@ -156,7 +156,7 @@
                 <div class="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 self-stretch" title="{{ \Carbon\Carbon::parse($day['date'])->format('d M Y') }} — {{ $rp($day['revenue']) }} ({{ $num($day['orders']) }} transaksi)">
                     <div class="w-full rounded-t-lg {{ $day['revenue'] > 0 ? 'bg-merso-primary' : 'bg-merso-light' }}" style="height: {{ $height }}%"></div>
                     @if ($index % $labelEvery === 0)
-                        <span class="max-w-full truncate text-[10px] font-bold text-slate-400">{{ \Carbon\Carbon::parse($day['date'])->format('d/m') }}</span>
+                        <span class="max-w-full truncate text-[10px] font-bold text-slate-600">{{ \Carbon\Carbon::parse($day['date'])->format('d/m') }}</span>
                     @else
                         <span class="text-[10px] text-transparent">.</span>
                     @endif
@@ -177,7 +177,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($report['trend'] as $day)
-                            <tr class="{{ $day['revenue'] == 0 ? 'text-slate-400' : '' }}">
+                            <tr class="{{ $day['revenue'] == 0 ? 'text-slate-600' : '' }}">
                                 <td class="px-5 py-2.5 font-semibold">{{ \Carbon\Carbon::parse($day['date'])->format('d M Y') }}</td>
                                 <td class="px-4 py-2.5">{{ $num($day['orders']) }}</td>
                                 <td class="px-5 py-2.5 text-right font-bold text-merso-navy">{{ $rp($day['revenue']) }}</td>
@@ -197,13 +197,13 @@
         ] as [$title, $key])
             <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="status-{{ $key }}">
                 <h2 id="status-{{ $key }}" class="text-lg font-extrabold text-merso-navy">{{ $title }}</h2>
-                <p class="mt-1 text-xs text-slate-400">Berdasarkan tanggal pesanan dibuat dalam periode. Nominal bukan pendapatan kecuali status “Lunas”.</p>
+                <p class="mt-1 text-xs text-slate-600">Berdasarkan tanggal pesanan dibuat dalam periode. Nominal bukan pendapatan kecuali status “Lunas”.</p>
                 <ul class="mt-5 space-y-3">
                     @foreach ($report[$key] as $row)
                         <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-bold text-merso-navy">{{ $row['label'] }}</p>
-                                <p class="text-xs text-slate-400">{{ $num($row['orders']) }} pesanan</p>
+                                <p class="text-xs text-slate-600">{{ $num($row['orders']) }} pesanan</p>
                             </div>
                             <span class="shrink-0 font-extrabold text-merso-navy">{{ $rp($row['amount']) }}</span>
                         </li>
@@ -221,7 +221,7 @@
         ] as [$title, $key])
             <section class="rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="method-{{ $key }}">
                 <h2 id="method-{{ $key }}" class="text-lg font-extrabold text-merso-navy">{{ $title }}</h2>
-                <p class="mt-1 text-xs text-slate-400">Hanya pesanan lunas tidak dibatalkan, berdasarkan tanggal verifikasi.</p>
+                <p class="mt-1 text-xs text-slate-600">Hanya pesanan lunas tidak dibatalkan, berdasarkan tanggal verifikasi.</p>
                 @if ($report[$key]->isEmpty())
                     <div class="mt-5 rounded-2xl bg-merso-light/60 px-5 py-8 text-center text-sm font-semibold text-merso-navy">Tidak ada data pada periode ini.</div>
                 @else
@@ -230,7 +230,7 @@
                             <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-bold text-merso-navy">{{ $row['name'] }}</p>
-                                    <p class="text-xs text-slate-400">{{ $num($row['orders']) }} transaksi lunas</p>
+                                    <p class="text-xs text-slate-600">{{ $num($row['orders']) }} transaksi lunas</p>
                                 </div>
                                 <span class="shrink-0 font-extrabold text-merso-navy">{{ $rp($row['revenue']) }}</span>
                             </li>
@@ -245,12 +245,12 @@
     <section class="mt-6 overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="top-products-title">
         <div class="px-6 pt-6 sm:px-7">
             <h2 id="top-products-title" class="text-lg font-extrabold text-merso-navy">Produk Terlaris</h2>
-            <p class="mt-1 text-xs text-slate-400">Dari snapshot transaksi (`order_items`), tanpa ongkir. Diurutkan dari quantity terbanyak.</p>
+            <p class="mt-1 text-xs text-slate-600">Dari snapshot transaksi (`order_items`), tanpa ongkir. Diurutkan dari quantity terbanyak.</p>
         </div>
         @if ($report['topProducts']->isEmpty())
             <div class="px-6 py-12 text-center text-sm text-slate-500">Tidak ada penjualan produk pada periode ini.</div>
         @else
-            <div class="mt-4 overflow-x-auto">
+            <div class="mt-4 scroll-shadow-x overflow-x-auto">
                 <table class="min-w-[720px] w-full text-left text-sm">
                     <thead>
                         <tr class="border-b border-sky-200/70 bg-merso-light/50 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">
@@ -260,7 +260,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($report['topProducts'] as $i => $row)
                             <tr class="transition hover:bg-merso-light/30">
-                                <td class="px-5 py-3.5 font-bold text-slate-400">{{ $i + 1 }}</td>
+                                <td class="px-5 py-3.5 font-bold text-slate-600">{{ $i + 1 }}</td>
                                 <td class="px-4 py-3.5 font-bold text-merso-navy">{{ $row['product_name'] }}</td>
                                 <td class="px-4 py-3.5 text-slate-600">{{ $row['product_sku'] }}</td>
                                 <td class="px-4 py-3.5 font-semibold text-slate-600">{{ $num($row['quantity']) }}</td>
@@ -278,7 +278,7 @@
         <section class="overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="top-variants-title">
             <div class="px-6 pt-6 sm:px-7">
                 <h2 id="top-variants-title" class="text-lg font-extrabold text-merso-navy">Varian Terlaris</h2>
-                <p class="mt-1 text-xs text-slate-400">Dari snapshot varian saat transaksi.</p>
+                <p class="mt-1 text-xs text-slate-600">Dari snapshot varian saat transaksi.</p>
             </div>
             @if ($report['topVariants']->isEmpty())
                 <div class="px-6 py-10 text-center text-sm text-slate-500">Tidak ada data varian pada periode ini.</div>
@@ -292,7 +292,7 @@
                             </div>
                             <div class="shrink-0 text-right">
                                 <p class="font-extrabold text-merso-navy">{{ $rp($row['revenue']) }}</p>
-                                <p class="text-xs text-slate-400">{{ $num($row['quantity']) }} terjual</p>
+                                <p class="text-xs text-slate-600">{{ $num($row['quantity']) }} terjual</p>
                             </div>
                         </li>
                     @endforeach
@@ -303,7 +303,7 @@
         <section class="overflow-hidden rounded-[28px] border border-sky-200/70 glass-secondary shadow-[0_8px_30px_rgba(3,25,91,0.07)]" aria-labelledby="top-categories-title">
             <div class="px-6 pt-6 sm:px-7">
                 <h2 id="top-categories-title" class="text-lg font-extrabold text-merso-navy">Kategori Terlaris</h2>
-                <p class="mt-1 text-xs text-slate-400">Lewat kategori produk saat ini; produk terhapus masuk “Tanpa Kategori”.</p>
+                <p class="mt-1 text-xs text-slate-600">Lewat kategori produk saat ini; produk terhapus masuk “Tanpa Kategori”.</p>
             </div>
             @if ($report['topCategories']->isEmpty())
                 <div class="px-6 py-10 text-center text-sm text-slate-500">Tidak ada data kategori pada periode ini.</div>
@@ -313,7 +313,7 @@
                         <li class="flex items-center justify-between gap-3 py-3.5">
                             <div class="min-w-0">
                                 <p class="truncate font-bold text-merso-navy">{{ $row['category_name'] }}</p>
-                                <p class="text-xs text-slate-400">{{ $num($row['quantity']) }} item terjual</p>
+                                <p class="text-xs text-slate-600">{{ $num($row['quantity']) }} item terjual</p>
                             </div>
                             <span class="shrink-0 font-extrabold text-merso-navy">{{ $rp($row['revenue']) }}</span>
                         </li>
@@ -326,7 +326,7 @@
     {{-- Inventori --}}
     <section class="mt-6 rounded-[28px] border border-sky-200/70 glass-secondary p-6 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-7" aria-labelledby="inventory-title">
         <h2 id="inventory-title" class="text-lg font-extrabold text-merso-navy">Ringkasan Inventori</h2>
-        <p class="mt-1 text-xs text-slate-400">Kondisi saat ini (tidak mengikuti filter tanggal).</p>
+        <p class="mt-1 text-xs text-slate-600">Kondisi saat ini (tidak mengikuti filter tanggal).</p>
         <div class="mt-5 grid grid-cols-2 gap-3 text-center lg:grid-cols-5">
             @foreach ([
                 ['Produk Aktif', $report['inventory']['activeProducts']],
@@ -366,7 +366,7 @@
                     <ul class="mt-3 space-y-2">
                         @foreach ($report['inventory']['lowStockVariants'] as $variant)
                             <li class="flex items-center justify-between gap-3 rounded-2xl border border-sky-200/70 px-4 py-3">
-                                <span class="truncate text-sm font-bold text-merso-navy">{{ $variant->product?->name ?? '—' }} <span class="font-semibold text-slate-400">({{ collect([$variant->size, $variant->color])->filter()->implode(' · ') ?: 'Tanpa varian' }})</span></span>
+                                <span class="truncate text-sm font-bold text-merso-navy">{{ $variant->product?->name ?? '—' }} <span class="font-semibold text-slate-600">({{ collect([$variant->size, $variant->color])->filter()->implode(' · ') ?: 'Tanpa varian' }})</span></span>
                                 <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold {{ $variant->stock <= 0 ? 'bg-red-100 text-red-700' : 'bg-merso-accent text-merso-navy' }}">Stok {{ $variant->stock }}</span>
                             </li>
                         @endforeach

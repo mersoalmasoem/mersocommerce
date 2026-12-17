@@ -104,11 +104,11 @@
             <div class="mt-3 flex items-center gap-1.5 text-sm">
                 <x-icon name="star" class="h-4 w-4 text-merso-primary" />
                 <span class="font-bold text-merso-dark">{{ number_format($rating, 1, ',', '.') }}</span>
-                <span class="text-slate-400">·</span>
+                <span class="text-slate-600">·</span>
                 <span class="text-slate-500">Terjual {{ $sold }}</span>
             </div>
         @elseif ($isModel)
-            <p class="mt-3 text-sm {{ $outOfStock ? 'font-semibold text-slate-400' : 'text-slate-500' }}">
+            <p class="mt-3 text-sm {{ $outOfStock ? 'font-semibold text-slate-600' : 'text-slate-500' }}">
                 @if ($variantCount > 0)
                     {{ $variantCount }} pilihan varian tersedia
                 @else
@@ -119,7 +119,7 @@
 
         <div class="mt-4">
             @if (!empty($originalPrice))
-                <p class="text-xs font-medium text-slate-400 line-through">Rp{{ number_format($originalPrice, 0, ',', '.') }}</p>
+                <p class="text-xs font-medium text-slate-600 line-through">Rp{{ number_format($originalPrice, 0, ',', '.') }}</p>
             @endif
             <p class="text-lg font-extrabold text-merso-navy">Rp{{ number_format($price, 0, ',', '.') }}</p>
         </div>

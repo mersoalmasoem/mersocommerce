@@ -44,7 +44,7 @@
                                             SKU: {{ $item->product_sku }}
                                             @if ($item->variant_description) · {{ $item->variant_description }} @endif
                                         </p>
-                                        <p class="mt-0.5 text-sm text-slate-400">{{ $item->quantity }} × {{ $item->formatted_unit_price }}</p>
+                                        <p class="mt-0.5 text-sm text-slate-600">{{ $item->quantity }} × {{ $item->formatted_unit_price }}</p>
                                     </div>
                                     <p class="shrink-0 font-extrabold text-merso-navy">{{ $item->formatted_subtotal }}</p>
                                 </li>
@@ -117,38 +117,38 @@
                         <h2 id="order-shipping-title" class="text-base font-extrabold text-merso-navy">Pengiriman & Pembayaran</h2>
                         <dl class="mt-4 space-y-3 text-sm">
                             <div>
-                                <dt class="font-bold text-slate-400">Metode Pengiriman</dt>
+                                <dt class="font-bold text-slate-600">Metode Pengiriman</dt>
                                 <dd class="mt-0.5 text-slate-700">
                                     {{ $order->shipping_method_display_name ?? '—' }}
                                     @if ($order->shipping_estimated_delivery_display)
-                                        <span class="block text-xs text-slate-400">{{ $order->shipping_estimated_delivery_display }}</span>
+                                        <span class="block text-xs text-slate-600">{{ $order->shipping_estimated_delivery_display }}</span>
                                     @endif
                                 </dd>
                             </div>
                             <div>
-                                <dt class="font-bold text-slate-400">Metode Pembayaran</dt>
+                                <dt class="font-bold text-slate-600">Metode Pembayaran</dt>
                                 <dd class="mt-0.5 text-slate-700">{{ $order->payment_method_display_name ?? '—' }}</dd>
                             </div>
                             @if ($order->courier_name || $order->tracking_number)
                                 <div>
-                                    <dt class="font-bold text-slate-400">Kurir / Nomor Resi</dt>
+                                    <dt class="font-bold text-slate-600">Kurir / Nomor Resi</dt>
                                     <dd class="mt-0.5 font-semibold text-slate-700">{{ $order->courier_name }} · {{ $order->tracking_number }}
-                                        @if ($order->shipped_at)<span class="block text-xs font-normal text-slate-400">Dikirim {{ $order->shipped_at->format('d M Y · H:i') }} WIB</span>@endif
+                                        @if ($order->shipped_at)<span class="block text-xs font-normal text-slate-600">Dikirim {{ $order->shipped_at->format('d M Y · H:i') }} WIB</span>@endif
                                     </dd>
                                 </div>
                             @endif
                             @if ($order->order_status === 'cancelled' && $order->cancellation_reason)
                                 <div>
-                                    <dt class="font-bold text-slate-400">Keterangan Pembatalan</dt>
+                                    <dt class="font-bold text-slate-600">Keterangan Pembatalan</dt>
                                     <dd class="mt-0.5 text-slate-700">{{ $order->cancellation_reason }}</dd>
                                 </div>
                             @endif
                             <div class="flex items-center justify-between">
-                                <dt class="font-bold text-slate-400">Status Pesanan</dt>
+                                <dt class="font-bold text-slate-600">Status Pesanan</dt>
                                 <dd><span class="rounded-full bg-merso-accent px-2.5 py-1 text-xs font-extrabold text-merso-navy">{{ $order->order_status_label }}</span></dd>
                             </div>
                             <div class="flex items-center justify-between">
-                                <dt class="font-bold text-slate-400">Status Pembayaran</dt>
+                                <dt class="font-bold text-slate-600">Status Pembayaran</dt>
                                 <dd><span class="rounded-full bg-merso-light px-2.5 py-1 text-xs font-bold text-merso-navy">{{ $order->payment_status_label }}</span></dd>
                             </div>
                         </dl>

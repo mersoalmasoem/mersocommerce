@@ -1,7 +1,7 @@
 @props(['product', 'categories'])
 
 @php
-    $inputClass = 'w-full rounded-2xl border border-sky-200/70 bg-merso-light/50 px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
+    $inputClass = 'w-full rounded-2xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15';
     $labelClass = 'mb-1.5 block text-sm font-bold text-merso-navy';
 @endphp
 
@@ -19,7 +19,7 @@
     <div>
         <label for="product-slug" class="{{ $labelClass }}">Slug</label>
         <input id="product-slug" name="slug" type="text" value="{{ old('slug', $product->slug) }}" placeholder="otomatis dari nama produk" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Huruf kecil, angka, dan tanda hubung. Kosongkan untuk dibuat otomatis.</p>
+        <p class="mt-1 text-xs text-slate-600">Huruf kecil, angka, dan tanda hubung. Kosongkan untuk dibuat otomatis.</p>
     </div>
 
     <div>
@@ -44,7 +44,7 @@
     <div>
         <label for="product-stock-reason" class="{{ $labelClass }}">Alasan Perubahan Stok</label>
         <input id="product-stock-reason" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
+        <p class="mt-1 text-xs text-slate-600">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
     </div>
 
     <div>
@@ -55,7 +55,7 @@
     <div>
         <label for="product-compare-price" class="{{ $labelClass }}">Harga Coret / Diskon (Rp)</label>
         <input id="product-compare-price" name="compare_at_price" type="number" min="0" step="1" value="{{ old('compare_at_price', $product->compare_at_price) }}" placeholder="Kosongkan bila tidak ada diskon" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-400">Harga normal sebelum diskon (harus lebih besar dari harga jual).</p>
+        <p class="mt-1 text-xs text-slate-600">Harga normal sebelum diskon (harus lebih besar dari harga jual).</p>
     </div>
 
     <div class="sm:col-span-2">
@@ -72,7 +72,7 @@
             </div>
         @endif
         <input id="product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full rounded-2xl border border-dashed border-slate-300 bg-merso-light/40 px-4 py-4 text-sm outline-none transition focus:border-merso-primary focus:ring-4 focus:ring-merso-primary/15">
-        <p class="mt-1 text-xs text-slate-400">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB. Disimpan dengan Laravel Storage (disk public).</p>
+        <p class="mt-1 text-xs text-slate-600">Format JPG, PNG, atau WebP. Ukuran maksimal 10 MB. Disimpan dengan Laravel Storage (disk public).</p>
     </div>
 
     <label class="inline-flex items-center gap-2 text-sm font-semibold text-merso-dark">
