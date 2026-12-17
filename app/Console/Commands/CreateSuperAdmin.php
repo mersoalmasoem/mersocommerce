@@ -76,7 +76,7 @@ class CreateSuperAdmin extends Command
             'role' => User::ROLE_SUPER_ADMIN,
         ]);
 
-        $this->info("Super admin {$email} berhasil dibuat. Silakan masuk melalui /admin/login.");
+        $this->info("Super admin {$email} berhasil dibuat. Silakan masuk melalui /login.");
 
         return self::SUCCESS;
     }

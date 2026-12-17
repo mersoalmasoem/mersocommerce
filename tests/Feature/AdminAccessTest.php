@@ -77,96 +77,83 @@ class AdminAccessTest extends TestCase
             ->assertSee('Laporan & Statistik', false);
     }
 
-    public function test_admin_can_login_and_logout_via_admin_login(): void
+    public function test_super_admin_can_login_via_unified_login_and_logout_from_admin(): void
     {
         $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin@example.com']);
 
-        $this->post('/admin/login', ['email' => 'admin@example.com', 'password' => 'password123'])
+        $this->post('/login', ['email' => 'admin@example.com', 'password' => 'password123'])
             ->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($admin);
 
-        $this->post('/admin/logout')->assertRedirect(route('admin.login'));
+        $this->post('/admin/logout')->assertRedirect(route('login'));
         $this->assertGuest();
     }
 
-    public function test_admin_login_ignores_customer_intended_url(): void
+    public function test_super_admin_login_ignores_customer_intended_url(): void
     {
         $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-intended@example.com']);
 
         $this->withSession(['url.intended' => 'http://localhost/account'])
-            ->post('/admin/login', ['email' => 'admin-intended@example.com', 'password' => 'password123'])
+            ->post('/login', ['email' => 'admin-intended@example.com', 'password' => 'password123'])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);
     }
 
-    public function test_admin_login_honors_admin_intended_url(): void
+    public function test_super_admin_login_honors_admin_intended_url(): void
     {
         $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-deep-link@example.com']);
 
         $this->withSession(['url.intended' => 'http://localhost/admin/products'])
-            ->post('/admin/login', ['email' => 'admin-deep-link@example.com', 'password' => 'password123'])
+            ->post('/login', ['email' => 'admin-deep-link@example.com', 'password' => 'password123'])
             ->assertRedirect('http://localhost/admin/products');
 
         $this->assertAuthenticatedAs($admin);
     }
 
-    public function test_customer_credentials_are_rejected_at_admin_login(): void
+    public function test_customer_login_does_not_grant_admin_access(): void
     {
-        $this->userWithRole(User::ROLE_CUSTOMER, ['email' => 'pelanggan@example.com']);
+        $customer = $this->userWithRole(User::ROLE_CUSTOMER, ['email' => 'pelanggan@example.com']);
 
-        $this->post('/admin/login', ['email' => 'pelanggan@example.com', 'password' => 'password123'])
-            ->assertSessionHasErrors('email');
+        $this->post('/login', ['email' => 'pelanggan@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('account'));
 
-        $this->assertGuest();
+        $this->assertAuthenticatedAs($customer);
+        $this->get('/admin')->assertForbidden();
     }
 
-    public function test_wrong_admin_password_is_rejected(): void
+    public function test_wrong_password_is_rejected_at_unified_login(): void
     {
         $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin2@example.com']);
 
-        $this->post('/admin/login', ['email' => 'admin2@example.com', 'password' => 'salah-password'])
+        $this->post('/login', ['email' => 'admin2@example.com', 'password' => 'salah-password'])
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
     }
 
-    public function test_admin_login_ignores_checkout_intended_url(): void
+    public function test_super_admin_login_ignores_checkout_intended_url(): void
     {
         $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-checkout-intended@example.com']);
 
         $this->withSession(['url.intended' => 'http://localhost/checkout'])
-            ->post('/admin/login', ['email' => 'admin-checkout-intended@example.com', 'password' => 'password123'])
+            ->post('/login', ['email' => 'admin-checkout-intended@example.com', 'password' => 'password123'])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);
     }
 
-    public function test_logged_in_customer_can_switch_to_super_admin_via_admin_login(): void
+    public function test_legacy_admin_login_url_redirects_to_unified_login(): void
     {
-        $customer = $this->userWithRole(User::ROLE_CUSTOMER, ['email' => 'pelanggan-lama@example.com']);
-        $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN, ['email' => 'admin-switch@example.com']);
-
-        // Sesi customer lama tidak lagi dialihkan ke /account dari halaman login admin.
-        $this->actingAs($customer)
-            ->get('/admin/login')
-            ->assertOk()
-            ->assertViewIs('admin.login');
-
-        $this->actingAs($customer)
-            ->post('/admin/login', ['email' => 'admin-switch@example.com', 'password' => 'password123'])
-            ->assertRedirect(route('admin.dashboard'));
-
-        $this->assertAuthenticatedAs($admin);
+        $this->get('/admin/login')->assertRedirect(route('login'));
     }
 
-    public function test_logged_in_admin_is_redirected_from_admin_login_to_dashboard(): void
+    public function test_logged_in_admin_is_redirected_from_login_to_dashboard(): void
     {
         $admin = $this->userWithRole(User::ROLE_SUPER_ADMIN);
 
-        $this->actingAs($admin)
-            ->get('/admin/login')
-            ->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($admin)->get('/admin/login')->assertRedirect(route('login'));
+        $this->actingAs($admin)->get('/login')->assertRedirect(route('admin.dashboard'));
     }
 
     public function test_user_cannot_change_own_role_via_profile_update(): void

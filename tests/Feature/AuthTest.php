@@ -65,6 +65,60 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_super_admin_login_redirects_to_admin_dashboard(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'admin-login@example.com',
+            'password' => Hash::make('password123'),
+        ]);
+        $admin->forceFill(['role' => User::ROLE_SUPER_ADMIN])->save();
+
+        $this->post('/login', ['email' => 'admin-login@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin->refresh());
+    }
+
+    public function test_login_regenerates_session_id(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'session@example.com',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $this->get('/login');
+        $before = session()->getId();
+
+        $this->post('/login', ['email' => 'session@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('account'));
+
+        $this->assertNotSame($before, session()->getId());
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_role_without_admin_privilege_cannot_access_admin_dashboard(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'staff@example.com',
+            'password' => Hash::make('password123'),
+        ]);
+        $user->forceFill(['role' => 'staff'])->save();
+
+        $this->post('/login', ['email' => 'staff@example.com', 'password' => 'password123'])
+            ->assertRedirect(route('account'));
+
+        $this->assertAuthenticatedAs($user);
+        $this->get('/admin')->assertForbidden();
+    }
+
+    public function test_authenticated_super_admin_is_redirected_from_login_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => User::ROLE_SUPER_ADMIN])->save();
+
+        $this->actingAs($admin)->get('/login')->assertRedirect(route('admin.dashboard'));
+    }
+
     public function test_login_with_wrong_password_is_rejected(): void
     {
         User::factory()->create([

@@ -76,12 +76,9 @@ Route::middleware('auth')->group(function () {
 
 // Area admin: hanya super_admin. Middleware admin.role mengalihkan tamu ke login admin dan menolak customer/role lain (403) di server.
 Route::prefix('admin')->name('admin.')->group(function () {
-    // Sengaja tanpa middleware guest: sesi customer lama tidak boleh dicegat ke
-    // /account sebelum kredensial Super Admin diperiksa. Controller login admin
-    // menangani admin yang sudah aktif (redirect dashboard) dan pergantian
-    // identitas sesi customer menjadi Super Admin saat attempt berhasil.
-    Route::get('/login', [AdminLoginController::class, 'create'])->name('login');
-    Route::post('/login', [AdminLoginController::class, 'store'])->middleware('throttle:login');
+    // Satu halaman login MERSO untuk semua peran; URL login admin lama
+    // dipertahankan sebagai pengalihan agar tautan/bookmark lama tetap bekerja.
+    Route::get('/login', fn () => redirect()->route('login'))->name('login');
 
     Route::middleware('admin.role')->group(function () {
         Route::post('/logout', [AdminLoginController::class, 'destroy'])->name('logout');
