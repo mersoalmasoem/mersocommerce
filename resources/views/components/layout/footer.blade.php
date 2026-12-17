@@ -3,12 +3,9 @@
         <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {{-- Identitas toko --}}
             <div>
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl glass-secondary text-lg font-extrabold text-merso-navy">M</span>
-                    <span class="leading-tight">
-                        <span class="block text-[22px] font-extrabold tracking-[0.18em]">MERSO</span>
-                        <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">Merchandise &amp; Souvenir</span>
-                    </span>
+                <a href="{{ route('home') }}" class="flex flex-col justify-center">
+                    <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" loading="lazy" class="h-11 w-auto self-start object-contain [filter:brightness(0)_invert(1)]">
+                    <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">Merchandise &amp; Souvenir</span>
                 </a>
                 <p class="mt-4 text-sm leading-relaxed text-white/75">
                     Toko resmi merchandise &amp; souvenir Al-Ma'soem Bandung. Produk eksklusif untuk siswa, orang tua, alumni, dan siapa pun yang bangga menjadi bagian dari Al-Ma'soem.

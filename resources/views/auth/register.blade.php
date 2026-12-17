@@ -7,7 +7,7 @@
         <div class="mx-auto max-w-md px-4 py-14 sm:px-6">
             <div class="rounded-[28px] border border-sky-200/70 glass-secondary p-7 shadow-[0_16px_40px_rgba(3,25,91,0.12)] sm:p-9">
                 <div class="text-center">
-                    <span class="mx-auto flex h-14 w-14 items-center justify-center btn-glass-primary rounded-2xl text-xl font-extrabold text-white shadow-lg shadow-merso-primary/25">M</span>
+                    <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="mx-auto h-12 w-auto max-w-[260px] object-contain sm:h-14 sm:max-w-[300px]">
                     <h1 class="mt-5 text-2xl font-extrabold text-merso-navy">Buat Akun MERSO</h1>
                     <p class="mt-1.5 text-sm text-slate-500">Daftar sekali untuk belanja merchandise resmi Al-Ma'soem dengan lebih mudah.</p>
                 </div>

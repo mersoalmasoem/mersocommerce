@@ -39,12 +39,9 @@
                 </button>
 
                 {{-- Logo --}}
-                <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="MERSO — ke beranda">
-                    <span class="btn-glass-primary flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-extrabold tracking-tight text-white">M</span>
-                    <span class="leading-tight">
-                        <span class="block text-[22px] font-extrabold tracking-[0.18em] text-merso-navy">MERSO</span>
-                        <span class="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-merso-primary sm:block">Merchandise &amp; Souvenir</span>
-                    </span>
+                <a href="{{ route('home') }}" class="flex shrink-0 flex-col justify-center" aria-label="MERSO — ke beranda">
+                    <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="h-9 w-auto self-start object-contain sm:h-10">
+                    <span class="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-merso-primary sm:block">Merchandise &amp; Souvenir</span>
                 </a>
 
                 {{-- Pencarian desktop --}}

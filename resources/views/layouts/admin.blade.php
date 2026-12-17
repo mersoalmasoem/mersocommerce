@@ -19,12 +19,9 @@
 
     {{-- Sidebar desktop --}}
     <aside class="glass-sidebar fixed inset-y-0 left-0 z-40 hidden w-72 flex-col p-6 text-merso-navy lg:flex" aria-label="Navigasi admin">
-        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-            <span class="btn-glass-primary flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-extrabold text-white">M</span>
-            <span class="leading-tight">
-                <span class="block text-xl font-extrabold tracking-[0.18em]">MERSO</span>
-                <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-primary">Dashboard Admin</span>
-            </span>
+        <a href="{{ route('admin.dashboard') }}" class="flex flex-col justify-center">
+            <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="h-10 w-auto self-start object-contain">
+            <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-primary">Dashboard Admin</span>
         </a>
 
         <nav class="mt-10 flex-1 space-y-2">
@@ -54,10 +51,7 @@
         <div class="absolute inset-0 bg-merso-navy/60" data-admin-close></div>
         <aside class="glass-sidebar absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col p-6 text-merso-navy shadow-2xl">
             <div class="flex items-center justify-between">
-                <span class="flex items-center gap-3">
-                    <span class="btn-glass-primary flex h-10 w-10 items-center justify-center rounded-xl text-base font-extrabold text-white">M</span>
-                    <span class="text-lg font-extrabold tracking-[0.18em]">MERSO</span>
-                </span>
+                <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="h-9 w-auto object-contain">
                 <button type="button" data-admin-close class="rounded-full p-2 text-merso-navy/70 transition hover:bg-white/60" aria-label="Tutup menu admin">✕</button>
             </div>
             <nav class="mt-8 flex-1 space-y-2 overflow-y-auto">

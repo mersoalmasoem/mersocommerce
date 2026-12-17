@@ -14,12 +14,9 @@
         {{-- Panel identitas --}}
         <section class="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-merso-navy via-merso-primary to-[#2B7FD4] p-12 text-white lg:flex" aria-hidden="true">
             <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-merso-accent/20 blur-3xl"></div>
-            <div class="flex items-center gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-2xl glass-secondary text-xl font-extrabold text-merso-navy">M</span>
-                <span class="leading-tight">
-                    <span class="block text-2xl font-extrabold tracking-[0.18em]">MERSO</span>
-                    <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-accent">Dashboard Admin</span>
-                </span>
+            <div class="flex flex-col justify-center">
+                <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="h-12 w-auto self-start object-contain [filter:brightness(0)_invert(1)]">
+                <span class="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-merso-accent">Dashboard Admin</span>
             </div>
             <div>
                 <h1 class="text-4xl font-extrabold leading-tight">Kelola toko merchandise<br><span class="text-merso-accent">Al-Ma'soem Bandung.</span></h1>
@@ -32,7 +29,7 @@
         <section class="flex items-center justify-center bg-merso-light/60 px-4 py-14">
             <div class="w-full max-w-md rounded-[28px] border border-sky-200/70 glass-secondary p-7 shadow-[0_16px_40px_rgba(3,25,91,0.12)] sm:p-9">
                 <div class="text-center lg:hidden">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center btn-glass-primary rounded-2xl text-lg font-extrabold text-white">M</span>
+                    <img src="{{ asset('images/merso-logo.webp') }}" alt="MERSO" width="1080" height="203" class="mx-auto h-11 w-auto max-w-[240px] object-contain">
                 </div>
                 <h2 class="mt-2 text-center text-2xl font-extrabold text-merso-navy">Login Admin</h2>
                 <p class="mt-1.5 text-center text-sm text-slate-500">Hanya akun dengan role admin yang dapat masuk ke dashboard.</p>
