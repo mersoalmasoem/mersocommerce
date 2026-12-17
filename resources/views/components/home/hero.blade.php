@@ -18,7 +18,7 @@
         ],
         [
             'badge' => 'Koleksi Terbaru',
-            'title' => 'Baru Datang: Koleksi Apparel & Aksesoris Terkini',
+            'title' => 'Baru Datang: Koleksi Terbaru Apparel & Aksesoris Terkini',
             'highlight' => 'Koleksi Terbaru',
             'description' => 'Jelajahi produk terbaru MERSO dengan sentuhan desain modern khas Al-Ma\'soem. Stok terbatas untuk setiap edisi.',
             'cta' => 'Produk Terbaru',
@@ -48,7 +48,11 @@
                         ✦ {{ $slide['badge'] }}
                     </span>
                     <h1 class="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[44px]">
-                        {{ Str::before($slide['title'], $slide['highlight']) }}<span class="text-merso-accent">{{ $slide['highlight'] }}</span>{{ Str::after($slide['title'], $slide['highlight']) }}
+                        @if (str_contains($slide['title'], $slide['highlight']))
+                            {{ Str::before($slide['title'], $slide['highlight']) }}<span class="text-merso-accent">{{ $slide['highlight'] }}</span>{{ Str::after($slide['title'], $slide['highlight']) }}
+                        @else
+                            {{ $slide['title'] }}
+                        @endif
                     </h1>
                     <p class="mt-4 max-w-lg text-base leading-relaxed text-white/80">{{ $slide['description'] }}</p>
                     <div class="mt-7 flex flex-wrap items-center gap-3">

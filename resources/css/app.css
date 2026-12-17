@@ -58,7 +58,6 @@ body {
         border: 1px solid rgba(119, 184, 252, 0.45);
         color: var(--color-merso-dark);
         backdrop-filter: blur(10px) saturate(150%);
-        -webkit-backdrop-filter: blur(10px) saturate(150%);
     }
 
     input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
@@ -73,7 +72,6 @@ body {
         background-color: rgba(203, 233, 253, 0.45);
         color: var(--color-merso-navy);
         backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
     }
 }
 
@@ -82,7 +80,6 @@ body {
     .glass-primary {
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(234, 246, 255, 0.55));
         backdrop-filter: blur(20px) saturate(170%);
-        -webkit-backdrop-filter: blur(20px) saturate(170%);
         border: 1px solid rgba(255, 255, 255, 0.7);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.9),
@@ -93,7 +90,6 @@ body {
     .glass-secondary {
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.68));
         backdrop-filter: blur(14px) saturate(150%);
-        -webkit-backdrop-filter: blur(14px) saturate(150%);
         border: 1px solid rgba(255, 255, 255, 0.65);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -104,7 +100,6 @@ body {
     .glass-card {
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(234, 246, 255, 0.62));
         backdrop-filter: blur(16px) saturate(160%);
-        -webkit-backdrop-filter: blur(16px) saturate(160%);
         border: 1px solid rgba(255, 255, 255, 0.7);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.9),
@@ -115,7 +110,6 @@ body {
     .glass-floating {
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(203, 233, 253, 0.42));
         backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
         border: 1px solid rgba(255, 255, 255, 0.75);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -126,7 +120,6 @@ body {
     .glass-highlight {
         background: linear-gradient(140deg, rgba(255, 255, 255, 0.9) 0%, rgba(203, 233, 253, 0.55) 55%, rgba(119, 184, 252, 0.35) 100%);
         backdrop-filter: blur(18px) saturate(170%);
-        -webkit-backdrop-filter: blur(18px) saturate(170%);
         border: 1px solid rgba(255, 255, 255, 0.8);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 1),
@@ -138,7 +131,6 @@ body {
     .glass-nav {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(234, 246, 255, 0.52));
         backdrop-filter: blur(22px) saturate(180%);
-        -webkit-backdrop-filter: blur(22px) saturate(180%);
         border-bottom: 1px solid rgba(255, 255, 255, 0.65);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -148,7 +140,6 @@ body {
     .glass-sidebar {
         background: linear-gradient(180deg, rgba(203, 233, 253, 0.55) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(55, 129, 252, 0.20) 100%);
         backdrop-filter: blur(24px) saturate(165%);
-        -webkit-backdrop-filter: blur(24px) saturate(165%);
         border-right: 1px solid rgba(255, 255, 255, 0.65);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -159,7 +150,6 @@ body {
     .glass-input {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(234, 246, 255, 0.55));
         backdrop-filter: blur(10px) saturate(150%);
-        -webkit-backdrop-filter: blur(10px) saturate(150%);
         border: 1px solid rgba(119, 184, 252, 0.5);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
         transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
