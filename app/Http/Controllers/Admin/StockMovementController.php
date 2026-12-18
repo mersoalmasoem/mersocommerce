@@ -103,11 +103,11 @@ class StockMovementController extends Controller
             'variant_id' => ['nullable', 'integer', 'exists:product_variants,id'],
             'quantity' => ['nullable', 'required_if:type,'.StockMovement::TYPE_MANUAL_IN.','.StockMovement::TYPE_MANUAL_OUT, 'integer', 'min:1'],
             'target_stock' => ['nullable', 'required_if:type,'.StockMovement::TYPE_ADJUSTMENT, 'integer', 'min:0'],
-            'reason' => ['required', 'string', 'max:500'],
+            'reason' => ['nullable', 'string', 'max:500'],
         ]);
 
         $type = $validated['type'];
-        $reason = trim((string) $validated['reason']);
+        $reason = trim((string) ($validated['reason'] ?? '')) ?: null;
         $actor = $request->user();
 
         $result = DB::transaction(function () use ($validated, $type, $reason, $stockMovements, $actor) {

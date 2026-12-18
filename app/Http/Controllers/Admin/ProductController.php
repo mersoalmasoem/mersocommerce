@@ -162,13 +162,7 @@ class ProductController extends Controller
 
                 // Produk ber-varian tidak mengubah stok utama lewat form produk.
                 if (! $hasVariants && $targetStock !== $currentStock) {
-                    $reason = trim((string) ($validated['stock_reason'] ?? ''));
-
-                    if ($reason === '') {
-                        throw ValidationException::withMessages([
-                            'stock_reason' => 'Alasan perubahan stok wajib diisi.',
-                        ]);
-                    }
+                    $reason = trim((string) ($validated['stock_reason'] ?? '')) ?: null;
 
                     $this->stockMovements->applyToProduct(
                         $locked->id,

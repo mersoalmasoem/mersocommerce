@@ -42,12 +42,6 @@
     </div>
 
     <div>
-        <label for="product-stock-reason" class="{{ $labelClass }}">Alasan Perubahan Stok</label>
-        <input id="product-stock-reason" name="stock_reason" type="text" maxlength="500" value="{{ old('stock_reason') }}" placeholder="Wajib diisi bila stok berubah" class="{{ $inputClass }}">
-        <p class="mt-1 text-xs text-slate-600">Dicatat pada riwayat pergerakan stok. Maksimal 500 karakter.</p>
-    </div>
-
-    <div>
         <label for="product-price" class="{{ $labelClass }}">Harga (Rp) <span class="text-red-600">*</span></label>
         <input id="product-price" name="price" type="number" min="0" step="1" value="{{ old('price', $product->price) }}" required placeholder="89000" class="{{ $inputClass }}">
     </div>

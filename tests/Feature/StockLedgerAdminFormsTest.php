@@ -195,7 +195,7 @@ class StockLedgerAdminFormsTest extends TestCase
         $this->assertSame(4, $variant->refresh()->stock);
     }
 
-    public function test_stock_change_requires_reason_and_unchanged_stock_does_not(): void
+    public function test_stock_change_without_reason_succeeds_and_unchanged_stock_does_not_create_movement(): void
     {
         $product = Product::create([
             'category_id' => $this->category->id,
@@ -207,39 +207,42 @@ class StockLedgerAdminFormsTest extends TestCase
             'is_active' => true,
         ]);
 
-        // Berubah tanpa alasan: ditolak, perubahan lain ikut rollback.
+        // Berubah tanpa alasan: tetap berhasil dan tercatat di ledger.
         $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, $this->productPayload([
-                'name' => 'Nama Seharusnya Gagal',
+                'name' => 'Nama Berubah Tanpa Alasan',
                 'sku' => $product->sku,
                 'slug' => $product->slug,
                 'price' => 10000,
                 'stock' => 20,
             ]))
-            ->assertSessionHasErrors(['stock_reason']);
+            ->assertRedirect(route('admin.products.edit', $product->slug));
 
         $product->refresh();
-        $this->assertSame('Produk Alasan Uji', $product->name);
-        $this->assertSame(10, $product->stock);
-        $this->assertSame(0, StockMovement::where('product_id', $product->id)->count());
+        $this->assertSame('Nama Berubah Tanpa Alasan', $product->name);
+        $this->assertSame(20, $product->stock);
 
-        // Tidak berubah stok: alasan tidak wajib dan tidak ada movement.
+        $movement = StockMovement::where('product_id', $product->id)->firstOrFail();
+        $this->assertSame(10, $movement->quantity_change);
+        $this->assertNull($movement->reason);
+
+        // Tidak berubah stok: tidak ada movement baru.
         $this->actingAs($this->superAdmin)
             ->put('/admin/products/'.$product->slug, $this->productPayload([
-                'name' => 'Nama Berhasil Tanpa Alasan',
+                'name' => 'Nama Harga Berubah',
                 'sku' => $product->sku,
                 'slug' => $product->slug,
                 'price' => 11000,
-                'stock' => 10,
+                'stock' => 20,
             ]))
             ->assertRedirect(route('admin.products.edit', $product->slug));
 
-        $this->assertSame('Nama Berhasil Tanpa Alasan', $product->refresh()->name);
+        $this->assertSame('Nama Harga Berubah', $product->refresh()->name);
         $this->assertSame(11000, $product->price);
-        $this->assertSame(0, StockMovement::where('product_id', $product->id)->count());
+        $this->assertSame(1, StockMovement::where('product_id', $product->id)->count());
     }
 
-    public function test_variant_stock_change_requires_reason(): void
+    public function test_variant_stock_change_without_reason_succeeds(): void
     {
         $mug = Product::where('slug', 'mug-keramik-bandung')->firstOrFail();
         $variant = ProductVariant::create([
@@ -260,10 +263,33 @@ class StockLedgerAdminFormsTest extends TestCase
                 'stock' => 8,
                 'is_active' => '1',
             ])
-            ->assertSessionHasErrors(['stock_reason']);
+            ->assertRedirect(route('admin.products.variants.index', $mug->slug));
 
-        $this->assertSame(6, $variant->refresh()->stock);
-        $this->assertSame(0, StockMovement::where('product_variant_id', $variant->id)->count());
+        $this->assertSame(8, $variant->refresh()->stock);
+
+        $movement = StockMovement::where('product_variant_id', $variant->id)->firstOrFail();
+        $this->assertSame(2, $movement->quantity_change);
+        $this->assertNull($movement->reason);
+    }
+
+    public function test_reason_inputs_are_removed_from_admin_stock_forms(): void
+    {
+        $product = Product::where('slug', 'mug-keramik-bandung')->firstOrFail();
+
+        $this->actingAs($this->superAdmin)
+            ->get('/admin/products/'.$product->slug.'/edit')
+            ->assertOk()
+            ->assertDontSee('name="stock_reason"', false);
+
+        $this->actingAs($this->superAdmin)
+            ->get('/admin/products/'.$product->slug.'/variants')
+            ->assertOk()
+            ->assertDontSee('name="stock_reason"', false);
+
+        $this->actingAs($this->superAdmin)
+            ->get('/admin/stock-movements')
+            ->assertOk()
+            ->assertDontSee('name="reason"', false);
     }
 
     public function test_product_with_variants_main_stock_is_not_changed_through_product_form(): void

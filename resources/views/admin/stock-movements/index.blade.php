@@ -136,7 +136,7 @@
     {{-- Penyesuaian stok manual: hanya super_admin (grup route admin.role); perubahan selalu lewat StockMovementService --}}
     <section id="penyesuaian-stok-manual" class="mt-6 scroll-mt-24 rounded-[28px] border border-merso-primary/25 glass-secondary p-5 shadow-[0_8px_30px_rgba(3,25,91,0.07)] sm:p-6" aria-labelledby="manual-stock-title">
         <h2 id="manual-stock-title" class="text-lg font-extrabold text-merso-navy">Penyesuaian Stok Manual</h2>
-        <p class="mt-1 text-sm text-slate-500">Catat stok masuk, stok keluar, atau sesuaikan saldo berdasarkan stok fisik aktual. Setiap penyimpanan wajib beralasan dan tercatat sebagai pergerakan baru di ledger — pengubahan stok langsung tanpa catatan tidak dilakukan.</p>
+        <p class="mt-1 text-sm text-slate-500">Catat stok masuk, stok keluar, atau sesuaikan saldo berdasarkan stok fisik aktual. Setiap penyimpanan tercatat sebagai pergerakan baru di ledger — pengubahan stok langsung tanpa catatan tidak dilakukan.</p>
 
         <form id="manual-stock-form" method="POST" action="{{ route('admin.stock-movements.store') }}" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             @csrf
@@ -175,11 +175,6 @@
                 <label for="manual-target-stock" class="{{ $labelClass }}">Saldo Fisik Aktual <span class="text-red-600">*</span></label>
                 <input id="manual-target-stock" name="target_stock" type="number" min="0" step="1" value="{{ old('target_stock') }}" placeholder="Total stok hasil opname" class="{{ $inputClass }}">
                 <p class="mt-1.5 text-xs text-slate-600">Sistem menghitung selisih terhadap stok saat ini; selisih nol ditolak tanpa catatan baru.</p>
-            </div>
-            <div class="sm:col-span-2">
-                <label for="manual-reason" class="{{ $labelClass }}">Alasan <span class="text-red-600">*</span></label>
-                <textarea id="manual-reason" name="reason" rows="3" maxlength="500" required placeholder="Contoh: Opname gudang akhir pekan, ditemukan selisih…" class="w-full rounded-3xl glass-input px-4 py-3 text-sm outline-none transition focus:border-merso-primary focus:bg-white focus:ring-4 focus:ring-merso-primary/15">{{ old('reason') }}</textarea>
-                <p class="mt-1.5 text-xs text-slate-600">Wajib diisi, maksimal 500 karakter.</p>
             </div>
             <div class="flex flex-col justify-end gap-2 sm:col-span-2 xl:col-span-3">
                 <p id="manual-current-stock-info" class="rounded-2xl bg-merso-light/60 px-4 py-2.5 text-xs font-semibold text-merso-navy" role="status">Stok saat ini: pilih produk terlebih dahulu. Angka ini hanya informatif — stok terkini diverifikasi dan dikunci server saat penyimpanan.</p>

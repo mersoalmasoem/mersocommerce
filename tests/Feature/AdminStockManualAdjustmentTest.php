@@ -263,23 +263,30 @@ class AdminStockManualAdjustmentTest extends TestCase
         $this->assertSame(0, StockMovement::count());
     }
 
-    public function test_reason_is_required_and_limited_to_500_characters(): void
+    public function test_reason_is_optional_and_limited_to_500_characters(): void
     {
+        // Alasan kosong tidak lagi menghalangi penyesuaian stok.
         $this->postAdjustment(['reason' => ''])
-            ->assertSessionHasErrors('reason');
+            ->assertRedirect(route('admin.stock-movements.index'))
+            ->assertSessionHas('success');
 
+        $this->assertSame(15, $this->productA->refresh()->stock);
+        $this->assertNull(StockMovement::firstOrFail()->reason);
+
+        // Bila diisi, alasan tetap dibatasi maksimal 500 karakter.
         $this->postAdjustment(['reason' => str_repeat('a', 501)])
             ->assertSessionHasErrors('reason');
 
-        $this->assertSame(10, $this->productA->refresh()->stock);
-        $this->assertSame(0, StockMovement::count());
+        $this->assertSame(15, $this->productA->refresh()->stock);
+        $this->assertSame(1, StockMovement::count());
 
         // Tepat 500 karakter diterima.
         $reason = str_repeat('b', 500);
         $this->postAdjustment(['reason' => $reason])
             ->assertRedirect(route('admin.stock-movements.index'));
 
-        $this->assertSame($reason, StockMovement::firstOrFail()->reason);
+        $this->assertSame(20, $this->productA->refresh()->stock);
+        $this->assertSame($reason, StockMovement::orderByDesc('id')->firstOrFail()->reason);
     }
 
     public function test_quantity_and_target_stock_validation(): void

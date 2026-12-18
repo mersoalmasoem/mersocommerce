@@ -79,13 +79,7 @@ class ProductVariantController extends Controller
             ]);
 
             if ($targetStock !== $currentStock) {
-                $reason = trim((string) ($validated['stock_reason'] ?? ''));
-
-                if ($reason === '') {
-                    throw ValidationException::withMessages([
-                        'stock_reason' => 'Alasan perubahan stok wajib diisi.',
-                    ]);
-                }
+                $reason = trim((string) ($validated['stock_reason'] ?? '')) ?: null;
 
                 $this->stockMovements->applyToVariant(
                     $lockedVariant->id,
