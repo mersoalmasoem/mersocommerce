@@ -237,7 +237,7 @@ class AdminProductCrudTest extends TestCase
         $this->get('/products/'.$product->slug)->assertNotFound();
     }
 
-    public function test_replacing_product_image_deletes_old_file_after_successful_update(): void
+    public function test_replacing_product_image_keeps_old_file_until_new_image_is_verified(): void
     {
         Storage::fake('public');
         Storage::disk('public')->put('products/lama.jpg', 'isi-lama');
@@ -269,7 +269,60 @@ class AdminProductCrudTest extends TestCase
         $product->refresh();
         $this->assertNotSame('products/lama.jpg', $product->image);
         Storage::disk('public')->assertExists($product->image);
-        Storage::disk('public')->assertMissing('products/lama.jpg');
+        // Foto lama dipertahankan sampai admin memverifikasi foto baru tampil.
+        Storage::disk('public')->assertExists('products/lama.jpg');
+    }
+
+    public function test_storage_failure_is_reported_and_does_not_update_product_image(): void
+    {
+        $fakeDisk = Storage::fake('public');
+        $fakeDisk->put('products/tetap.jpg', 'isi-tetap');
+
+        $product = Product::create([
+            'category_id' => $this->category->id,
+            'name' => 'Produk Storage Gagal',
+            'slug' => 'produk-storage-gagal',
+            'sku' => 'MRS-UJI-005',
+            'price' => 10000,
+            'stock' => 5,
+            'image' => 'products/tetap.jpg',
+            'is_active' => true,
+        ]);
+
+        $originalRoot = config('filesystems.disks.public.root');
+        $blockedRoot = storage_path('framework/testing/blocked-public');
+
+        if (! is_dir(dirname($blockedRoot))) {
+            mkdir(dirname($blockedRoot), 0777, true);
+        }
+        file_put_contents($blockedRoot, 'bukan-folder');
+        config(['filesystems.disks.public.root' => $blockedRoot]);
+        Storage::forgetDisk('public');
+
+        try {
+            $this->actingAs($this->superAdmin)
+                ->from(route('admin.products.edit', $product->slug))
+                ->put('/admin/products/'.$product->slug, $this->productPayload([
+                    'name' => $product->name,
+                    'sku' => $product->sku,
+                    'slug' => $product->slug,
+                    'price' => 10000,
+                    'compare_at_price' => null,
+                    'stock' => 5,
+                    'is_active' => '1',
+                    'image' => $this->fakePng('gagal-disimpan.png'),
+                ]))
+                ->assertRedirect(route('admin.products.edit', $product->slug))
+                ->assertSessionHasErrors('image')
+                ->assertSessionMissing('success');
+        } finally {
+            @unlink($blockedRoot);
+            config(['filesystems.disks.public.root' => $originalRoot]);
+            Storage::forgetDisk('public');
+        }
+
+        $this->assertSame('products/tetap.jpg', $product->refresh()->image);
+        $fakeDisk->assertExists('products/tetap.jpg');
     }
 
     public function test_failed_update_keeps_old_image_file(): void

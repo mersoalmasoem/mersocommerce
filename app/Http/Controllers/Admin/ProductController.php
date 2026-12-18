@@ -9,6 +9,7 @@ use App\Models\StockMovement;
 use App\Services\StockMovementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -67,8 +68,8 @@ class ProductController extends Controller
         $validated['sku'] = strtoupper(trim($validated['sku']));
 
         $imagePath = null;
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
+        if ($imageFile = $this->imageUploadFrom($request)) {
+            $imagePath = $this->storeProductImage($imageFile);
         }
 
         try {
@@ -127,12 +128,11 @@ class ProductController extends Controller
         $validated['slug'] = $this->uniqueSlug($validated['slug'] ?? null, $validated['name'], $product);
         $validated['sku'] = strtoupper(trim($validated['sku']));
 
-        $oldImagePath = $product->image;
         $newImagePath = null;
 
-        // Simpan foto baru terlebih dahulu; foto lama hanya dihapus setelah update berhasil.
-        if ($request->hasFile('image')) {
-            $newImagePath = $request->file('image')->store('products', 'public');
+        // Simpan foto baru terlebih dahulu dan pastikan benar-benar ada di disk.
+        if ($imageFile = $this->imageUploadFrom($request)) {
+            $newImagePath = $this->storeProductImage($imageFile);
         }
 
         $targetStock = (int) $validated['stock'];
@@ -188,9 +188,9 @@ class ProductController extends Controller
             throw $e;
         }
 
-        if ($newImagePath && $oldImagePath && $oldImagePath !== $newImagePath) {
-            $this->deleteImageFileIfUnused($product, $oldImagePath);
-        }
+        // Foto lama sengaja tidak dihapus otomatis di sini. Admin harus memastikan
+        // foto baru benar-benar tampil lebih dulu; penghapusan manual bisa dilakukan
+        // setelah verifikasi agar foto lama tetap tersedia untuk rollback.
 
         return redirect()->route('admin.products.edit', $updatedProduct->slug)
             ->with('success', "Produk {$updatedProduct->name} berhasil diperbarui.");
@@ -284,13 +284,55 @@ class ProductController extends Controller
         return $candidate;
     }
 
-    private function deleteImageFileIfUnused(Product $product, string $path): void
+    private function imageUploadFrom(Request $request): ?UploadedFile
     {
-        $stillUsedInGallery = $product->images()->where('image_path', $path)->exists();
+        $file = $request->file('image');
 
-        if (! $stillUsedInGallery) {
-            $this->deleteLocalImage($path);
+        if (! $file instanceof UploadedFile) {
+            return null;
         }
+
+        if (! $file->isValid()) {
+            $message = match ($file->getError()) {
+                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran gambar melebihi batas upload server. Perkecil gambar atau naikkan upload_max_filesize/post_max_size.',
+                UPLOAD_ERR_PARTIAL => 'Gambar hanya terunggah sebagian. Silakan unggah ulang.',
+                UPLOAD_ERR_NO_FILE => null,
+                default => 'Gambar gagal diunggah ke server. Silakan coba lagi.',
+            };
+
+            if ($message !== null) {
+                throw ValidationException::withMessages(['image' => $message]);
+            }
+
+            return null;
+        }
+
+        return $file;
+    }
+
+    private function storeProductImage(UploadedFile $file): string
+    {
+        try {
+            $path = $file->store('products', 'public');
+        } catch (\Throwable $e) {
+            report($e);
+
+            throw ValidationException::withMessages([
+                'image' => 'Gambar gagal disimpan di server. Periksa izin tulis folder storage/app/public/products.',
+            ]);
+        }
+
+        if (! is_string($path) || $path === '' || ! Storage::disk('public')->exists($path)) {
+            if (is_string($path) && $path !== '') {
+                Storage::disk('public')->delete($path);
+            }
+
+            throw ValidationException::withMessages([
+                'image' => 'Gambar gagal disimpan di server. Periksa izin tulis folder storage/app/public/products.',
+            ]);
+        }
+
+        return $path;
     }
 
     private function deleteLocalImage(?string $path): void
